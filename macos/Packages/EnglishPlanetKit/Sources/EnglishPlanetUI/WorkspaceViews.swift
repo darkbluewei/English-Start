@@ -37,7 +37,6 @@ public struct HomeOverviewView: View {
                         if let quote = vm.dailyQuote {
                             Text(quote.quoteEn)
                                 .font(.title3.weight(.semibold))
-                                .accessibilityIdentifier("en-US")
                             Text(quote.quoteZh)
                                 .font(.body)
                                 .foregroundStyle(.secondary)
@@ -55,7 +54,6 @@ public struct HomeOverviewView: View {
                         } else {
                             Text("Small steps every day build real speaking confidence.")
                                 .font(.title3.weight(.semibold))
-                                .accessibilityIdentifier("en-US")
                             Text("每天迈出一小步，就能逐渐建立真正的开口自信。")
                                 .font(.body)
                                 .foregroundStyle(.secondary)
@@ -150,7 +148,6 @@ public struct VocabBrowserView: View {
                         HStack(spacing: 8) {
                             Text(word.word)
                                 .font(.headline)
-                                .accessibilityLanguage("en-US")
                             Text(word.ipa)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -222,7 +219,6 @@ public struct PhrasesBrowserView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(item.en)
                             .font(.headline)
-                            .accessibilityIdentifier("en-US")
                         Text(item.zh)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -265,7 +261,6 @@ public struct ReviewSessionView: View {
                     Text(current.title)
                         .font(.largeTitle.bold())
                         .multilineTextAlignment(.center)
-                        .accessibilityIdentifier("en-US")
 
                     Button {
                         vm.speak(current.title)
@@ -345,7 +340,6 @@ public struct SpeechesReaderView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(speech.titleEn)
                                     .font(.title2.bold())
-                                    .accessibilityLanguage("en-US")
                                 Text("\(speech.speakerZh) · \(speech.yearAndPlace)")
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
@@ -369,7 +363,6 @@ public struct SpeechesReaderView: View {
                                 VStack(alignment: .leading, spacing: 8) {
                                     Text(p.en)
                                         .font(.body)
-                                        .accessibilityLanguage("en-US")
                                     Text(p.zh)
                                         .font(.callout)
                                         .foregroundStyle(.secondary)
@@ -485,7 +478,6 @@ public struct DetailInspectorView: View {
                     HStack {
                         Text("\(word.emoji) \(word.word)")
                             .font(.title2.bold())
-                            .accessibilityIdentifier("en-US")
                         Spacer()
                         Button {
                             Task { await vm.toggleBookmarkVocab(word.id) }
@@ -509,7 +501,7 @@ public struct DetailInspectorView: View {
                     if !word.example.isEmpty {
                         GroupBox("例句与搭配") {
                             VStack(alignment: .leading, spacing: 6) {
-                                Text(word.example).accessibilityLanguage("en-US")
+                                Text(word.example)
                                 Text(word.exampleZh).font(.callout).foregroundStyle(.secondary)
                                 if !word.collocation.isEmpty {
                                     Text("常见搭配：\(word.collocation)").font(.caption).foregroundStyle(.blue)
@@ -528,7 +520,6 @@ public struct DetailInspectorView: View {
                 } else if let phrase = vm.selectedPhrase {
                     Text(phrase.en)
                         .font(.title3.bold())
-                        .accessibilityLanguage("en-US")
                     Text(phrase.zh)
                         .font(.headline)
                         .foregroundStyle(.secondary)
