@@ -534,6 +534,13 @@ public struct ProgressWorkspaceView: View {
                 LabeledContent("词汇主题包通关", value: "\(vm.profile.completedPacks.count) / 12")
             }
 
+            Section("听说实战与趣味闯关（Phase 3）") {
+                LabeledContent("情景对话通关", value: "\(vm.profile.completedScenarios.count) / \(vm.bundle?.scenarios.count ?? 34)")
+                LabeledContent("自然口语解码掌握", value: "\(vm.profile.masteredNaturalSpeech.count) / \(vm.bundle?.naturalSpeech.count ?? 48)")
+                LabeledContent("俚语与避坑掌握", value: "\(vm.profile.masteredSlang.count) / \(vm.bundle?.slang.count ?? 56)")
+                LabeledContent("已挑战小游戏", value: "\(vm.profile.gameBestScores.count) / 11")
+            }
+
             Section("词条导入与管理") {
                 Button("打开词条导入中心（CSV / TSV / JSON / 粘贴）") {
                     vm.showImportSheet = true
@@ -695,10 +702,11 @@ public struct CurriculumPreviewPlaceholderView: View {
 
     public var body: some View {
         let countSummary: String = switch section {
-        case .speaking: "34 组情景对话数据已离线就绪，将在第 3 阶段上线角色扮演、跟读录音与离线发音评分。"
-        case .naturalSpeech: "48 组自然口语解码数据已离线就绪，将在第 3 阶段上线连读弱读拆解与听力训练。"
-        case .slang: "56 组俚语与避坑表达已离线就绪，将在第 3 阶段上线俚语实验室与 11 款原生小游戏。"
-        default: "对应数据集已完整打包离线就绪，将在后续阶段按模块迁移上线。"
+        case .speaking: "34 组情景对话已上线。"
+        case .naturalSpeech: "48 组自然口语解码已上线。"
+        case .slang: "56 组俚语与避坑已上线。"
+        case .games: "11 款趣味游戏已上线。"
+        default: "对应数据集已完整打包离线就绪。"
         }
         ContentUnavailableView(
             section.title,

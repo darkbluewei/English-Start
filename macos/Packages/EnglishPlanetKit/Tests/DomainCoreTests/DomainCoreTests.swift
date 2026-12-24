@@ -147,4 +147,53 @@ struct DomainCoreTests {
         #expect(s4.completedPacks == ["自我介绍"])
         #expect(s4.xp == 5 + 6 + 10 + 25)
     }
+
+    @Test("Phase 3 curriculum datasets load completely: scenarios, natural speech, slang, and 11 games")
+    func phase3CurriculumAndGames() async throws {
+        let repo = CurriculumRepository()
+        let bundle = try await repo.loadBundle()
+
+        #expect(bundle.scenarios.count == 34)
+        #expect(bundle.naturalSpeech.count == 48)
+        #expect(bundle.slang.count == 56)
+        #expect(GameMeta.catalog.count == 11)
+        #expect(bundle.scenarios.allSatisfy { !$0.dialogue.isEmpty })
+        #expect(bundle.naturalSpeech.allSatisfy { $0.listeningRestoreQuiz != nil })
+        #expect(bundle.slang.allSatisfy { $0.quiz != nil })
+    }
+
+    @Test("SpeechScorer evaluates exact, contracted, fuzzy, and empty spoken transcripts accurately")
+    func speechScorerAccuracy() {
+        let exact = SpeechScorer.evaluate(expected: "I'm ready now.", spoken: "I am ready now")
+        #expect(exact.scorePercent == 100)
+        #expect(exact.missedWords.isEmpty)
+
+        let partial = SpeechScorer.evaluate(expected: "Nice to meet you!", spoken: "nice meet")
+        #expect(partial.scorePercent >= 50 && partial.scorePercent < 100)
+        #expect(partial.missedWords.contains("you"))
+
+        let empty = SpeechScorer.evaluate(expected: "Hello world", spoken: "")
+        #expect(empty.scorePercent == 0)
+        #expect(empty.missedWords.count == 2)
+    }
+
+    @Test("SwiftData PersistenceStore tracks Phase 3 mastery and keeps highest game scores")
+    func swiftDataPhase3Persistence() async throws {
+        let container = try PersistenceContainerFactory.makeContainer(inMemory: true)
+        let store = PersistenceStore(modelContainer: container)
+
+        let s1 = try await store.markScenarioCompleted("intro")
+        #expect(s1.completedScenarios == ["intro"])
+        #expect(s1.xp == 15)
+
+        let s2 = try await store.markNaturalSpeechMastered("ns_con_im")
+        #expect(s2.masteredNaturalSpeech == ["ns_con_im"])
+
+        let s3 = try await store.markSlangMastered("sl_id_01")
+        #expect(s3.masteredSlang == ["sl_id_01"])
+
+        _ = try await store.recordGameScore(gameId: GameID.memoryFlip.rawValue, score: 120, xpBonus: 20)
+        let s4 = try await store.recordGameScore(gameId: GameID.memoryFlip.rawValue, score: 80, xpBonus: 10)
+        #expect(s4.gameBestScores[GameID.memoryFlip.rawValue] == 120)
+    }
 }

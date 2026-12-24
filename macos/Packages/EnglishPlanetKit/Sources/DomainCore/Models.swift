@@ -11,6 +11,7 @@ public enum NavSection: String, CaseIterable, Identifiable, Sendable {
     case naturalSpeech
     case speeches
     case slang
+    case games
     case review
     case search
     case progress
@@ -29,6 +30,7 @@ public enum NavSection: String, CaseIterable, Identifiable, Sendable {
         case .naturalSpeech: return "自然口语解码"
         case .speeches: return "名人演讲精读"
         case .slang: return "俚语与避坑"
+        case .games: return "趣味游戏闯关"
         case .review: return "科学复习"
         case .search: return "全库检索"
         case .progress: return "学习数据与备份"
@@ -47,6 +49,7 @@ public enum NavSection: String, CaseIterable, Identifiable, Sendable {
         case .naturalSpeech: return "ear.and.waveform"
         case .speeches: return "quote.opening"
         case .slang: return "exclamationmark.bubble.fill"
+        case .games: return "gamecontroller.fill"
         case .review: return "arrow.clockwise.heart.fill"
         case .search: return "magnifyingglass"
         case .progress: return "chart.bar.xaxis"
@@ -428,6 +431,237 @@ public struct CurriculumManifest: Codable, Sendable {
     public var counts: [String: Int]
 }
 
+public struct ScenarioItem: Codable, Sendable, Identifiable, Hashable {
+    public struct CoreWord: Codable, Sendable, Hashable, Identifiable {
+        public var id: String { word }
+        public var word: String
+        public var ipa: String
+        public var meaning: String
+    }
+
+    public struct CorePhrase: Codable, Sendable, Hashable, Identifiable {
+        public var id: String { en }
+        public var en: String
+        public var ipa: String
+        public var zh: String
+    }
+
+    public struct DialogueLine: Codable, Sendable, Hashable, Identifiable {
+        public var id: String { "\(speaker)_\(en)" }
+        public var speaker: String
+        public var name: String
+        public var avatar: String
+        public var en: String
+        public var ipa: String
+        public var zh: String
+    }
+
+    public struct TurnOption: Codable, Sendable, Hashable, Identifiable {
+        public var id: String { en }
+        public var en: String
+        public var zh: String
+        public var isBest: Bool
+        public var feedbackZh: String
+    }
+
+    public struct InteractiveTurn: Codable, Sendable, Hashable, Identifiable {
+        public var id: String { npcLine }
+        public var npcLine: String
+        public var npcIpa: String
+        public var npcZh: String
+        public var options: [TurnOption]
+    }
+
+    public struct ReplacerOption: Codable, Sendable, Hashable, Identifiable {
+        public var id: String { en }
+        public var en: String
+        public var zh: String
+    }
+
+    public struct PatternReplacer: Codable, Sendable, Hashable {
+        public var templateBefore: String
+        public var templateAfter: String
+        public var zhBefore: String
+        public var options: [ReplacerOption]
+    }
+
+    public var id: String
+    public var title: String
+    public var emoji: String
+    public var description: String
+    public var roleA: String
+    public var roleB: String
+    public var coreWords: [CoreWord]
+    public var corePhrases: [CorePhrase]
+    public var dialogue: [DialogueLine]
+    public var interactiveTurns: [InteractiveTurn]
+    public var patternReplacer: PatternReplacer?
+}
+
+public struct NaturalSpeechItem: Codable, Sendable, Identifiable, Hashable {
+    public struct Token: Codable, Sendable, Hashable {
+        public var text: String
+        public var role: String
+        public var note: String?
+    }
+
+    public struct Chunk: Codable, Sendable, Hashable {
+        public var en: String
+        public var zh: String
+    }
+
+    public struct UsageLimits: Codable, Sendable, Hashable {
+        public var commonCase: String
+        public var contextConstraint: String
+        public var accentDifference: String
+    }
+
+    public struct IPAComparison: Codable, Sendable, Hashable {
+        public var careful: String
+        public var natural: String
+        public var verificationStatus: String?
+    }
+
+    public struct ListeningRestoreQuiz: Codable, Sendable, Hashable {
+        public var promptZh: String
+        public var options: [String]
+        public var answerIndex: Int
+        public var explanationZh: String
+        public var usesScoredTts: Bool?
+    }
+
+    public struct ExtraExample: Codable, Sendable, Hashable {
+        public var en: String
+        public var zh: String
+        public var note: String
+    }
+
+    public struct DisambiguationNote: Codable, Sendable, Hashable {
+        public var titleZh: String
+        public var detailZh: String
+        public var extraExamples: [ExtraExample]?
+    }
+
+    public struct StrongVsWeakDetail: Codable, Sendable, Hashable {
+        public var word: String
+        public var strongIpa: String
+        public var weakIpa: String
+        public var ipaStatus: String?
+        public var whenWeakZh: String
+        public var whenStrongZh: String
+    }
+
+    public var id: String
+    public var submoduleId: String
+    public var contentType: String
+    public var stage: String
+    public var orderInPath: Int
+    public var titleZh: String
+    public var phenomenonTag: String
+    public var standardWrittenSentence: String
+    public var zhMeaning: String
+    public var targetPhenomenon: String
+    public var phenomenonBoundary: String
+    public var fullForm: String?
+    public var contractedOrReducedForm: String?
+    public var spokenUsageStatus: String
+    public var standardWrittenAlt: String?
+    public var registerTag: String
+    public var accentTag: String
+    public var beginnerExplanation: String
+    public var whyHardZh: String
+    public var usageLimits: UsageLimits?
+    public var ipaComparison: IPAComparison?
+    public var tokens: [Token]?
+    public var chunks: [Chunk]?
+    public var expressionTipZh: String?
+    public var listeningRestoreQuiz: ListeningRestoreQuiz?
+    public var disambiguationNote: DisambiguationNote?
+    public var linkedVisualSentence: String?
+    public var linkGapIndices: [Int]?
+    public var strongVsWeakDetail: StrongVsWeakDetail?
+
+    public var submoduleLabel: String {
+        switch submoduleId {
+        case "contractions": return "缩约形式"
+        case "linking": return "自然连读"
+        case "weak_forms": return "弱读"
+        case "stress_intonation": return "重音与语调"
+        case "informal_reductions": return "口语减音"
+        default: return submoduleId
+        }
+    }
+}
+
+public struct SlangItem: Codable, Sendable, Identifiable, Hashable {
+    public struct SlangDialogue: Codable, Sendable, Hashable {
+        public var speakerA: String
+        public var speakerAZh: String
+        public var speakerB: String
+        public var speakerBZh: String
+    }
+
+    public struct SlangQuiz: Codable, Sendable, Hashable {
+        public var promptZh: String
+        public var options: [String]
+        public var answerIndex: Int
+        public var explanationZh: String
+    }
+
+    public var id: String
+    public var expression: String
+    public var ipa: String
+    public var category: String
+    public var registerLevel: String
+    public var literalZh: String
+    public var meaningZh: String
+    public var politeAlternative: String
+    public var politeAlternativeZh: String
+    public var whenToUse: String
+    public var warningNote: String
+    public var dialogue: SlangDialogue
+    public var quiz: SlangQuiz?
+}
+
+public enum GameID: String, CaseIterable, Identifiable, Sendable {
+    case memoryFlip
+    case listeningMaze
+    case sentenceFactory
+    case situationQuest
+    case dailyChallenge
+    case wordMatch
+    case audioCatch
+    case soundDetective
+    case grammarRocket
+    case wordFishing
+    case speakingRelay
+
+    public var id: String { rawValue }
+}
+
+public struct GameMeta: Sendable, Identifiable, Hashable {
+    public var id: GameID
+    public let title: String
+    public let desc: String
+    public let emoji: String
+    public let durationSec: Int
+    public let systemImage: String
+
+    public static let catalog: [GameMeta] = [
+        .init(id: .memoryFlip, title: "单词记忆翻牌", desc: "限时翻开卡片，配对英文单词和中文释义", emoji: "🃏", durationSec: 65, systemImage: "square.grid.3x3.fill"),
+        .init(id: .listeningMaze, title: "听力迷宫", desc: "听英语方向和物体指令，选对路径走出迷宫", emoji: "🧭", durationSec: 60, systemImage: "safari.fill"),
+        .init(id: .sentenceFactory, title: "造句工厂", desc: "点选单词积木按语序拼出地道英文句子", emoji: "🏭", durationSec: 75, systemImage: "hammer.fill"),
+        .init(id: .situationQuest, title: "情景对话闯关", desc: "生活场景连环对话，选对最得体回应通关", emoji: "💬", durationSec: 80, systemImage: "bubble.left.and.exclamationmark.bubble.right.fill"),
+        .init(id: .dailyChallenge, title: "每日挑战（10题）", desc: "按当天日期随机生成词汇、语法、俚语与听力综合赛", emoji: "🏆", durationSec: 120, systemImage: "trophy.fill"),
+        .init(id: .wordMatch, title: "单词消消乐", desc: "左右快速配对消除英文单词和中文释义", emoji: "✨", durationSec: 45, systemImage: "sparkles"),
+        .init(id: .audioCatch, title: "听音抓词", desc: "听英文朗读，快速抓住正确单词卡累计连击", emoji: "🎧", durationSec: 45, systemImage: "headphones"),
+        .init(id: .soundDetective, title: "发音小侦探", desc: "听两个英文词，判断读音相同还是易混词", emoji: "🔎", durationSec: 50, systemImage: "magnifyingglass.circle.fill"),
+        .init(id: .grammarRocket, title: "语法飞船", desc: "选对语法填空，助推飞船穿越星球", emoji: "🚀", durationSec: 50, systemImage: "paperplane.fill"),
+        .init(id: .wordFishing, title: "单词钓鱼", desc: "在海洋里钓起匹配中文意思的英文鱼", emoji: "🐟", durationSec: 45, systemImage: "drop.fill"),
+        .init(id: .speakingRelay, title: "口语接力", desc: "听示范后开口跟读（离线语音识别评分），完成 4 棒接力", emoji: "🎙️", durationSec: 90, systemImage: "mic.circle.fill"),
+    ]
+}
+
 public struct CurriculumBundle: Sendable {
     public let manifest: CurriculumManifest
     public let alphabet: [AlphabetItem]
@@ -436,6 +670,9 @@ public struct CurriculumBundle: Sendable {
     public let phrases: [PhraseItem]
     public let grammar: [GrammarTopicItem]
     public let speeches: [FamousSpeechDTO]
+    public let scenarios: [ScenarioItem]
+    public let naturalSpeech: [NaturalSpeechItem]
+    public let slang: [SlangItem]
 
     public init(
         manifest: CurriculumManifest,
@@ -444,7 +681,10 @@ public struct CurriculumBundle: Sendable {
         vocab: [VocabItem],
         phrases: [PhraseItem],
         grammar: [GrammarTopicItem],
-        speeches: [FamousSpeechDTO]
+        speeches: [FamousSpeechDTO],
+        scenarios: [ScenarioItem] = [],
+        naturalSpeech: [NaturalSpeechItem] = [],
+        slang: [SlangItem] = []
     ) {
         self.manifest = manifest
         self.alphabet = alphabet
@@ -453,6 +693,9 @@ public struct CurriculumBundle: Sendable {
         self.phrases = phrases
         self.grammar = grammar
         self.speeches = speeches
+        self.scenarios = scenarios
+        self.naturalSpeech = naturalSpeech
+        self.slang = slang
     }
 }
 
@@ -533,6 +776,10 @@ public struct UserProfileSnapshot: Codable, Sendable {
     public var masteredPhonics: [String]
     public var masteredGrammar: [String]
     public var completedPacks: [String]
+    public var completedScenarios: [String]
+    public var masteredNaturalSpeech: [String]
+    public var masteredSlang: [String]
+    public var gameBestScores: [String: Int]
 
     public init(
         nickname: String = "英语探索者",
@@ -555,7 +802,11 @@ public struct UserProfileSnapshot: Codable, Sendable {
         masteredAlphabets: [String] = [],
         masteredPhonics: [String] = [],
         masteredGrammar: [String] = [],
-        completedPacks: [String] = []
+        completedPacks: [String] = [],
+        completedScenarios: [String] = [],
+        masteredNaturalSpeech: [String] = [],
+        masteredSlang: [String] = [],
+        gameBestScores: [String: Int] = [:]
     ) {
         self.nickname = nickname
         self.goal = goal
@@ -578,5 +829,9 @@ public struct UserProfileSnapshot: Codable, Sendable {
         self.masteredPhonics = masteredPhonics
         self.masteredGrammar = masteredGrammar
         self.completedPacks = completedPacks
+        self.completedScenarios = completedScenarios
+        self.masteredNaturalSpeech = masteredNaturalSpeech
+        self.masteredSlang = masteredSlang
+        self.gameBestScores = gameBestScores
     }
 }

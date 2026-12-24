@@ -35,6 +35,7 @@ public struct RootSplitView: View {
                     sidebarRow(.naturalSpeech)
                     sidebarRow(.speeches)
                     sidebarRow(.slang)
+                    sidebarRow(.games, badge: 11)
                 }
 
                 Section("个人与数据") {
@@ -58,16 +59,22 @@ public struct RootSplitView: View {
                     PhrasesBrowserView(vm: vm)
                 case .grammar:
                     GrammarWorkspaceView(vm: vm)
-                case .review:
-                    ReviewSessionView(vm: vm)
+                case .speaking:
+                    SpeakingWorkspaceView(vm: vm)
+                case .naturalSpeech:
+                    NaturalSpeechWorkspaceView(vm: vm)
                 case .speeches:
                     SpeechesReaderView(vm: vm)
+                case .slang:
+                    SlangLabWorkspaceView(vm: vm)
+                case .games:
+                    GamesHubView(vm: vm)
+                case .review:
+                    ReviewSessionView(vm: vm)
                 case .search:
                     SearchWorkspaceView(vm: vm)
                 case .progress:
                     ProgressWorkspaceView(vm: vm)
-                default:
-                    CurriculumPreviewPlaceholderView(vm: vm, section: vm.selectedSection)
                 }
             }
             .id(vm.selectedSection)

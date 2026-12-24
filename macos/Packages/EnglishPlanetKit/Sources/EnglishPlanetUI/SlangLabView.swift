@@ -1,0 +1,193 @@
+import DomainCore
+import SwiftUI
+
+public struct SlangLabWorkspaceView: View {
+    @Bindable var vm: AppViewModel
+    @State private var selectedCategory: String = "全部"
+    @State private var selectedID: String = ""
+    @State private var pickedQuizIdx: Int?
+
+    public init(vm: AppViewModel) {
+        self.vm = vm
+    }
+
+    private let categories = ["全部", "地道习语", "潮流俚语", "市井口语", "粗俗避坑"]
+
+    private var allItems: [SlangItem] { vm.bundle?.slang ?? [] }
+    private var filtered: [SlangItem] {
+        if selectedCategory == "全部" { return allItems }
+        return allItems.filter { $0.category == selectedCategory }
+    }
+    private var active: SlangItem? {
+        filtered.first { $0.id == selectedID } ?? filtered.first
+    }
+
+    private func categoryColor(_ cat: String) -> Color {
+        switch cat {
+        case "地道习语": return .blue
+        case "潮流俚语": return .purple
+        case "市井口语": return .orange
+        case "粗俗避坑": return .red
+        default: return .secondary
+        }
+    }
+
+    public var body: some View {
+        HStack(spacing: 0) {
+            VStack(spacing: 0) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(categories, id: \.self) { cat in
+                            Button(cat) {
+                                selectedCategory = cat
+                                pickedQuizIdx = nil
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.small)
+                            .tint(selectedCategory == cat ? categoryColor(cat) : .secondary.opacity(0.32))
+                        }
+                    }
+                    .padding(10)
+                }
+                .background(.bar)
+                Divider()
+
+                List(filtered, selection: Binding<String?>(
+                    get: { active?.id },
+                    set: { next in
+                        if let next {
+                            selectedID = next
+                            pickedQuizIdx = nil
+                        }
+                    }
+                )) { item in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.expression).font(.headline)
+                            Text("\(item.category) · \(item.meaningZh)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        if vm.profile.masteredSlang.contains(item.id) {
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                        }
+                    }
+                    .tag(Optional(item.id))
+                    .padding(.vertical, 3)
+                }
+            }
+            .frame(width: 280)
+
+            Divider()
+
+            ScrollView {
+                if let item = active {
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack(spacing: 8) {
+                                    Text(item.category)
+                                        .font(.caption.bold())
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 3)
+                                        .background(categoryColor(item.category).opacity(0.18), in: Capsule())
+                                    Text(item.registerLevel)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Text(item.expression).font(.largeTitle.bold())
+                                Text(item.ipa).font(.callout).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button { vm.speak(item.expression) } label: {
+                                Label("朗读表达", systemImage: "speaker.wave.2.fill")
+                            }
+                            .buttonStyle(.bordered)
+                        }
+
+                        GroupBox("字面 vs 真实含义") {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("字面意思：\(item.literalZh)").font(.callout).foregroundStyle(.secondary)
+                                Text("真实含义：\(item.meaningZh)").font(.title3.bold()).foregroundStyle(.blue)
+                                Divider()
+                                Text("礼貌/正式替代：\(item.politeAlternative)（\(item.politeAlternativeZh)）").font(.callout)
+                                Text("使用场合：\(item.whenToUse)").font(.callout).foregroundStyle(.secondary)
+                                if !item.warningNote.isEmpty {
+                                    Text("⚠️ 避坑提示：\(item.warningNote)")
+                                        .font(.callout)
+                                        .foregroundStyle(item.category == "粗俗避坑" ? .red : .orange)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(6)
+                        }
+
+                        GroupBox("真实对话示范") {
+                            VStack(alignment: .leading, spacing: 8) {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("A: \(item.dialogue.speakerA)").font(.headline)
+                                        Text(item.dialogue.speakerAZh).font(.callout).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Button { vm.speak(item.dialogue.speakerA) } label: { Image(systemName: "play.fill") }
+                                        .buttonStyle(.borderless)
+                                }
+                                Divider()
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("B: \(item.dialogue.speakerB)").font(.headline)
+                                        Text(item.dialogue.speakerBZh).font(.callout).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Button { vm.speak(item.dialogue.speakerB) } label: { Image(systemName: "play.fill") }
+                                        .buttonStyle(.borderless)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(6)
+                        }
+
+                        if let quiz = item.quiz {
+                            GroupBox("语境避坑小测") {
+                                VStack(alignment: .leading, spacing: 10) {
+                                    Text(quiz.promptZh).font(.headline)
+                                    ForEach(Array(quiz.options.enumerated()), id: \.offset) { idx, opt in
+                                        let isPicked = pickedQuizIdx == idx
+                                        let isRight = idx == quiz.answerIndex
+                                        Button(opt) {
+                                            guard pickedQuizIdx == nil else { return }
+                                            pickedQuizIdx = idx
+                                            vm.sfx.play(isRight ? .correct : .wrong)
+                                            if isRight {
+                                                Task { await vm.markSlangMastered(item.id) }
+                                            }
+                                        }
+                                        .buttonStyle(.borderedProminent)
+                                        .tint(pickedQuizIdx == nil ? .secondary.opacity(0.32) : (isRight ? .green : (isPicked ? .red : .secondary.opacity(0.2))))
+                                    }
+                                    if let p = pickedQuizIdx {
+                                        Text((p == quiz.answerIndex ? "✓ 判断准确！" : "提示：") + quiz.explanationZh)
+                                            .font(.callout.weight(.semibold))
+                                            .foregroundStyle(p == quiz.answerIndex ? .green : .orange)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(6)
+                            }
+                        }
+                    }
+                    .padding(24)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    ContentUnavailableView("请选择一条俚语表达", systemImage: "exclamationmark.bubble.fill")
+                        .padding(40)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}

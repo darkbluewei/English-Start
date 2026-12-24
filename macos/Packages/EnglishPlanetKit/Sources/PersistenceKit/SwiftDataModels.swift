@@ -22,6 +22,10 @@ public final class UserProfileEntity {
     public var masteredPhonics: [String] = []
     public var masteredGrammar: [String] = []
     public var completedPacks: [String] = []
+    public var completedScenarios: [String] = []
+    public var masteredNaturalSpeech: [String] = []
+    public var masteredSlang: [String] = []
+    public var gameBestScoresJSON: Data = Data()
 
     public init(
         id: String = "active_profile",
@@ -41,7 +45,11 @@ public final class UserProfileEntity {
         masteredAlphabets: [String] = [],
         masteredPhonics: [String] = [],
         masteredGrammar: [String] = [],
-        completedPacks: [String] = []
+        completedPacks: [String] = [],
+        completedScenarios: [String] = [],
+        masteredNaturalSpeech: [String] = [],
+        masteredSlang: [String] = [],
+        gameBestScoresJSON: Data = Data()
     ) {
         self.id = id
         self.nickname = nickname
@@ -61,6 +69,10 @@ public final class UserProfileEntity {
         self.masteredPhonics = masteredPhonics
         self.masteredGrammar = masteredGrammar
         self.completedPacks = completedPacks
+        self.completedScenarios = completedScenarios
+        self.masteredNaturalSpeech = masteredNaturalSpeech
+        self.masteredSlang = masteredSlang
+        self.gameBestScoresJSON = gameBestScoresJSON
     }
 }
 

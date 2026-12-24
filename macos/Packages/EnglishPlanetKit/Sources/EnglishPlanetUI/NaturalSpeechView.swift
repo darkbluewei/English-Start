@@ -1,0 +1,233 @@
+import DomainCore
+import SwiftUI
+
+public struct NaturalSpeechWorkspaceView: View {
+    @Bindable var vm: AppViewModel
+    @State private var selectedSubmodule: String = "all"
+    @State private var selectedID: String = ""
+    @State private var pickedQuizIdx: Int?
+
+    public init(vm: AppViewModel) {
+        self.vm = vm
+    }
+
+    private let filters: [(id: String, label: String)] = [
+        ("all", "全部"),
+        ("contractions", "缩约形式"),
+        ("linking", "自然连读"),
+        ("weak_forms", "弱读"),
+        ("stress_intonation", "重音语调"),
+        ("informal_reductions", "口语减音"),
+    ]
+
+    private var allItems: [NaturalSpeechItem] { vm.bundle?.naturalSpeech ?? [] }
+    private var filtered: [NaturalSpeechItem] {
+        if selectedSubmodule == "all" { return allItems }
+        return allItems.filter { $0.submoduleId == selectedSubmodule }
+    }
+    private var active: NaturalSpeechItem? {
+        filtered.first { $0.id == selectedID } ?? filtered.first
+    }
+
+    public var body: some View {
+        HStack(spacing: 0) {
+            VStack(spacing: 0) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(filters, id: \.id) { f in
+                            Button(f.label) {
+                                selectedSubmodule = f.id
+                                pickedQuizIdx = nil
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.small)
+                            .tint(selectedSubmodule == f.id ? .indigo : .secondary.opacity(0.32))
+                        }
+                    }
+                    .padding(10)
+                }
+                .background(.bar)
+                Divider()
+
+                List(filtered, selection: Binding<String?>(
+                    get: { active?.id },
+                    set: { next in
+                        if let next {
+                            selectedID = next
+                            pickedQuizIdx = nil
+                        }
+                    }
+                )) { item in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.titleZh).font(.headline)
+                            Text("\(item.submoduleLabel) · \(item.phenomenonTag)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        if vm.profile.masteredNaturalSpeech.contains(item.id) {
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                        }
+                    }
+                    .tag(Optional(item.id))
+                    .padding(.vertical, 3)
+                }
+            }
+            .frame(width: 280)
+
+            Divider()
+
+            ScrollView {
+                if let item = active {
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("\(item.submoduleLabel) · \(item.registerTag)")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.indigo)
+                                Text(item.titleZh).font(.title.bold())
+                                Text(item.phenomenonBoundary)
+                                    .font(.callout)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if vm.profile.masteredNaturalSpeech.contains(item.id) {
+                                Label("已掌握", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+                            } else {
+                                Button("标记已掌握") {
+                                    Task {
+                                        await vm.markNaturalSpeechMastered(item.id)
+                                        vm.sfx.play(.correct)
+                                    }
+                                }
+                                .buttonStyle(.borderedProminent)
+                            }
+                        }
+
+                        GroupBox("标准写法 vs 自然口语") {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(item.standardWrittenSentence).font(.title3.bold())
+                                        if let linked = item.linkedVisualSentence, !linked.isEmpty {
+                                            Text("连读标注：\(linked)").font(.callout).foregroundStyle(.indigo)
+                                        }
+                                        Text(item.zhMeaning).font(.callout).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Button("常速自然") { vm.speak(item.standardWrittenSentence, slowOverride: false) }
+                                        .buttonStyle(.borderedProminent)
+                                    Button("慢速拆听") { vm.speak(item.standardWrittenSentence, slowOverride: true) }
+                                        .buttonStyle(.bordered)
+                                }
+
+                                if let ipa = item.ipaComparison {
+                                    Divider()
+                                    HStack(spacing: 24) {
+                                        Text("慢读音标：\(ipa.careful)").font(.caption).foregroundStyle(.secondary)
+                                        Text("自然音标：\(ipa.natural)").font(.caption.weight(.semibold)).foregroundStyle(.indigo)
+                                    }
+                                }
+
+                                if let tokens = item.tokens, !tokens.isEmpty {
+                                    HStack(spacing: 8) {
+                                        ForEach(Array(tokens.enumerated()), id: \.offset) { _, tok in
+                                            VStack(spacing: 2) {
+                                                Text(tok.text)
+                                                    .font(.callout.bold())
+                                                    .padding(.horizontal, 10)
+                                                    .padding(.vertical, 4)
+                                                    .background(tok.role == "focus" ? Color.indigo.opacity(0.22) : Color.secondary.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
+                                                if let note = tok.note, !note.isEmpty {
+                                                    Text(note).font(.caption2).foregroundStyle(.secondary)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(6)
+                        }
+
+                        GroupBox("为什么难听懂 & 使用提示") {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(item.beginnerExplanation).font(.body)
+                                Text("听力难点：\(item.whyHardZh)").font(.callout).foregroundStyle(.orange)
+                                if let limits = item.usageLimits {
+                                    Divider()
+                                    Text("常见场景：\(limits.commonCase)").font(.caption).foregroundStyle(.secondary)
+                                    Text("语境限制：\(limits.contextConstraint)").font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(6)
+                        }
+
+                        if let sw = item.strongVsWeakDetail {
+                            GroupBox("强读 vs 弱读对比（\(sw.word)）") {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text("弱读 \(sw.weakIpa)：\(sw.whenWeakZh)").font(.callout)
+                                    Text("强读 \(sw.strongIpa)：\(sw.whenStrongZh)").font(.callout).foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(6)
+                            }
+                        }
+
+                        if let dis = item.disambiguationNote {
+                            GroupBox("容易混淆：\(dis.titleZh)") {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(dis.detailZh).font(.callout)
+                                    ForEach(Array((dis.extraExamples ?? []).enumerated()), id: \.offset) { _, ex in
+                                        Text("• \(ex.en) — \(ex.zh)（\(ex.note)）").font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(6)
+                            }
+                        }
+
+                        if let quiz = item.listeningRestoreQuiz {
+                            GroupBox("听力还原小测") {
+                                VStack(alignment: .leading, spacing: 10) {
+                                    Text(quiz.promptZh).font(.headline)
+                                    ForEach(Array(quiz.options.enumerated()), id: \.offset) { idx, opt in
+                                        let isPicked = pickedQuizIdx == idx
+                                        let isRight = idx == quiz.answerIndex
+                                        Button(opt) {
+                                            guard pickedQuizIdx == nil else { return }
+                                            pickedQuizIdx = idx
+                                            vm.sfx.play(isRight ? .correct : .wrong)
+                                            if isRight {
+                                                Task { await vm.markNaturalSpeechMastered(item.id) }
+                                            }
+                                        }
+                                        .buttonStyle(.borderedProminent)
+                                        .tint(pickedQuizIdx == nil ? .secondary.opacity(0.32) : (isRight ? .green : (isPicked ? .red : .secondary.opacity(0.2))))
+                                    }
+                                    if let p = pickedQuizIdx {
+                                        Text((p == quiz.answerIndex ? "✓ 回答正确！" : "提示：") + quiz.explanationZh)
+                                            .font(.callout.weight(.semibold))
+                                            .foregroundStyle(p == quiz.answerIndex ? .green : .orange)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(6)
+                            }
+                        }
+                    }
+                    .padding(24)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    ContentUnavailableView("请选择一条自然口语现象", systemImage: "ear.and.waveform")
+                        .padding(40)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}

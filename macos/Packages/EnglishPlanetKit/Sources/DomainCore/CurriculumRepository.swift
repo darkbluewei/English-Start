@@ -22,6 +22,9 @@ public actor CurriculumRepository {
         let phrases: [PhraseItem] = try decodeResource("phrases", decoder: decoder)
         let grammar: [GrammarTopicItem] = try decodeResource("grammar", decoder: decoder)
         let speeches: [FamousSpeechDTO] = try decodeResource("speeches", decoder: decoder)
+        let scenarios: [ScenarioItem] = try decodeResource("scenarios", decoder: decoder)
+        let naturalSpeech: [NaturalSpeechItem] = try decodeResource("natural_speech", decoder: decoder)
+        let slang: [SlangItem] = try decodeResource("slang", decoder: decoder)
 
         let bundle = CurriculumBundle(
             manifest: manifest,
@@ -30,7 +33,10 @@ public actor CurriculumRepository {
             vocab: vocab,
             phrases: phrases,
             grammar: grammar,
-            speeches: speeches
+            speeches: speeches,
+            scenarios: scenarios,
+            naturalSpeech: naturalSpeech,
+            slang: slang
         )
         cached = bundle
         return bundle

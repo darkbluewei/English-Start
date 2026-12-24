@@ -26,6 +26,8 @@ public final class AppViewModel {
     public var isFetchingAPI: Bool = false
 
     public let speech = SpeechCoordinator()
+    public let recognizer = SpeechRecognitionCoordinator()
+    public let sfx = SoundEffectsEngine()
     private let repository = CurriculumRepository()
     private let store: PersistenceStore
     private let apiClient: ExpressAPIClient
@@ -172,6 +174,41 @@ public final class AppViewModel {
             profile = try await store.markPackCompleted(packTitle)
         } catch {
             showBanner("保存主题包进度失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func markScenarioCompleted(_ scenarioId: String) async {
+        guard !profile.completedScenarios.contains(scenarioId) else { return }
+        do {
+            profile = try await store.markScenarioCompleted(scenarioId)
+        } catch {
+            showBanner("保存情景对话进度失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func markNaturalSpeechMastered(_ itemId: String) async {
+        guard !profile.masteredNaturalSpeech.contains(itemId) else { return }
+        do {
+            profile = try await store.markNaturalSpeechMastered(itemId)
+        } catch {
+            showBanner("保存自然口语进度失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func markSlangMastered(_ itemId: String) async {
+        guard !profile.masteredSlang.contains(itemId) else { return }
+        do {
+            profile = try await store.markSlangMastered(itemId)
+        } catch {
+            showBanner("保存俚语进度失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func recordGameScore(gameId: String, score: Int, xpBonus: Int = 12) async {
+        do {
+            profile = try await store.recordGameScore(gameId: gameId, score: score, xpBonus: xpBonus)
+        } catch {
+            showBanner("保存游戏记录失败：\(error.localizedDescription)")
         }
     }
 

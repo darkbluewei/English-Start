@@ -36,7 +36,11 @@ public actor PersistenceStore {
             masteredAlphabets: profile.masteredAlphabets,
             masteredPhonics: profile.masteredPhonics,
             masteredGrammar: profile.masteredGrammar,
-            completedPacks: profile.completedPacks
+            completedPacks: profile.completedPacks,
+            completedScenarios: profile.completedScenarios,
+            masteredNaturalSpeech: profile.masteredNaturalSpeech,
+            masteredSlang: profile.masteredSlang,
+            gameBestScores: (try? JSONDecoder().decode([String: Int].self, from: profile.gameBestScoresJSON)) ?? [:]
         )
     }
 
@@ -140,6 +144,48 @@ public actor PersistenceStore {
             profile.xp += 25
             try modelContext.save()
         }
+        return try loadSnapshot()
+    }
+
+    public func markScenarioCompleted(_ scenarioId: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if !profile.completedScenarios.contains(scenarioId) {
+            profile.completedScenarios.append(scenarioId)
+            profile.xp += 15
+            try modelContext.save()
+        }
+        return try loadSnapshot()
+    }
+
+    public func markNaturalSpeechMastered(_ itemId: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if !profile.masteredNaturalSpeech.contains(itemId) {
+            profile.masteredNaturalSpeech.append(itemId)
+            profile.xp += 8
+            try modelContext.save()
+        }
+        return try loadSnapshot()
+    }
+
+    public func markSlangMastered(_ itemId: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if !profile.masteredSlang.contains(itemId) {
+            profile.masteredSlang.append(itemId)
+            profile.xp += 8
+            try modelContext.save()
+        }
+        return try loadSnapshot()
+    }
+
+    public func recordGameScore(gameId: String, score: Int, xpBonus: Int = 12) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        var scores = (try? JSONDecoder().decode([String: Int].self, from: profile.gameBestScoresJSON)) ?? [:]
+        if score > (scores[gameId] ?? 0) {
+            scores[gameId] = score
+            profile.gameBestScoresJSON = (try? JSONEncoder().encode(scores)) ?? Data()
+        }
+        profile.xp += max(0, xpBonus)
+        try modelContext.save()
         return try loadSnapshot()
     }
 
