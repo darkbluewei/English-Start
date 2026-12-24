@@ -198,66 +198,73 @@ struct SentenceFactoryGameView: View {
         return seededSlice(short.isEmpty ? vm.allPhrases : short, count: 5, seed: seed)
     }
 
+    private func buildSentenceBank(for target: PhraseItem) -> (tokens: [String], bank: [String]) {
+        let cleaned = target.en
+            .replacingOccurrences(of: ".", with: "")
+            .replacingOccurrences(of: "!", with: "")
+            .replacingOccurrences(of: "?", with: "")
+        let tokens: [String] = cleaned.split(separator: " ").map(String.init)
+        let salt = round * 13 + seed
+        let bank: [String] = tokens.sorted { a, b in
+            deterministicSortKey(a, salt: salt, modulus: 29) < deterministicSortKey(b, salt: salt, modulus: 29)
+        }
+        return (tokens, bank)
+    }
+
     var body: some View {
         let list = targets
-        Group {
-            if list.isEmpty {
-                ContentUnavailableView("暂无短语数据", systemImage: "hammer")
-            } else {
-                let target = list[min(round, list.count - 1)]
-                let cleaned = target.en
-                    .replacingOccurrences(of: ".", with: "")
-                    .replacingOccurrences(of: "!", with: "")
-                    .replacingOccurrences(of: "?", with: "")
-                let tokens: [String] = cleaned.split(separator: " ").map(String.init)
-                let salt = round * 13 + seed
-                let bank: [String] = tokens.sorted { a, b in
-                    deterministicSortKey(a, salt: salt, modulus: 29) < deterministicSortKey(b, salt: salt, modulus: 29)
-                }
-
-                VStack(spacing: 16) {
-                    Text("第 \(round + 1) / \(list.count) 句 · 请按语序拼接：").font(.callout).foregroundStyle(.secondary)
-                    Text(target.zh).font(.title2.bold())
-                    Text(built.isEmpty ? "点击下方词块拼句…" : built.joined(separator: " "))
-                        .font(.title3.weight(.semibold))
-                        .frame(minHeight: 36)
-                        .foregroundStyle(built.isEmpty ? .tertiary : .blue)
-
-                    HStack(spacing: 8) {
-                        ForEach(Array(bank.enumerated()), id: \.offset) { _, word in
-                            Button(word) { built.append(word); vm.sfx.play(.tap) }
-                                .buttonStyle(.bordered)
-                        }
-                    }
-
-                    HStack(spacing: 12) {
-                        Button("清空") { built = [] }
-                        Button("提交检验") {
-                            let ok = built.map { $0.lowercased() } == tokens.map { $0.lowercased() }
-                            if ok {
-                                onAddScore(25)
-                                vm.sfx.play(.correct)
-                                vm.speak(target.en)
-                                feedback = "✓ 拼句完美：\(target.en)"
-                                built = []
-                                if round + 1 >= list.count {
-                                    onFinish()
-                                } else {
-                                    round += 1
-                                }
-                            } else {
-                                vm.sfx.play(.wrong)
-                                feedback = "语序还不对，参考：\(tokens.joined(separator: " "))"
-                            }
-                        }
-                        .buttonStyle(.borderedProminent)
-                    }
-                    if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.orange) }
-                }
-                .padding(28)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-            }
+        if list.isEmpty {
+            ContentUnavailableView("暂无短语数据", systemImage: "hammer")
+        } else {
+            sentenceRoundView(list: list)
         }
+    }
+
+    private func sentenceRoundView(list: [PhraseItem]) -> some View {
+        let target = list[min(round, list.count - 1)]
+        let data = buildSentenceBank(for: target)
+
+        return VStack(spacing: 16) {
+            Text("第 \(round + 1) / \(list.count) 句 · 请按语序拼接：").font(.callout).foregroundStyle(.secondary)
+            Text(target.zh).font(.title2.bold())
+            Text(built.isEmpty ? "点击下方词块拼句…" : built.joined(separator: " "))
+                .font(.title3.weight(.semibold))
+                .frame(minHeight: 36)
+                .foregroundStyle(built.isEmpty ? .tertiary : .blue)
+
+            HStack(spacing: 8) {
+                ForEach(Array(data.bank.enumerated()), id: \.offset) { _, word in
+                    Button(word) { built.append(word); vm.sfx.play(.tap) }
+                        .buttonStyle(.bordered)
+                }
+            }
+
+            HStack(spacing: 12) {
+                Button("清空") { built = [] }
+                Button("提交检验") {
+                    let ok = built.map { $0.lowercased() } == data.tokens.map { $0.lowercased() }
+                    if ok {
+                        onAddScore(25)
+                        vm.sfx.play(.correct)
+                        vm.speak(target.en)
+                        feedback = "✓ 拼句完美：\(target.en)"
+                        built = []
+                        if round + 1 >= list.count {
+                            onFinish()
+                        } else {
+                            round += 1
+                        }
+                    } else {
+                        vm.sfx.play(.wrong)
+                        feedback = "语序还不对，参考：\(data.tokens.joined(separator: " "))"
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.orange) }
+        }
+        .padding(28)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 }
 
@@ -277,57 +284,59 @@ struct SituationQuestGameView: View {
     }
 
     var body: some View {
-        Group {
-            if let s = activeScenario {
-                let turns = s.interactiveTurns
-                let turn = turns[min(turnIdx, turns.count - 1)]
-                VStack(alignment: .leading, spacing: 14) {
-                    Text("\(s.emoji) \(s.title) · 第 \(turnIdx + 1) / \(turns.count) 轮")
-                        .font(.headline)
-                    GroupBox(s.roleA) {
-                        HStack {
-                            VStack(alignment: .leading) {
-                                Text(turn.npcLine).font(.title3.bold())
-                                Text(turn.npcZh).font(.callout).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Button("听") { vm.speak(turn.npcLine) }
-                        }
-                    }
-                    ForEach(turn.options) { opt in
-                        Button {
-                            vm.speak(opt.en)
-                            if opt.isBest {
-                                onAddScore(30)
-                                vm.sfx.play(.correct)
-                                feedback = "✓ \(opt.feedbackZh)"
-                                if turnIdx + 1 >= turns.count {
-                                    onFinish()
-                                } else {
-                                    turnIdx += 1
-                                }
-                            } else {
-                                vm.sfx.play(.wrong)
-                                feedback = opt.feedbackZh
-                            }
-                        } label: {
-                            VStack(alignment: .leading) {
-                                Text(opt.en).font(.headline)
-                                Text(opt.zh).font(.caption).foregroundStyle(.secondary)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(6)
-                        }
-                        .buttonStyle(.bordered)
-                    }
-                    if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
-                }
-                .padding(24)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-            } else {
-                ContentUnavailableView("暂无情景对话关卡", systemImage: "bubble.left")
-            }
+        if let s = activeScenario {
+            scenarioBody(s)
+        } else {
+            ContentUnavailableView("暂无情景对话关卡", systemImage: "bubble.left")
         }
+    }
+
+    private func scenarioBody(_ s: ScenarioItem) -> some View {
+        let turns = s.interactiveTurns
+        let turn = turns[min(turnIdx, turns.count - 1)]
+        return VStack(alignment: .leading, spacing: 14) {
+            Text("\(s.emoji) \(s.title) · 第 \(turnIdx + 1) / \(turns.count) 轮")
+                .font(.headline)
+            GroupBox(s.roleA) {
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text(turn.npcLine).font(.title3.bold())
+                        Text(turn.npcZh).font(.callout).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button("听") { vm.speak(turn.npcLine) }
+                }
+            }
+            ForEach(turn.options) { opt in
+                Button {
+                    vm.speak(opt.en)
+                    if opt.isBest {
+                        onAddScore(30)
+                        vm.sfx.play(.correct)
+                        feedback = "✓ \(opt.feedbackZh)"
+                        if turnIdx + 1 >= turns.count {
+                            onFinish()
+                        } else {
+                            turnIdx += 1
+                        }
+                    } else {
+                        vm.sfx.play(.wrong)
+                        feedback = opt.feedbackZh
+                    }
+                } label: {
+                    VStack(alignment: .leading) {
+                        Text(opt.en).font(.headline)
+                        Text(opt.zh).font(.caption).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(6)
+                }
+                .buttonStyle(.bordered)
+            }
+            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
+        }
+        .padding(24)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 }
 
@@ -351,47 +360,50 @@ struct DailyChallengeGameView: View {
     @State private var questions: [Q] = []
 
     var body: some View {
-        Group {
+        ZStack {
             if questions.isEmpty {
                 ProgressView("正在生成今日挑战…")
             } else {
-                let q = questions[min(index, questions.count - 1)]
-                VStack(spacing: 16) {
-                    Text("每日挑战 \(index + 1) / \(questions.count) · \(q.tag)").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
-                    ProgressView(value: Double(index), total: Double(questions.count)).frame(maxWidth: 460)
-                    Text(q.prompt).font(.title3.bold()).multilineTextAlignment(.center)
-                    if let spk = q.speakText {
-                        Button("播放发音") { vm.speak(spk) }.buttonStyle(.bordered)
-                    }
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                        ForEach(Array(q.options.enumerated()), id: \.offset) { idx, opt in
-                            Button(opt) {
-                                if idx == q.answerIdx {
-                                    onAddScore(15)
-                                    vm.sfx.play(.correct)
-                                    feedback = "✓ 答对了！"
-                                } else {
-                                    vm.sfx.play(.wrong)
-                                    feedback = "正确答案：\(q.options[q.answerIdx])"
-                                }
-                                if index + 1 >= questions.count {
-                                    onFinish()
-                                } else {
-                                    index += 1
-                                }
-                            }
-                            .buttonStyle(.bordered)
-                            .controlSize(.large)
-                        }
-                    }
-                    .frame(maxWidth: 560)
-                    if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
-                }
-                .padding(28)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+                dailyQuestionBody(questions[min(index, questions.count - 1)])
             }
         }
         .onAppear(perform: buildQuestions)
+    }
+
+    private func dailyQuestionBody(_ q: Q) -> some View {
+        VStack(spacing: 16) {
+            Text("每日挑战 \(index + 1) / \(questions.count) · \(q.tag)").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+            ProgressView(value: Double(index), total: Double(questions.count)).frame(maxWidth: 460)
+            Text(q.prompt).font(.title3.bold()).multilineTextAlignment(.center)
+            if let spk = q.speakText {
+                Button("播放发音") { vm.speak(spk) }.buttonStyle(.bordered)
+            }
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                ForEach(Array(q.options.enumerated()), id: \.offset) { idx, opt in
+                    Button(opt) {
+                        if idx == q.answerIdx {
+                            onAddScore(15)
+                            vm.sfx.play(.correct)
+                            feedback = "✓ 答对了！"
+                        } else {
+                            vm.sfx.play(.wrong)
+                            feedback = "正确答案：\(q.options[q.answerIdx])"
+                        }
+                        if index + 1 >= questions.count {
+                            onFinish()
+                        } else {
+                            index += 1
+                        }
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                }
+            }
+            .frame(maxWidth: 560)
+            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
+        }
+        .padding(28)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private func buildQuestions() {
@@ -497,51 +509,53 @@ struct AudioCatchGameView: View {
 
     var body: some View {
         let pool = seededSlice(vm.allVocabWords, count: 8, seed: seed)
-        Group {
-            if pool.count < 4 {
-                ContentUnavailableView("词汇不足", systemImage: "headphones")
-            } else {
-                let target = pool[round % pool.count]
-                let opts = ([target] + pool.filter { $0.id != target.id }.prefix(3)).sorted { $0.word < $1.word }
-                VStack(spacing: 18) {
-                    Text("第 \(round + 1) / 8 题 · 连击 ×\(max(1, streak))").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
-                    Button { vm.speak(target.word) } label: {
-                        Label("听发音抓词", systemImage: "speaker.wave.3.fill")
-                            .font(.title3.weight(.semibold))
-                            .padding(.horizontal, 20)
-                            .padding(.vertical, 10)
-                    }
-                    .buttonStyle(.borderedProminent)
+        if pool.count < 4 {
+            ContentUnavailableView("词汇不足", systemImage: "headphones")
+        } else {
+            audioCatchBody(pool: pool)
+        }
+    }
 
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                        ForEach(opts) { w in
-                            Button(w.word) {
-                                if w.id == target.id {
-                                    streak += 1
-                                    onAddScore(15 + streak * 3)
-                                    vm.sfx.play(.correct)
-                                } else {
-                                    streak = 0
-                                    vm.sfx.play(.wrong)
-                                }
-                                if round + 1 >= 8 {
-                                    onFinish()
-                                } else {
-                                    round += 1
-                                    vm.speak(pool[round % pool.count].word)
-                                }
-                            }
-                            .buttonStyle(.bordered)
-                            .controlSize(.large)
+    private func audioCatchBody(pool: [VocabItem]) -> some View {
+        let target = pool[round % pool.count]
+        let opts = ([target] + pool.filter { $0.id != target.id }.prefix(3)).sorted { $0.word < $1.word }
+        return VStack(spacing: 18) {
+            Text("第 \(round + 1) / 8 题 · 连击 ×\(max(1, streak))").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+            Button { vm.speak(target.word) } label: {
+                Label("听发音抓词", systemImage: "speaker.wave.3.fill")
+                    .font(.title3.weight(.semibold))
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+            }
+            .buttonStyle(.borderedProminent)
+
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                ForEach(opts) { w in
+                    Button(w.word) {
+                        if w.id == target.id {
+                            streak += 1
+                            onAddScore(15 + streak * 3)
+                            vm.sfx.play(.correct)
+                        } else {
+                            streak = 0
+                            vm.sfx.play(.wrong)
+                        }
+                        if round + 1 >= 8 {
+                            onFinish()
+                        } else {
+                            round += 1
+                            vm.speak(pool[round % pool.count].word)
                         }
                     }
-                    .frame(maxWidth: 460)
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
                 }
-                .padding(28)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-                .onAppear { vm.speak(target.word) }
             }
+            .frame(maxWidth: 460)
         }
+        .padding(28)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .onAppear { vm.speak(target.word) }
     }
 }
 
@@ -565,30 +579,33 @@ struct SoundDetectiveGameView: View {
     @State private var feedback: String?
 
     var body: some View {
-        Group {
+        ZStack {
             if pairs.isEmpty {
                 ProgressView()
             } else {
-                let p = pairs[min(index, pairs.count - 1)]
-                VStack(spacing: 18) {
-                    Text("听两段发音，判断它们是同一个词还是易混词（\(index + 1) / \(pairs.count)）")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    HStack(spacing: 16) {
-                        Button("播放词 A") { vm.speak(p.wordA) }.buttonStyle(.borderedProminent)
-                        Button("播放词 B") { vm.speak(p.wordB) }.buttonStyle(.borderedProminent)
-                    }
-                    HStack(spacing: 14) {
-                        Button("发音相同") { judge(guessSame: true, pair: p) }.buttonStyle(.bordered).controlSize(.large)
-                        Button("易混不同词") { judge(guessSame: false, pair: p) }.buttonStyle(.bordered).controlSize(.large)
-                    }
-                    if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
-                }
-                .padding(28)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+                pairBody(pairs[min(index, pairs.count - 1)])
             }
         }
         .onAppear(perform: buildPairs)
+    }
+
+    private func pairBody(_ p: Pair) -> some View {
+        VStack(spacing: 18) {
+            Text("听两段发音，判断它们是同一个词还是易混词（\(index + 1) / \(pairs.count)）")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            HStack(spacing: 16) {
+                Button("播放词 A") { vm.speak(p.wordA) }.buttonStyle(.borderedProminent)
+                Button("播放词 B") { vm.speak(p.wordB) }.buttonStyle(.borderedProminent)
+            }
+            HStack(spacing: 14) {
+                Button("发音相同") { judge(guessSame: true, pair: p) }.buttonStyle(.bordered).controlSize(.large)
+                Button("易混不同词") { judge(guessSame: false, pair: p) }.buttonStyle(.bordered).controlSize(.large)
+            }
+            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
+        }
+        .padding(28)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private func buildPairs() {
@@ -646,44 +663,46 @@ struct GrammarRocketGameView: View {
 
     var body: some View {
         let list = exercises
-        Group {
-            if list.isEmpty {
-                ContentUnavailableView("暂无语法题", systemImage: "paperplane")
-            } else {
-                let ex = list[min(index, list.count - 1)]
-                VStack(spacing: 16) {
-                    Text("🚀 飞船高度：\(altitude) km · 目标 120 km").font(.headline.monospacedDigit())
-                    ProgressView(value: Double(altitude), total: 120).frame(maxWidth: 420)
-                    Text(ex.promptZh).font(.title3.bold())
-                    if let blank = ex.sentenceWithBlank { Text(blank).font(.title3).foregroundStyle(.blue) }
-                    HStack(spacing: 10) {
-                        ForEach(ex.options ?? [], id: \.self) { opt in
-                            Button(opt) {
-                                if opt == ex.answer {
-                                    altitude += 20
-                                    onAddScore(20)
-                                    vm.sfx.play(.correct)
-                                    feedback = "🚀 推进成功！\(ex.explanationZh)"
-                                } else {
-                                    vm.sfx.play(.wrong)
-                                    feedback = "参考答案：\(ex.answer)"
-                                }
-                                if index + 1 >= list.count {
-                                    onFinish()
-                                } else {
-                                    index += 1
-                                }
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .tint(.indigo)
+        if list.isEmpty {
+            ContentUnavailableView("暂无语法题", systemImage: "paperplane")
+        } else {
+            rocketBody(list: list)
+        }
+    }
+
+    private func rocketBody(list: [GrammarTopicItem.Exercise]) -> some View {
+        let ex = list[min(index, list.count - 1)]
+        return VStack(spacing: 16) {
+            Text("🚀 飞船高度：\(altitude) km · 目标 120 km").font(.headline.monospacedDigit())
+            ProgressView(value: Double(altitude), total: 120).frame(maxWidth: 420)
+            Text(ex.promptZh).font(.title3.bold())
+            if let blank = ex.sentenceWithBlank { Text(blank).font(.title3).foregroundStyle(.blue) }
+            HStack(spacing: 10) {
+                ForEach(ex.options ?? [], id: \.self) { opt in
+                    Button(opt) {
+                        if opt == ex.answer {
+                            altitude += 20
+                            onAddScore(20)
+                            vm.sfx.play(.correct)
+                            feedback = "🚀 推进成功！\(ex.explanationZh)"
+                        } else {
+                            vm.sfx.play(.wrong)
+                            feedback = "参考答案：\(ex.answer)"
+                        }
+                        if index + 1 >= list.count {
+                            onFinish()
+                        } else {
+                            index += 1
                         }
                     }
-                    if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.secondary) }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.indigo)
                 }
-                .padding(28)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
             }
+            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.secondary) }
         }
+        .padding(28)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 }
 
@@ -698,39 +717,41 @@ struct WordFishingGameView: View {
 
     var body: some View {
         let pool = seededSlice(vm.allVocabWords, count: 10, seed: seed)
-        Group {
-            if pool.count < 4 {
-                ContentUnavailableView("词汇不足", systemImage: "drop.fill")
-            } else {
-                let target = pool[round % pool.count]
-                let fishes = ([target] + pool.filter { $0.id != target.id }.prefix(5)).sorted { $0.word < $1.word }
-                VStack(spacing: 18) {
-                    Text("钓起对应意思的小鱼（\(round + 1) / 8）").font(.callout).foregroundStyle(.secondary)
-                    Text("\(target.emoji) \(target.meaning)").font(.largeTitle.bold())
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-                        ForEach(fishes) { f in
-                            Button {
-                                if f.id == target.id {
-                                    onAddScore(18)
-                                    vm.sfx.play(.correct)
-                                    vm.speak(f.word)
-                                } else {
-                                    vm.sfx.play(.wrong)
-                                }
-                                if round + 1 >= 8 { onFinish() } else { round += 1 }
-                            } label: {
-                                Text("🐟 \(f.word)").font(.headline).frame(maxWidth: .infinity, minHeight: 50)
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .tint(.cyan)
-                        }
-                    }
-                    .frame(maxWidth: 520)
-                }
-                .padding(28)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-            }
+        if pool.count < 4 {
+            ContentUnavailableView("词汇不足", systemImage: "drop.fill")
+        } else {
+            fishingBody(pool: pool)
         }
+    }
+
+    private func fishingBody(pool: [VocabItem]) -> some View {
+        let target = pool[round % pool.count]
+        let fishes = ([target] + pool.filter { $0.id != target.id }.prefix(5)).sorted { $0.word < $1.word }
+        return VStack(spacing: 18) {
+            Text("钓起对应意思的小鱼（\(round + 1) / 8）").font(.callout).foregroundStyle(.secondary)
+            Text("\(target.emoji) \(target.meaning)").font(.largeTitle.bold())
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+                ForEach(fishes) { f in
+                    Button {
+                        if f.id == target.id {
+                            onAddScore(18)
+                            vm.sfx.play(.correct)
+                            vm.speak(f.word)
+                        } else {
+                            vm.sfx.play(.wrong)
+                        }
+                        if round + 1 >= 8 { onFinish() } else { round += 1 }
+                    } label: {
+                        Text("🐟 \(f.word)").font(.headline).frame(maxWidth: .infinity, minHeight: 50)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.cyan)
+                }
+            }
+            .frame(maxWidth: 520)
+        }
+        .padding(28)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 }
 
@@ -750,57 +771,59 @@ struct SpeakingRelayGameView: View {
 
     var body: some View {
         let list = prompts
-        Group {
-            if list.isEmpty {
-                ContentUnavailableView("暂无口语接力句子", systemImage: "mic.fill")
-            } else {
-                let target = list[min(leg, list.count - 1)]
-                let isRec = vm.recognizer.isRecording && vm.recognizer.activeTargetID == "relay_\(leg)"
-                VStack(spacing: 16) {
-                    Text("口语接力第 \(leg + 1) / \(list.count) 棒").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
-                    Text(target.en).font(.title.bold()).multilineTextAlignment(.center)
-                    Text(target.zh).font(.headline).foregroundStyle(.secondary)
-
-                    HStack(spacing: 12) {
-                        Button("听示范") { vm.speak(target.en, slowOverride: true) }.buttonStyle(.bordered)
-                        Button {
-                            vm.recognizer.toggleRecording(
-                                targetID: "relay_\(leg)",
-                                expectedText: target.en,
-                                accent: vm.profile.voiceAccent
-                            )
-                        } label: {
-                            Label(isRec ? "停止并评分" : "开口跟读", systemImage: isRec ? "stop.circle.fill" : "mic.fill")
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(isRec ? .red : .blue)
-                    }
-
-                    if let status = vm.recognizer.statusMessage {
-                        Text(status).font(.callout).foregroundStyle(.blue)
-                    }
-                    if let res = vm.recognizer.lastScore {
-                        Text("识别得分：\(res.scorePercent) 分 · \(res.ratingLabel)")
-                            .font(.headline)
-                            .foregroundStyle(res.scorePercent >= 60 ? .green : .orange)
-                    }
-
-                    Button("完成本棒进入下一棒") {
-                        let pts = max(15, (vm.recognizer.lastScore?.scorePercent ?? 60) / 3)
-                        onAddScore(pts)
-                        vm.sfx.play(.correct)
-                        vm.recognizer.resetResult()
-                        if leg + 1 >= list.count {
-                            onFinish()
-                        } else {
-                            leg += 1
-                        }
-                    }
-                    .buttonStyle(.borderedProminent)
-                }
-                .padding(28)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-            }
+        if list.isEmpty {
+            ContentUnavailableView("暂无口语接力句子", systemImage: "mic.fill")
+        } else {
+            relayBody(list: list)
         }
+    }
+
+    private func relayBody(list: [PhraseItem]) -> some View {
+        let target = list[min(leg, list.count - 1)]
+        let isRec = vm.recognizer.isRecording && vm.recognizer.activeTargetID == "relay_\(leg)"
+        return VStack(spacing: 16) {
+            Text("口语接力第 \(leg + 1) / \(list.count) 棒").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+            Text(target.en).font(.title.bold()).multilineTextAlignment(.center)
+            Text(target.zh).font(.headline).foregroundStyle(.secondary)
+
+            HStack(spacing: 12) {
+                Button("听示范") { vm.speak(target.en, slowOverride: true) }.buttonStyle(.bordered)
+                Button {
+                    vm.recognizer.toggleRecording(
+                        targetID: "relay_\(leg)",
+                        expectedText: target.en,
+                        accent: vm.profile.voiceAccent
+                    )
+                } label: {
+                    Label(isRec ? "停止并评分" : "开口跟读", systemImage: isRec ? "stop.circle.fill" : "mic.fill")
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(isRec ? .red : .blue)
+            }
+
+            if let status = vm.recognizer.statusMessage {
+                Text(status).font(.callout).foregroundStyle(.blue)
+            }
+            if let res = vm.recognizer.lastScore {
+                Text("识别得分：\(res.scorePercent) 分 · \(res.ratingLabel)")
+                    .font(.headline)
+                    .foregroundStyle(res.scorePercent >= 60 ? .green : .orange)
+            }
+
+            Button("完成本棒进入下一棒") {
+                let pts = max(15, (vm.recognizer.lastScore?.scorePercent ?? 60) / 3)
+                onAddScore(pts)
+                vm.sfx.play(.correct)
+                vm.recognizer.resetResult()
+                if leg + 1 >= list.count {
+                    onFinish()
+                } else {
+                    leg += 1
+                }
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding(28)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 }
