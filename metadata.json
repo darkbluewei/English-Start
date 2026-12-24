@@ -1,0 +1,6 @@
+{
+  "name": "零基础英语口语星球 / English Start",
+  "description": "面向中文母语者的零基础互动英语口语学习网站，包含字母拼读、474核心词条、291日常短语、12大主题通关包、图解语法、口语角色扮演与发音中心、科学间隔复习与11款互动小游戏。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

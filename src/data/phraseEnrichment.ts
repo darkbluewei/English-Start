@@ -1,0 +1,347 @@
+import { PhraseCategory, PhraseItem, VocabTheme } from '../types';
+
+type CanonicalPhraseCategory = '日常交流' | '旅行' | '餐饮' | '购物' | '交通' | '工作' | '学习' | '情感表达';
+
+const LEGACY_TO_CANONICAL_CATEGORY: Record<string, CanonicalPhraseCategory> = {
+  '日常交流': '日常交流',
+  '旅行': '旅行',
+  '餐饮': '餐饮',
+  '购物': '购物',
+  '交通': '交通',
+  '工作': '工作',
+  '学习': '学习',
+  '情感表达': '情感表达',
+  '问候寒暄': '日常交流',
+  '自我介绍': '日常交流',
+  '沟通澄清': '日常交流',
+  '日常作息': '日常交流',
+  '请求帮助': '旅行',
+  '购物点餐': '购物',
+  '问路交通': '交通',
+  '情绪态度': '情感表达',
+};
+
+interface PhraseMetaOverride {
+  category?: PhraseCategory;
+  theme: VocabTheme;
+  toneReply: string;
+  formalVersion: string;
+  casualVersion: string;
+  chinglishError: string;
+  audioSample?: string;
+}
+
+export const PHRASE_ENRICH_MAP: Record<string, PhraseMetaOverride> = {
+  p001: { category: '日常交流', theme: '自我介绍', toneReply: '微笑回应：I’m good, thanks! And you?（我很好，谢谢！你呢？）', formalVersion: 'Hello, how are you doing today?', casualVersion: "Hey, how's it going?", chinglishError: '别用“How are you? — Fine, thank you, and you?”死板背诵，口语常回 I’m good, thanks!' },
+  p002: { category: '日常交流', theme: '情绪', toneReply: '自然接着问对方：How about you?（你呢？）', formalVersion: 'I am doing very well, thank you.', casualVersion: "I'm good, thanks!", chinglishError: '不要说 I very good，必须带 be 动词 am。' },
+  p003: { category: '日常交流', theme: '时间', toneReply: '愉快回一句：Good morning! Have a good day!（早安！祝今天愉快！）', formalVersion: 'Good morning to you.', casualVersion: 'Morning!', chinglishError: '不要说 Good morning to your morning，简单一句 Morning! 就很地道。' },
+  p004: { category: '日常交流', theme: '时间', toneReply: '点头回应：Good afternoon! How can I help?（下午好！有什么可以帮忙？）', formalVersion: 'Good afternoon, sir or madam.', casualVersion: 'Hey there!', chinglishError: '熟人之间不用太拘谨地喊 Good afternoon，说 Hi 更亲切。' },
+  p005: { category: '日常交流', theme: '时间', toneReply: '温和回应：Good evening! Welcome!（晚上好！欢迎！）', formalVersion: 'Good evening, nice to see you.', casualVersion: 'Evening!', chinglishError: '晚上刚见面不要说 Good night（那是道别晚安），要说 Good evening。' },
+  p006: { category: '日常交流', theme: '时间', toneReply: '温柔道别：Good night! Sleep well!（晚安！睡个好觉！）', formalVersion: 'Have a restful night.', casualVersion: 'Night! Talk tomorrow.', chinglishError: '不要把 Good night 当成晚上见面的问候语。' },
+  p007: { category: '日常交流', theme: '时间', toneReply: '挥手道别：See you! Take care!（回头见！保重！）', formalVersion: 'I look forward to seeing you later.', casualVersion: 'Catch you later!', chinglishError: '不要只逐字翻译成 Look you later，必须用 see。' },
+  p008: { category: '日常交流', theme: '时间', toneReply: '轻松回应：See you tomorrow morning!（明早见！）', formalVersion: 'We will meet again tomorrow.', casualVersion: 'See ya tomorrow!', chinglishError: 'tomorrow 前面不要加介词 on（不说 on tomorrow）。' },
+  p009: { category: '日常交流', theme: '情绪', toneReply: '开心回复：Thank you, you too!（谢谢，你也是！）', formalVersion: 'I wish you a pleasant day.', casualVersion: 'Have a good one!', chinglishError: '听到别人祝你愉快，别只回 Yes，记得回 You too!' },
+  p010: { category: '情感表达', theme: '时间', toneReply: '惊喜回应：Yes! How have you been?（是啊！你最近怎么样？）', formalVersion: 'It has been quite a long time since we met.', casualVersion: 'Long time no see!', chinglishError: '不要把句尾写成 Long time no look，固定用 see。' },
+  p011: { category: '日常交流', theme: '动词', toneReply: '轻松回答：Pretty good! Just busy.（挺好的，就是有点忙。）', formalVersion: 'How have you been lately?', casualVersion: "How's it going?", chinglishError: '不要回 I am going to office（这句是在问近况，不是问你去哪儿）。' },
+  p012: { category: '情感表达', theme: '动词', toneReply: '感谢对方关心：Thanks, you take care too!（谢谢，你也保重！）', formalVersion: 'Please take good care of yourself.', casualVersion: 'Take care!', chinglishError: '不要说 Take care your body，直接 Take care 即可。' },
+  p013: { category: '情感表达', theme: '动词', toneReply: '真诚回应：You are very welcome!（太客气了！）', formalVersion: 'I sincerely appreciate your kindness.', casualVersion: 'Thanks a bunch!', chinglishError: '不要说 Thank you very much much，可以用 so much 强调。' },
+  p014: { category: '日常交流', theme: '动词', toneReply: '友好微笑：Anytime! Glad to help.（随时效劳！很高兴帮到你。）', formalVersion: 'It is my pleasure.', casualVersion: 'No problem at all!', chinglishError: '别逐字说 Not guest / No guest（没有客气），地道说法是 You’re welcome。' },
+  p015: { category: '日常交流', theme: '地点', toneReply: '微笑让步：Sure, go right ahead.（当然，请便。）', formalVersion: 'Pardon me, may I ask a question?', casualVersion: 'Excuse me.', chinglishError: '向陌生人开口问路前要用 Excuse me，不要一上来就说 I’m sorry（那是道歉）。' },
+  p016: { category: '情感表达', theme: '情绪', toneReply: '大度安慰：It is okay, no worries!（没关系，别在意！）', formalVersion: 'I sincerely apologize for that.', casualVersion: 'My bad, sorry!', chinglishError: '不要只说 Sorry sorry 连说，诚恳说一句 I’m sorry 就好。' },
+  p017: { category: '日常交流', theme: '动词', toneReply: '爽快答复：Sure thing! Happy to help.（没问题！很乐意帮忙。）', formalVersion: 'Certainly, I would be glad to.', casualVersion: 'No problem!', chinglishError: '不要逐字翻成 No question（那是“毫无疑问”的意思）。' },
+  p018: { category: '情感表达', theme: '情绪', toneReply: '笑着点头：Same to you!（祝你也一样！）', formalVersion: 'I wish the same for you.', casualVersion: 'You too!', chinglishError: '对方说 Welcome to our city 时不能回 You too，要回 Thank you!' },
+  p019: { category: '情感表达', theme: '形容词', toneReply: '收到鼓励：Thank you! I will try my best!（谢谢！我会加油的！）', formalVersion: 'I wish you the best of luck.', casualVersion: 'Good luck! You got this!', chinglishError: 'luck 不可数，不要说 Good a luck 或 Good lucks。' },
+  p020: { category: '日常交流', theme: '自我介绍', toneReply: '热情回应：Nice to meet you too!（我也很高兴认识你！）', formalVersion: 'It is a pleasure to meet you.', casualVersion: 'Good to meet you!', chinglishError: '老朋友重逢不说 Nice to meet you，要说 Nice to see you again。' },
+  p021: { category: '日常交流', theme: '自我介绍', toneReply: '礼貌报名字：My name is Lin. And yours?（我叫林，你呢？）', formalVersion: 'May I have your name, please?', casualVersion: "What's your name?", chinglishError: '不要说 How to call you?，标准问法是 What’s your name?。' },
+  p022: { category: '日常交流', theme: '自我介绍', toneReply: '友好回应：Nice to meet you, Lin!（很高兴认识你，林！）', formalVersion: 'My name is Lin, nice to meet you.', casualVersion: "Hi, I'm Lin.", chinglishError: '别漏掉 be 动词 is（不要说 My name Lin）。', audioSample: 'My name is Lin.' },
+  p023: { category: '日常交流', theme: '自我介绍', toneReply: '热情交流：Oh nice! Which city in China?（太棒了！中国哪个城市？）', formalVersion: 'I originally come from China.', casualVersion: "I'm from China.", chinglishError: '千万别说 I am come from China，am 和 come 不能连用！' },
+  p024: { category: '旅行', theme: '自我介绍', toneReply: '友好回答：I am from Shanghai.（我来自上海。）', formalVersion: 'May I ask where you are from?', casualVersion: 'Where are you from?', chinglishError: '句末的介词 from 一定不能省掉！' },
+  p025: { category: '日常交流', theme: '自我介绍', toneReply: '爽快记住：Got it, nice name!（记住了，好名字！）', formalVersion: 'Please feel free to call me Alex.', casualVersion: 'Just call me Alex.', chinglishError: '不要说 You can name me...，称呼别人用 call。', audioSample: 'You can call me Alex.' },
+  p026: { category: '日常交流', theme: '地点', toneReply: '顺着聊城市：Oh, Beijing is a great city!（哦，北京是座很棒的城市！）', formalVersion: 'I live in Beijing at the moment.', casualVersion: 'I live in Beijing.', chinglishError: '住在城市前用介词 in，不要说 live at Beijing。' },
+  p027: { category: '工作', theme: '工作', toneReply: '好奇追问：Oh cool! What kind of work do you do?（酷！你具体做什么工作？）', formalVersion: 'I am employed at a technology firm.', casualVersion: 'I work at a company.', chinglishError: '不要说 I work in company（可数名词前要加冠词 a/the）。' },
+  p028: { category: '学习', theme: '学校', toneReply: '鼓励对方：You are doing great! Keep going!（你已经很棒了！加油！）', formalVersion: 'I am currently at a beginner level.', casualVersion: "I'm just starting out.", chinglishError: '不要说 I am a beginer 拼写少了第二个 n，注意是 beginner。' },
+  p029: { category: '学习', theme: '学校', toneReply: '耐心鼓励：Your English is clear! Don’t worry.（你说得很清楚！别担心。）', formalVersion: 'I have a basic knowledge of English.', casualVersion: 'I speak a little English.', chinglishError: '别漏掉 a：little 单独用表示“几乎不会”，a little 才表示“会一点点”。' },
+  p030: { category: '旅行', theme: '自我介绍', toneReply: '寻找共鸣：Me too! Where did you visit?（我也是！你去过哪儿？）', formalVersion: 'Traveling is one of my main hobbies.', casualVersion: 'I love traveling!', chinglishError: '不要说 I very like traveling，程度副词要放句尾：like traveling very much。' },
+  p031: { category: '日常交流', theme: '家庭', toneReply: '微笑打招呼：Hi! Nice to meet you!（嗨！很高兴认识你！）', formalVersion: 'May I introduce my friend to you?', casualVersion: 'Meet my friend!', chinglishError: '介绍眼前的人统一用 This is...，不说 He/She is my friend 当开场。' },
+  p032: { category: '日常交流', theme: '数字', toneReply: '温和回答：He is ten years old.（他十岁了。）', formalVersion: 'May I ask your child’s age?', casualVersion: 'How old are you?', chinglishError: '回答年龄不要说 I am 20 year，必须用复数 years old 或直接说 I am 20。' },
+  p033: { category: '工作', theme: '工作', toneReply: '自然回答：I am a teacher / designer.（我是老师 / 设计师。）', formalVersion: 'What line of work are you in?', casualVersion: 'What do you do?', chinglishError: '不要误答 I am drinking tea（那是在问“你干什么工作”，不是“你在干嘛”）。' },
+  p034: { category: '日常交流', theme: '家庭', toneReply: '羡慕回应：That sounds warm and lively!（听起来好热闹温馨！）', formalVersion: 'We have a rather large family.', casualVersion: 'I have a big family!', chinglishError: '“我家有四口人”不要说 My family has four people，更地道是 There are four people in my family。' },
+  p035: { category: '日常交流', theme: '自我介绍', toneReply: '热情回复：Glad to meet you too!（我也很高兴见到你！）', formalVersion: 'It is a delight to meet you.', casualVersion: 'Glad to meet you!', chinglishError: '不要说 Glad to seeing you，to 后接动词原形 meet。' },
+  p036: { category: '学习', theme: '学校', toneReply: '真诚赞美：Awesome! Practice every day!（太棒了！每天坚持练！）', formalVersion: 'I am currently studying English.', casualVersion: "I'm learning English.", chinglishError: '不要说 I am learning English language，直接说 learning English 即可。' },
+  p037: { category: '日常交流', theme: '情绪', toneReply: '礼貌告别：Me too! See you soon!（我也是！很快再见！）', formalVersion: 'It has been a pleasure speaking with you.', casualVersion: 'Great chatting with you!', chinglishError: '注意用动名词 talking（Nice talking to you），不说 Nice talk to you。' },
+  p038: { category: '旅行', theme: '动词', toneReply: '热心回应：Sure! What do you need?（当然！需要帮什么忙？）', formalVersion: 'Could you please assist me?', casualVersion: 'Can you give me a hand?', chinglishError: '不要直接喊 Help me!（那像遇险求救），日常求助说 Can you help me?。' },
+  p039: { category: '日常交流', theme: '动词', toneReply: '爽快答应：Of course! What is it?（当然可以！什么事？）', formalVersion: 'Would you be so kind as to do me a favor?', casualVersion: 'Can I ask a favor?', chinglishError: '“帮个忙”用 do a favor，不用 make a favor。' },
+  p040: { category: '旅行', theme: '数字', toneReply: '热心接过手机：Sure! Say cheese!（没问题！看镜头笑一个！）', formalVersion: 'Would you mind taking a photograph for us?', casualVersion: 'Could you snap a pic for us?', chinglishError: '拍照用 take a photo，不说 make a photo 或 shoot us（shoot有开枪之意）。' },
+  p041: { category: '日常交流', theme: '时间', toneReply: '礼貌等待：No problem, take your time.（没问题，慢慢来。）', formalVersion: 'Please wait just one moment.', casualVersion: 'Just a sec!', chinglishError: '不要说 Wait me a minute，要说 Wait for me，或直接 Wait a minute。' },
+  p042: { category: '旅行', theme: '地点', toneReply: '热心指点：Look here on the map.（看地图这里。）', formalVersion: 'Could you kindly show me on the map?', casualVersion: 'Show me here, please.', chinglishError: '动词 show 后接宾格 me，不说 show I。' },
+  p043: { category: '学习', theme: '学校', toneReply: '拿起笔配合：Sure, here you go.（好的，写在这里给你。）', formalVersion: 'Could you please write it down for me?', casualVersion: 'Jot it down, please.', chinglishError: '不要只说 write it，加上 down（write it down）才更地道完整。' },
+  p044: { category: '旅行', theme: '地点', toneReply: '店员提供密码：Yes, the password is on the receipt.（可以，密码在小票上。）', formalVersion: 'May I ask for the Wi-Fi access?', casualVersion: "What's the Wi-Fi?", chinglishError: '不要说 Can I open your Wi-Fi?，使用网络动词用 use。' },
+  p045: { category: '旅行', theme: '地点', toneReply: '服务员指插座：Yes, there is an outlet over there.（可以，那边有插座。）', formalVersion: 'Is there a power outlet I might use?', casualVersion: 'Can I plug in my phone here?', chinglishError: '别说 Give my phone electricity，充电动词直接用 charge。' },
+  p046: { category: '旅行', theme: '工作', toneReply: '冷静协助：Stay calm, I am calling 911 now.（别慌，我现在马上打报警电话。）', formalVersion: 'Please contact the police immediately.', casualVersion: 'Call the police!', chinglishError: 'police 永远是集体名词，前面常带 the（the police）。' },
+  p047: { category: '旅行', theme: '身体', toneReply: '紧急帮助：Let us go to the hospital right away.（我们马上送你去医院。）', formalVersion: 'I require medical attention immediately.', casualVersion: 'I need a doctor.', chinglishError: '不要说 I want see doctor，看病要加 a：see a doctor / need a doctor。' },
+  p048: { category: '旅行', theme: '地点', toneReply: '安抚帮助：Let us check the Lost and Found desk.（我们去失物招领处找找看。）', formalVersion: 'I think I lost my passport.', casualVersion: 'I lost my passport!', chinglishError: '丢失某物直接用过去式 lost（I lost...），不说 I losing。' },
+  p049: { category: '日常交流', theme: '地点', toneReply: '友好让座：Sure, nobody is sitting there.（当然，这里没人。）', formalVersion: 'Excuse me, is this seat available?', casualVersion: 'Seat taken?', chinglishError: '不要说 I can sit here? 把疑问语序写反。' },
+  p050: { category: '日常交流', theme: '动词', toneReply: '热心帮扶：Of course! Let me hold it.（当然！我帮你扶着。）', formalVersion: 'Would you please open the door?', casualVersion: 'Hold the door, please!', chinglishError: '英语里礼貌请求加 please，不用中文的“帮我打开门一下”直译成 Help me open door once。' },
+  p051: { category: '工作', theme: '学校', toneReply: '室内回应：Yes, please come in!（请进！）', formalVersion: 'May I come in?', casualVersion: 'Can I come in?', chinglishError: '进门先问 May I come in?，不要没敲门直接推门喊 I come!。' },
+  p052: { category: '日常交流', theme: '身体', toneReply: '跑过来帮忙：Coming! Let us lift it together.（来了！我们一起抬。）', formalVersion: 'Could you please assist me with this?', casualVersion: 'Give me a hand!', chinglishError: 'hand 这里指“帮忙”，不要逐字理解成“把手递给我”。' },
+  p053: { category: '交通', theme: '动词', toneReply: '反应过来道谢：Whoa, thank you!（哇，谢谢提醒！）', formalVersion: 'Please be careful and watch your step.', casualVersion: 'Watch out!', chinglishError: '不要说 Careful! 缺主语或动词，必须说 Be careful! 或 Watch out!。' },
+  p054: { category: '工作', theme: '工作', toneReply: '耐心等待：Sure, take your time.（好的，不急，你慢慢查。）', formalVersion: 'Allow me a moment to verify that.', casualVersion: 'Let me check.', chinglishError: '不要说 Let me look look，英文不说重叠动词，用 check 或 have a look。' },
+  p055: { category: '旅行', theme: '学校', toneReply: '热心解释：Sure, it means "Exit Only".（好的，意思是“仅限出口”。）', formalVersion: 'Could you help translate this for me?', casualVersion: 'What does this say?', chinglishError: 'translate 读作重音在后，别和 transport 混淆。' },
+  p056: { category: '情感表达', theme: '动词', toneReply: '热情回复：My pleasure! Happy to help!（不客气！很高兴帮到你！）', formalVersion: 'Thank you very much for your assistance.', casualVersion: 'Thanks for helping!', chinglishError: 'for 后面接名词 help，不能接动词原形 Thank you for help me。' },
+  p057: { category: '购物', theme: '购物', toneReply: '店员报价：It is fifteen dollars.（一共15美元。）', formalVersion: 'May I ask the price of this item?', casualVersion: 'How much is this?', chinglishError: '不要说 How many money?，问价格固定用 How much。' },
+  p058: { category: '购物', theme: '购物', toneReply: '店员开心打包：Great choice! Let me bag it for you.（好眼光！我帮您装起来。）', formalVersion: 'I would like to purchase this item.', casualVersion: "I'll take it.", chinglishError: '口语决定买下来不说 I buy it，地道表达是 I’ll take it!。' },
+  p059: { category: '购物', theme: '购物', toneReply: '店员礼貌退后：Take your time! Let me know if you need anything.（您慢慢看！有需要叫我。）', formalVersion: 'I am simply browsing, thank you.', casualVersion: 'Just looking, thanks!', chinglishError: '逛街不想被跟着推销，别说 I don’t buy，礼貌说 Just looking, thank you。' },
+  p060: { category: '购物', theme: '购物', toneReply: '店员指引试衣间：Sure! The fitting room is on the left.（可以！试衣间在左边。）', formalVersion: 'Would it be possible to try this on?', casualVersion: 'Can I try this on?', chinglishError: '试穿用 try on，this 可以放中间（try this on）。' },
+  p061: { category: '购物', theme: '购物', toneReply: '店员去查库存：Let me check in the back for you.（我去仓库给您查一下。）', formalVersion: 'Do you carry this item in a larger size?', casualVersion: 'Got a bigger size?', chinglishError: '不要说 big number（那是大数字），衣服尺码用 size！' },
+  p062: { category: '购物', theme: '购物', toneReply: '收银员指引：Yes, just tap your card right here.（可以，在这里刷卡感应就行。）', formalVersion: 'Do you accept credit card payments?', casualVersion: 'Can I pay by card?', chinglishError: '刷卡用 by card，不要说 use card pay。' },
+  p063: { category: '购物', theme: '购物', toneReply: '收银员确认：Yes, cash is totally fine.（收的，现金完全没问题。）', formalVersion: 'Do you accept cash payments?', casualVersion: 'Cash okay?', chinglishError: '付现金是 pay in cash，收现金是 take cash。' },
+  p064: { category: '购物', theme: '形容词', toneReply: '店员回应：We have a cheaper one over here.（我们这边有更实惠的款式。）', formalVersion: 'That price is slightly above my budget.', casualVersion: 'Too pricey for me.', chinglishError: '不能说 The price is expensive（价格只能说 high/low，东西才说 expensive）。' },
+  p065: { category: '购物', theme: '购物', toneReply: '顾客回复：Yes, please. / No, I am good.（好的，谢谢。 / 不用啦。）', formalVersion: 'Would you like a shopping bag?', casualVersion: 'Need a bag?', chinglishError: '不要用 Plastic bag? 直接生硬发问，店员常问 Do you need a bag?。' },
+  p066: { category: '餐饮', theme: '食物', toneReply: '服务员带位：Right this way, please!（这边请！）', formalVersion: 'May we have a table for two, please?', casualVersion: 'Table for two, please.', chinglishError: '两位桌不要说 Two people table，地道固定用 Table for two。' },
+  p067: { category: '餐饮', theme: '食物', toneReply: '服务员递菜单：Here you go! Take your time.（给您菜单！请慢慢挑。）', formalVersion: 'Could I please see the menu?', casualVersion: 'Menu, please?', chinglishError: '点菜菜单是 menu，电脑/手机功能菜单也是 menu，别用 look the menu（看菜单用 see）。' },
+  p068: { category: '餐饮', theme: '食物', toneReply: '服务员记录：Sure! Anything else?（好的！还需要别的吗？）', formalVersion: 'I would like a cup of coffee, please.', casualVersion: "I'll have a coffee.", chinglishError: '不要对服务员说 I want...，用 I would like... 或 Can I get... 礼貌很多！', audioSample: 'I would like a cup of coffee, please.' },
+  p069: { category: '餐饮', theme: '食物', toneReply: '顾客回答：For here, please. / To go, please.（堂食。 / 打包带走。）', formalVersion: 'Will you be dining in or taking out?', casualVersion: 'For here or to go?', chinglishError: '别听成 Four here，这里 for 表示“在这里吃”。' },
+  p070: { category: '餐饮', theme: '食物', toneReply: '服务员热情推荐：Our beef noodles are super popular!（我们的牛肉面超受欢迎！）', formalVersion: 'What dishes would you recommend?', casualVersion: "What's good here?", chinglishError: '不要问 What is delicious?，地道点菜问法是 What do you recommend?。' },
+  p071: { category: '餐饮', theme: '购物', toneReply: '服务员回应：Right away! Here is your bill.（马上来！这是您的账单。）', formalVersion: 'May I have the check, please?', casualVersion: 'Check, please!', chinglishError: '在餐厅别说 Pay money!，直接举手礼貌说 Check, please!。' },
+  p072: { category: '餐饮', theme: '食物', toneReply: '服务员记下备注：Got it, mild spice for you.（明白了，给您做微辣/不辣。）', formalVersion: 'Could you please make it mild?', casualVersion: 'Not too spicy, please.', chinglishError: '形容食物辣用 spicy 或 hot，不要只用 pepper（那是胡椒粉）。' },
+  p073: { category: '餐饮', theme: '食物', toneReply: '厨师或主人开心道：I am so glad you like it!（真高兴你喜欢！）', formalVersion: 'This meal is truly delicious!', casualVersion: 'So good! Yummy!', chinglishError: '不要说 Very delicious（delicious 本身就有“非常好吃”之意，用 This is delicious 或 Really delicious）。' },
+  p074: { category: '购物', theme: '购物', toneReply: '司机或店员道谢：Thank you very much! Have a nice day!（非常感谢！祝您愉快！）', formalVersion: 'Please keep the rest as a tip.', casualVersion: 'Keep the change!', chinglishError: '不要说 Don’t give me money back，简洁一句 Keep the change 即可。' },
+  p075: { category: '购物', theme: '购物', toneReply: '店员核对：Thank you, let me help you process that.（谢谢，我帮您办理。）', formalVersion: 'Here is the receipt for my purchase.', casualVersion: 'Got my receipt right here.', chinglishError: 'receipt 里的字母 p 完全不发音！' },
+  p076: { category: '旅行', theme: '地点', toneReply: '服务员指路：Walk straight and it is on your right.（直走就在您右手边。）', formalVersion: 'Excuse me, could you tell me where the restroom is?', casualVersion: "Where's the bathroom?", chinglishError: '北美公共场合尽量别问 Where is WC?，问 bathroom 或 restroom 更地道。' },
+  p077: { category: '交通', theme: '交通', toneReply: '路人指路：Take bus number five over there.（去那边坐5路公交车。）', formalVersion: 'Could you tell me how to get to the station?', casualVersion: 'How do I get to the station?', chinglishError: '问去哪儿怎么走不常用 How can I go to...?，更常用 How do I get to...?。', audioSample: 'How do I get to the subway station?' },
+  p078: { category: '交通', theme: '交通', toneReply: '确认方向：Okay, straight ahead. Thank you!（好的，一直往前，谢谢！）', formalVersion: 'Please proceed straight ahead.', casualVersion: 'Go straight!', chinglishError: '别漏掉 ahead 或拼错 straight，不要说 go direct。' },
+  p079: { category: '交通', theme: '地点', toneReply: '点头记住：Left at the corner, got it!（拐角左转，记住了！）', formalVersion: 'Please turn left at the next corner.', casualVersion: 'Make a left at the corner.', chinglishError: '在拐角处用介词 at（at the corner）。' },
+  p080: { category: '交通', theme: '颜色', toneReply: '司机确认：Got it, right turn at the light.（好的，红绿灯右转。）', formalVersion: 'Turn right at the upcoming traffic light.', casualVersion: 'Turn right at the light.', chinglishError: '红绿灯叫 traffic light，不要逐字直译成 red green light!。' },
+  p081: { category: '交通', theme: '形容词', toneReply: '路人回答：Not far, about ten minutes on foot.（不远，走路大概十分钟。）', formalVersion: 'Is it quite far from our current location?', casualVersion: 'Is it far?', chinglishError: '不要说 Is it long from here?（long 指长度，距离远近用 far）。' },
+  p082: { category: '交通', theme: '情绪', toneReply: '热心帮助：Don’t worry! Let me help you check the map.（别急！我帮你看看地图。）', formalVersion: 'I seem to have lost my way.', casualVersion: "I'm lost.", chinglishError: '“我迷路了”固定用 I’m lost，不用 I lose my road。' },
+  p083: { category: '交通', theme: '交通', toneReply: '路人指引：Just across the street on your left.（就在马路对面左手边。）', formalVersion: 'Could you point me toward the subway station?', casualVersion: "Where's the subway?", chinglishError: '地铁美式叫 subway，英式叫 underground / tube，别说 under-train。' },
+  p084: { category: '交通', theme: '交通', toneReply: '司机确认：Sure! Hop in, it is twenty minutes away.（好的！上车吧，大概20分钟。）', formalVersion: 'Could you please drive me to this address?', casualVersion: 'To this address, please.', chinglishError: '不要说 Send me to this place，坐车送我去某地用 take me to。' },
+  p085: { category: '交通', theme: '动词', toneReply: '司机靠边停：Okay, pulling over right now!（好的，马上靠边停！）', formalVersion: 'You may drop me off right here, thank you.', casualVersion: 'Stop here, please!', chinglishError: '别喊 Parking here!（那是长期停放车辆），让司机下客用 Stop here / Drop me off。' },
+  p086: { category: '交通', theme: '时间', toneReply: '回答耗时：About thirty minutes by subway.（坐地铁大概三十分钟。）', formalVersion: 'Approximately how long will the trip take?', casualVersion: 'How long does it take?', chinglishError: '路程耗时主语用 it，动词用 take，不说 How long does it need?。' },
+  p087: { category: '交通', theme: '数字', toneReply: '售票员询问：Single or return?（单程还是往返？）', formalVersion: 'I would like to purchase one ticket to London.', casualVersion: 'One ticket to London, please.', chinglishError: '去某地的车票用介词 to，不用 go（不说 a ticket go London）。' },
+  p088: { category: '交通', theme: '数字', toneReply: '工作人员指引：Platform three, just downstairs.（三号站台，下楼就是。）', formalVersion: 'Could you tell me which platform the train departs from?', casualVersion: 'Which platform?', chinglishError: '火车地铁用 platform，飞机登机口用 gate，别混用。' },
+  p089: { category: '交通', theme: '地点', toneReply: '司机回答：Yes, hop on! / No, cross the street.（去的，上车吧！/ 不去，去马路对面坐。）', formalVersion: 'Does this bus travel to the downtown area?', casualVersion: 'Does this go downtown?', chinglishError: 'downtown 前面不加 to（go downtown，不说 go to downtown）。' },
+  p090: { category: '交通', theme: '数字', toneReply: '热心乘客提醒：Get off in three stops. I will tell you!（再过三站下，我到时候提醒你！）', formalVersion: 'Could you let me know which stop to get off at?', casualVersion: 'Where do I get off?', chinglishError: '下车用 get off，不要说 get down（get down 是蹲下/趴下）。' },
+  p091: { category: '交通', theme: '地点', toneReply: '清晰记住：Right next to the bank, thanks!（就在银行紧挨着，谢谢！）', formalVersion: 'It is located directly beside the bank.', casualVersion: 'Next to the bank.', chinglishError: 'next 后面必须带 to 才能接地点名词（next to the bank）。' },
+  p092: { category: '交通', theme: '地点', toneReply: '顺着视线看去：Oh, I see it now! Thank you!（哦，我看到啦！谢谢！）', formalVersion: 'It is located directly across the street.', casualVersion: 'Right across the street.', chinglishError: '不要说 on the opposite street（那成了“相反的街道”），固定用 across the street。' },
+  p093: { category: '旅行', theme: '时间', toneReply: '前台热情欢迎：Welcome! May I see your passport?（欢迎！请出示一下护照。）', formalVersion: 'Hello, I have a reservation under the name of...', casualVersion: 'I booked a room!', chinglishError: '预订好房间说 I have a reservation，不说 I order a room（order通常指点菜下单）。' },
+  p094: { category: '旅行', theme: '时间', toneReply: '前台答复：Check-out is at twelve noon.（中午十二点退房。）', formalVersion: 'Could you inform me of the check-out time?', casualVersion: 'When is check-out?', chinglishError: '不要说 What time go out hotel?，入住是 check-in，退房是 check-out。' },
+  p095: { category: '日常交流', theme: '学校', toneReply: '对方放慢解释：No worries! Let me say it in an easier way.（没关系！我换个简单点的说法。）', formalVersion: 'I beg your pardon, I did not quite understand.', casualVersion: "Sorry, didn't catch that.", chinglishError: '不要说 I don’t know your mouth，没听懂坦然说 I don’t understand。' },
+  p096: { category: '日常交流', theme: '动词', toneReply: '友好重复：Sure! I said turn right at the gate.（好的！我说的是在大门口右转。）', formalVersion: 'Could you please repeat that one more time?', casualVersion: 'Say that again?', chinglishError: '别对陌生人只喊 What? 或 Huh?，礼貌用 Could you say that again?。' },
+  p097: { category: '学习', theme: '动词', toneReply: '耐心放慢：Of course! Let me slow down for you.（当然！我为你放慢语速。）', formalVersion: 'Would you mind speaking a bit more slowly?', casualVersion: 'Slower, please.', chinglishError: '修饰动词 speak 用副词 slowly，不要说 speak slow。' },
+  p098: { category: '学习', theme: '学校', toneReply: '热心解释：It means the way out!（它的意思是出口！）', formalVersion: 'Could you explain what that term means?', casualVersion: 'What does that mean?', chinglishError: '不要说 What means this?，必须用助动词 does：What does that mean?。' },
+  p099: { category: '学习', theme: '学校', toneReply: '热心教你：We call it a "backpack" in English.（英语里我们叫它“backpack”。）', formalVersion: 'How do you express this word in English?', casualVersion: 'What is this in English?', chinglishError: '“用英语”介词用 in（in English），不能用 use English 或 by English。' },
+  p100: { category: '学习', theme: '学校', toneReply: '逐字母拼给你：Sure, it is A-L-E-X.（好的，是 A-L-E-X。）', formalVersion: 'Could you please spell that for me?', casualVersion: 'How do you spell that?', chinglishError: '不要说 How to write the letter?，问单词拼写固定用 How do you spell that?。' },
+  p101: { category: '日常交流', theme: '情绪', toneReply: '耐心等待：Take your time, no rush!（慢慢想，不着急！）', formalVersion: 'Allow me a moment to think about that.', casualVersion: 'Hmm, let me think.', chinglishError: '想事情停顿时别一直说“那个那个”，说 Let me think 既自然又有礼貌。' },
+  p102: { category: '日常交流', theme: '学校', toneReply: '继续交流：Great! Let us try it together.（太好了！我们一起试试。）', formalVersion: 'Now I understand completely.', casualVersion: 'Oh, I see!', chinglishError: '这里 I see 不是“我看见”，而是“我明白啦”。' },
+  p103: { category: '工作', theme: '工作', toneReply: '确认无误：Awesome! See you at five.（太好了！五点见。）', formalVersion: 'Understood, thank you for confirming.', casualVersion: 'Got it!', chinglishError: '收到确认用 Got it!，不用 Received!（那个像机器回执）。' },
+  p104: { category: '日常交流', theme: '情绪', toneReply: '提议查证：No worries, let us check together.（没关系，我们一起查一下。）', formalVersion: 'I am not entirely certain about that.', casualVersion: 'Not sure.', chinglishError: '不要说 I am no sure，否定形容词用 not（I’m not sure）。' },
+  p105: { category: '工作', theme: '形容词', toneReply: '达成共识：Glad we agree! Let us do it.（很高兴我们想法一致！那就这么办。）', formalVersion: 'I completely agree with your point.', casualVersion: 'You are right!', chinglishError: '不要说 You right，记得加上 be 动词 are。' },
+  p106: { category: '工作', theme: '工作', toneReply: '赞同继续：Exactly! That is why we start early.（正是！这就是为什么我们要早点开始。）', formalVersion: 'That is a very logical explanation.', casualVersion: 'Makes total sense!', chinglishError: '主语 That 是单数，动词 make 要加 s：That makes sense。' },
+  p107: { category: '情感表达', theme: '情绪', toneReply: '兴奋分享：Yes! Really! It was awesome!（真的！太厉害了！）', formalVersion: 'Is that really true?', casualVersion: 'Really? No way!', chinglishError: 'Really 语调上扬表惊讶，不要重读成平淡陈述句。' },
+  p108: { category: '日常交流', theme: '形容词', toneReply: '开心致谢：Thank you so much!（太感谢你了！）', formalVersion: 'Certainly, I would be happy to.', casualVersion: 'Of course! Sure!', chinglishError: '如果别人问“你不介意吧？”，直接用 Sure / Go ahead 回答最清楚，免得误会。' },
+  p109: { category: '日常交流', theme: '学校', toneReply: '温和安慰：No problem! It happens to everyone.（没关系！每个人都会忘。）', formalVersion: 'I apologize, it seems I have forgotten.', casualVersion: 'Oops, I forgot!', chinglishError: '表示“刚刚忘了”常用过去式 forgot，不说 I forgetted。' },
+  p110: { category: '情感表达', theme: '情绪', toneReply: '松一口气：Thank you for understanding!（谢谢你的体谅！）', formalVersion: 'Please do not worry about it at all.', casualVersion: 'Never mind!', chinglishError: '注意用微笑和柔和语气说 Never mind，表示宽慰而非生气。' },
+  p111: { category: '情感表达', theme: '情绪', toneReply: '倾诉说明：I missed the last subway train.（我错过末班地铁了。）', formalVersion: 'May I ask what happened?', casualVersion: 'What happened?', chinglishError: '不要说 What is happened?，happen 没有被动语态，直接 What happened?。' },
+  p112: { category: '情感表达', theme: '情绪', toneReply: '笑出声来：Haha, you really got me!（哈哈，差点被你骗到！）', formalVersion: 'Please excuse me, I was only joking.', casualVersion: 'Just kidding!', chinglishError: '开玩笑动词用 kid（I’m kidding），不要说 I am joking you。' },
+  p113: { category: '工作', theme: '时间', toneReply: '电话那头：Sure, I will wait.（好的，我等着。）', formalVersion: 'Could you please hold the line for a moment?', casualVersion: 'Hold on, please.', chinglishError: '打电话等一下不用 Wait phone，固定说 Hold on, please。' },
+  p114: { category: '情感表达', theme: '情绪', toneReply: '欢呼击掌：Awesome! Let us do it tonight!（太棒了！今晚就去！）', formalVersion: 'That sounds like a wonderful plan!', casualVersion: 'Sounds great!', chinglishError: '主语 That 为单数，sound 一定要加 s（sounds great）。' },
+  p115: { category: '情感表达', theme: '工作', toneReply: '开心接下夸奖：Thank you! I practiced a lot!（谢谢！我练了好久呢！）', formalVersion: 'Excellent work! Well done.', casualVersion: 'Good job!', chinglishError: '不要说 Good work you，夸别人直接说 Good job! 或 Well done!。' },
+  p116: { category: '情感表达', theme: '情绪', toneReply: '分享喜悦：I am happy for you too!（我也为你开心！）', formalVersion: 'I am feeling wonderfully happy today!', casualVersion: 'So happy!', chinglishError: '不要说 I very happy，前面需要加 am 和 so / really。' },
+  p117: { category: '情感表达', theme: '身体', toneReply: '贴心关心：Let us sit down and rest a bit.（我们坐下来歇一会儿吧。）', formalVersion: 'I am feeling quite tired today.', casualVersion: "I'm tired.", chinglishError: '形容人“感到累”用 tired（I am tired），不说 I am tiring（那是“令人疲惫的”）。' },
+  p118: { category: '餐饮', theme: '食物', toneReply: '提议去吃：Me too! Let us grab lunch now.（我也是！咱们去吃午饭吧。）', formalVersion: 'I am getting quite hungry. Shall we eat?', casualVersion: "I'm starving!", chinglishError: '千万别说 I have hungry，感受状态用 I am hungry。' },
+  p119: { category: '餐饮', theme: '食物', toneReply: '递上水杯：Here, have a glass of water.（来，喝杯水吧。）', formalVersion: 'I would really like something to drink.', casualVersion: "I'm thirsty.", chinglishError: '注意拼写是 thirsty（有 r），读音咬舌，不是“瑟斯提”。' },
+  p120: { category: '情感表达', theme: '情绪', toneReply: '深呼吸放松：Thanks, I feel much better now.（谢谢，我现在放松多了。）', formalVersion: 'Please relax and take your time.', casualVersion: 'Take it easy!', chinglishError: '“放轻松”用 easy，不要说 Take it relax。' },
+  p121: { category: '情感表达', theme: '情绪', toneReply: '安心下来：Thanks! That helps a lot.（谢谢！听了安心多了。）', formalVersion: 'Please do not worry about it.', casualVersion: "Don't worry!", chinglishError: '安慰人别说 Don’t afraid，用 Don’t worry 或 Don’t be afraid。' },
+  p122: { category: '日常交流', theme: '情绪', toneReply: '开心松口气：Thanks! You are so kind.（谢谢！你人真好。）', formalVersion: 'There is no need to worry at all.', casualVersion: 'No worries!', chinglishError: '口语习惯用复数 worries（No worries!）。' },
+  p123: { category: '情感表达', theme: '形容词', toneReply: '开心笑了：I am glad you love it!（真高兴你这么喜欢！）', formalVersion: 'I really appreciate this!', casualVersion: 'Love it!', chinglishError: '不要说 I love it very much? 可以，但日常直接 I love it! 最自然饱含热情。' },
+  p124: { category: '工作', theme: '工作', toneReply: '继续推进：Great! Then let us start.（太棒了！那我们开始吧。）', formalVersion: 'I completely agree with you.', casualVersion: 'I totally agree!', chinglishError: '千万人易错点：不要说 I am agree!，直接说 I agree!。' },
+  p125: { category: '日常交流', theme: '情绪', toneReply: '击掌共鸣：Haha, we think alike!（哈哈，英雄所见略同！）', formalVersion: 'I feel the exact same way.', casualVersion: 'Same here! / Me too!', chinglishError: '别人说否定句（I don’t like coffee）时不能回 Me too，要回 Me neither!。' },
+  p126: { category: '情感表达', theme: '情绪', toneReply: '乐观鼓励：Maybe next time!（下次还有机会！）', formalVersion: 'That is really too bad.', casualVersion: 'What a pity! / Too bad!', chinglishError: '不要漏掉不定冠词 a（What a pity!）。' },
+  p127: { category: '情感表达', theme: '情绪', toneReply: '一起期待：Me too! It is going to be fun!（我也是！一定会很好玩的！）', formalVersion: 'I am looking forward to it very much!', casualVersion: "I'm so excited! / Can't wait!", chinglishError: '形容人“我很兴奋”用 excited（-ed），不说 I am exciting（那是“我是令人兴奋的”）。' },
+  p128: { category: '情感表达', theme: '工作', toneReply: '欣喜致谢：Thank you so much!（非常感谢！）', formalVersion: 'Congratulations! Well done!', casualVersion: 'Congrats!', chinglishError: '拼写与口语都常用复数 Congratulations!（带 s）。' },
+  p129: { category: '日常交流', theme: '动词', toneReply: '果断拍板：Okay! Then let us have noodles!（行！那我们吃面条吧！）', formalVersion: 'Please feel free to decide.', casualVersion: 'Up to you!', chinglishError: '不要直接甩一句 Whatever（单说显敷衍），用 It’s up to you 最友好。' },
+  p130: { category: '情感表达', theme: '形容词', toneReply: '自豪开心：Right?! Looks incredible!（是吧？！太震撼了！）', formalVersion: 'That looks truly wonderful!', casualVersion: 'Awesome! / Amazing!', chinglishError: '不要说 That is very amazing 过于频繁，直接 Really amazing! 更地道。' },
+  p131: { category: '情感表达', theme: '家庭', toneReply: '备受鼓舞：Thank you! I will keep going!（谢谢！我会继续努力！）', formalVersion: 'You should be proud of yourself.', casualVersion: "I'm proud of you!", chinglishError: 'proud 后面固定接 of（proud of you），不用 for。' },
+  p132: { category: '日常交流', theme: '形容词', toneReply: '轻松一笑：Okay, good!（好的，那太好啦！）', formalVersion: 'It is not a problem at all.', casualVersion: 'No big deal.', chinglishError: '不要说 It has no matter，固定用 It does not / doesn’t matter。' },
+  p133: { category: '日常交流', theme: '时间', toneReply: '交流作息：Oh, that is quite early!（哦，挺早的！）', formalVersion: "I usually wake up at seven o'clock.", casualVersion: 'I get up at seven.', chinglishError: '在几点钟用介词 at，不说 in seven。' },
+  p134: { category: '餐饮', theme: '食物', toneReply: '家人回应：Coming! Smells wonderful!（来了！好香啊！）', formalVersion: 'Breakfast is ready now.', casualVersion: 'Breakfast time!', chinglishError: 'Time for + 名词（breakfast），不用 Time to breakfast（除非加 eat：Time to eat breakfast）。' },
+  p135: { category: '交通', theme: '交通', toneReply: '聊聊通勤：Oh, that is very convenient!（哦，坐地铁好方便！）', formalVersion: 'I take the subway to work.', casualVersion: 'I take the subway.', chinglishError: 'by + 交通工具中间不加 the（by subway / by bus）。' },
+  p136: { category: '日常交流', theme: '时间', toneReply: '看表回答：It is half past nine.（现在九点半了。）', formalVersion: 'Excuse me, could you tell me the time?', casualVersion: 'Got the time?', chinglishError: '千万别说 What time is now?，英语问时间必须用 What time is it?。' },
+  p137: { category: '工作', theme: '时间', toneReply: '朋友理解：Take your time, drive safe!（不急，路上安全第一！）', formalVersion: 'I am sorry, I am running a little late.', casualVersion: 'Running late!', chinglishError: '不要说 I will late，形容词 late 前面要加 be 动词（I’ll be late）或说 I’m running late。' },
+  p138: { category: '学习', theme: '时间', toneReply: '点头赞同：Good idea! Let us grab some water.（好主意！去喝口水吧。）', formalVersion: 'Shall we take a short break?', casualVersion: "Let's take five!", chinglishError: '休息一下不说 rest a rest，用 take a break 或 have a rest。' },
+  p139: { category: '日常交流', theme: '动词', toneReply: '随意回复：Just watching TV at home.（就在家看电视呢。）', formalVersion: 'What are you currently working on?', casualVersion: 'What are you up to?', chinglishError: '问“在干嘛”不能漏掉 be 动词 are，不说 What you doing?（书面与初学者应写全）。' },
+  p140: { category: '交通', theme: '交通', toneReply: '开心回复：Great! See you in five minutes!（太好了！五分钟后见！）', formalVersion: 'I am on my way there now.', casualVersion: 'OMW! On my way!', chinglishError: '在路上是 on my way，不说 in my road。' },
+  p141: { category: '日常交流', theme: '动词', toneReply: '挥手送别：Okay! Safe travels home!（好的！回家路上小心！）', formalVersion: 'I really must be leaving now.', casualVersion: 'Gotta run!', chinglishError: '不要说 I must go home now 语法可以，但日常更地道柔和是 I have to go。' },
+  p142: { category: '日常交流', theme: '家庭', toneReply: '点头起身：Sure, let us head back.（好，我们回去吧。）', formalVersion: 'It is time for us to return home.', casualVersion: 'Time to head home.', chinglishError: 'go home 中间绝对不能加 to！' },
+  p143: { category: '日常交流', theme: '家庭', toneReply: '家人迎接：Welcome home! Dinner is ready!（欢迎回家！晚饭好啦！）', formalVersion: 'I have returned home.', casualVersion: "I'm back!", chinglishError: '不说 I come back home! 当日常进门问候，简单一句 I’m home! 最温暖。' },
+  p144: { category: '餐饮', theme: '食物', toneReply: '开心揭晓：We are having dumplings and soup!（今晚吃饺子和汤！）', formalVersion: 'What will we be having for dinner tonight?', casualVersion: "What's for dinner?", chinglishError: '不要说 What eat tonight?，问“某顿饭吃什么”固定用 What’s for + 餐名。' },
+  p145: { category: '日常交流', theme: '身体', toneReply: '递上纸巾：Sure, the sink is right over there.（好，洗手池就在那边。）', formalVersion: 'Excuse me, I need to wash my hands.', casualVersion: 'Gonna wash up first.', chinglishError: '两只手记得加复数 s：hands。' },
+  p146: { category: '情感表达', theme: '家庭', toneReply: '温和分享：Pretty busy, but very good!（挺忙的，不过过得挺开心！）', formalVersion: 'How did your day go today?', casualVersion: 'How was your day?', chinglishError: '回顾白天过得怎样要用过去式 was，不用 How is your day?。' },
+  p147: { category: '日常交流', theme: '天气', toneReply: '望向窗外：It is sunny and cool today!（今天晴朗又凉爽！）', formalVersion: 'Could you tell me the weather forecast for today?', casualVersion: "How's the weather?", chinglishError: '不要漏掉 like：What’s the weather like?；或者直接用 How’s the weather?。' },
+  p148: { category: '日常交流', theme: '天气', toneReply: '提醒拿伞：Oh thanks, let me grab my umbrella!（谢谢提醒，我去拿伞！）', formalVersion: 'It appears to be raining outdoors.', casualVersion: "It's pouring outside!", chinglishError: '天气主语只能用 It（It is raining），千万别说 Today is raining!。' },
+  p149: { category: '日常交流', theme: '时间', toneReply: '赞同作息：Early sleep is so healthy!（早睡太健康了！）', formalVersion: "I usually go to bed at ten o'clock.", casualVersion: 'I hit the bed at ten.', chinglishError: '去睡觉固定不加 the（go to bed），加了 the（go to the bed）是指走到床边。' },
+  p150: { category: '学习', theme: '学校', toneReply: '相互鼓掌：Yes! Keep practicing every day!（没错！每天坚持练习！）', formalVersion: 'Consistent practice builds confidence.', casualVersion: 'Practice makes perfect!', chinglishError: '主语 Practice 为不可数，所以动词 make 必须用三单 makes！' },
+  p191: { category: '工作', theme: '数字', toneReply: '对方记下号码：Got it, let me read it back to you.（记下了，我读一遍跟你核对一下。）', formalVersion: 'My telephone number is 555-0192.', casualVersion: 'My number is 555-0192.', chinglishError: '英文报电话号码通常逐个数字读，0 常读成 oh (/oʊ/)。', audioSample: 'My phone number is 555-0192.' },
+};
+
+// Smart category fallback mapping for any theme
+const THEME_DEFAULT_CATEGORY: Record<VocabTheme, CanonicalPhraseCategory> = {
+  '自我介绍': '日常交流',
+  '打招呼与告别': '日常交流',
+  '数字、时间、日期': '日常交流',
+  '家庭与朋友': '日常交流',
+  '食物与点餐': '餐饮',
+  '购物与价格': '购物',
+  '交通与问路': '交通',
+  '旅行与酒店': '旅行',
+  '天气与季节': '日常交流',
+  '情绪与感受': '情感表达',
+  '工作与学习': '工作',
+  '看病与紧急情况': '日常交流',
+  '家庭': '日常交流',
+  '数字': '购物',
+  '时间': '日常交流',
+  '颜色': '购物',
+  '食物': '餐饮',
+  '动物': '日常交流',
+  '天气': '旅行',
+  '身体': '情感表达',
+  '情绪': '情感表达',
+  '学校': '学习',
+  '工作': '工作',
+  '交通': '交通',
+  '购物': '购物',
+  '地点': '旅行',
+  '动词': '日常交流',
+  '形容词': '情感表达',
+  '功能词': '日常交流',
+};
+
+const CATEGORY_FOLLOWUP_ROUNDS: Record<
+  CanonicalPhraseCategory,
+  { speakerAEn: string; speakerAZh: string; speakerBEn: string; speakerBZh: string; whenNotToUse: string }
+> = {
+  日常交流: {
+    speakerAEn: 'Sounds good! Let us keep in touch.',
+    speakerAZh: '听起来不错！我们保持联系。',
+    speakerBEn: 'Sure! Have a nice day!',
+    speakerBZh: '好的！祝你今天愉快！',
+    whenNotToUse: '注意结合对象关系（朋友或陌生人）调整语气，避免在急匆匆赶路时硬生生寒暄。',
+  },
+  旅行: {
+    speakerAEn: 'Great, thank you for checking that for me!',
+    speakerAZh: '太好了，谢谢你帮我确认！',
+    speakerBEn: 'No problem! Enjoy your trip!',
+    speakerBZh: '不客气！祝你旅途愉快！',
+    whenNotToUse: '机场或酒店柜台排队人多时，说话尽量简明带 please，避免太长绕弯。',
+  },
+  餐饮: {
+    speakerAEn: 'Anything else to drink or eat today?',
+    speakerAZh: '今天还需要点别的吃的或喝的吗？',
+    speakerBEn: 'That is all for now, thank you!',
+    speakerBZh: '目前就这些，谢谢！',
+    whenNotToUse: '点餐时别直接说 I want...，用 I would like... 或 Could I have... 会更得体。',
+  },
+  购物: {
+    speakerAEn: 'Would you like a bag or receipt with that?',
+    speakerAZh: '这个需要袋子或小票吗？',
+    speakerBEn: 'Yes, just the receipt, please.',
+    speakerBZh: '好的，只要小票就好，谢谢。',
+    whenNotToUse: '不想购买只想看看时，微笑说 Just looking, thanks 即可，不用直接冷冷拒绝。',
+  },
+  交通: {
+    speakerAEn: 'About how many minutes does it take?',
+    speakerAZh: '大概需要几分钟？',
+    speakerBEn: 'Around ten minutes if you walk fast.',
+    speakerBZh: '走快点的话大概十分钟。',
+    whenNotToUse: '向正在忙的司机或行人问路时，先用 Excuse me 礼貌开场再提问。',
+  },
+  工作: {
+    speakerAEn: 'Got it, I will follow up right away.',
+    speakerAZh: '收到，我马上跟进。',
+    speakerBEn: 'Thanks! Let me know if you need anything.',
+    speakerBZh: '谢谢！需要帮忙随时跟我说。',
+    whenNotToUse: '和同事或客户沟通日程时，尽量把时间和关键数字核对清楚，少用太随意的缩写。',
+  },
+  学习: {
+    speakerAEn: 'Oh, I get it now! Can I try once more?',
+    speakerAZh: '哦，我现在明白了！能再试一次吗？',
+    speakerBEn: 'Of course! Take your time and read slowly.',
+    speakerBZh: '当然可以！慢慢来，慢一点读。',
+    whenNotToUse: '课堂或向别人请教时保持耐心礼貌，没听清就用 Could you repeat that, please?。',
+  },
+  情感表达: {
+    speakerAEn: 'Thank you—that really means a lot to me.',
+    speakerAZh: '谢谢你——这对我真的很重要。',
+    speakerBEn: 'Anytime! I am always happy to help.',
+    speakerBZh: '随时客气！很乐意帮忙。',
+    whenNotToUse: '注意区分场合情绪：朋友开玩笑可以轻松回应，严肃场合需要真诚简短的表达。',
+  },
+};
+
+export function enrichPhrase(p: PhraseItem): PhraseItem {
+  const override = PHRASE_ENRICH_MAP[p.id];
+  const canonicalCategory: CanonicalPhraseCategory =
+    (override?.category ? LEGACY_TO_CANONICAL_CATEGORY[override.category] : undefined) ||
+    LEGACY_TO_CANONICAL_CATEGORY[p.category] ||
+    THEME_DEFAULT_CATEGORY[p.theme || '自我介绍'] ||
+    '日常交流';
+
+  const formalVer = p.formalVersion || override?.formalVersion || p.alternatives[0] || p.en;
+  const casualVer = p.casualVersion || override?.casualVersion || p.en;
+  const neutralVer = p.neutralVersion || p.en;
+  const catDefaults = CATEGORY_FOLLOWUP_ROUNDS[canonicalCategory];
+
+  const whenNotToUse =
+    p.whenNotToUse ||
+    (p.register === '随意'
+      ? '请勿在正式商务会议、求职面试或初次与长辈交流时使用，可能会显得过于随意。'
+      : p.register === '正式'
+      ? '在与熟识朋友或轻松聚会中不用说得太正式，换成口语简短版会更亲切。'
+      : catDefaults.whenNotToUse);
+
+  const dialogueRounds = p.dialogueRounds || [
+    {
+      speaker: 'A',
+      name: 'Alex',
+      en: p.dialogue.speakerA,
+      zh: p.dialogue.speakerAZh,
+    },
+    {
+      speaker: 'B',
+      name: 'Lin',
+      en: p.dialogue.speakerB,
+      zh: p.dialogue.speakerBZh,
+    },
+    {
+      speaker: 'A',
+      name: 'Alex',
+      en: catDefaults.speakerAEn,
+      zh: catDefaults.speakerAZh,
+    },
+    {
+      speaker: 'B',
+      name: 'Lin',
+      en: catDefaults.speakerBEn,
+      zh: catDefaults.speakerBZh,
+    },
+  ];
+
+  return {
+    ...p,
+    category: canonicalCategory,
+    theme: p.theme || override?.theme || '自我介绍',
+    register: p.register || '通用',
+    audioSample: p.audioSample || override?.audioSample,
+    toneReply: p.toneReply || override?.toneReply || `自然回应：${p.dialogue.speakerB}（${p.dialogue.speakerBZh}）`,
+    formalVersion: formalVer,
+    neutralVersion: neutralVer,
+    casualVersion: casualVer,
+    chinglishError: p.chinglishError || override?.chinglishError || p.mistakeTip,
+    correctExpression: p.correctExpression || p.en,
+    whenNotToUse,
+    dialogueRounds,
+    ipaVerification: p.ipaVerification || '待核验',
+  };
+}
