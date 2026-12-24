@@ -37,7 +37,7 @@ public struct HomeOverviewView: View {
                         if let quote = vm.dailyQuote {
                             Text(quote.quoteEn)
                                 .font(.title3.weight(.semibold))
-                                .accessibilityLanguage("en-US")
+                                .accessibilityIdentifier("en-US")
                             Text(quote.quoteZh)
                                 .font(.body)
                                 .foregroundStyle(.secondary)
@@ -55,7 +55,7 @@ public struct HomeOverviewView: View {
                         } else {
                             Text("Small steps every day build real speaking confidence.")
                                 .font(.title3.weight(.semibold))
-                                .accessibilityLanguage("en-US")
+                                .accessibilityIdentifier("en-US")
                             Text("每天迈出一小步，就能逐渐建立真正的开口自信。")
                                 .font(.body)
                                 .foregroundStyle(.secondary)
@@ -222,7 +222,7 @@ public struct PhrasesBrowserView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(item.en)
                             .font(.headline)
-                            .accessibilityLanguage("en-US")
+                            .accessibilityIdentifier("en-US")
                         Text(item.zh)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -265,7 +265,7 @@ public struct ReviewSessionView: View {
                     Text(current.title)
                         .font(.largeTitle.bold())
                         .multilineTextAlignment(.center)
-                        .accessibilityLanguage("en-US")
+                        .accessibilityIdentifier("en-US")
 
                     Button {
                         vm.speak(current.title)
@@ -485,7 +485,7 @@ public struct DetailInspectorView: View {
                     HStack {
                         Text("\(word.emoji) \(word.word)")
                             .font(.title2.bold())
-                            .accessibilityLanguage("en-US")
+                            .accessibilityIdentifier("en-US")
                         Spacer()
                         Button {
                             Task { await vm.toggleBookmarkVocab(word.id) }
