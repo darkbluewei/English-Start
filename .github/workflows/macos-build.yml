@@ -7,12 +7,17 @@ on:
       - "macos/**"
       - "scripts/export-macos-bundle.ts"
       - ".github/workflows/macos-build.yml"
+    tags:
+      - "v*"
   pull_request:
     paths:
       - "macos/**"
       - "scripts/export-macos-bundle.ts"
       - ".github/workflows/macos-build.yml"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-macos:
@@ -77,3 +82,12 @@ jobs:
             macos/dist/EnglishPlanetMac-Universal.zip
             macos/dist/EnglishPlanetMac-Universal.dmg
           retention-days: 30
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            macos/dist/EnglishPlanetMac-Universal.zip
+            macos/dist/EnglishPlanetMac-Universal.dmg
+          generate_release_notes: true

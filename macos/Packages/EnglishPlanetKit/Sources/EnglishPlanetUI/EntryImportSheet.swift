@@ -110,6 +110,7 @@ public struct EntryImportSheet: View {
 
 public struct PreferencesSettingsView: View {
     @Bindable var vm: AppViewModel
+    @State private var nicknameDraft: String = ""
 
     public init(vm: AppViewModel) {
         self.vm = vm
@@ -117,6 +118,19 @@ public struct PreferencesSettingsView: View {
 
     public var body: some View {
         Form {
+            Section("个人档案") {
+                HStack {
+                    TextField("学习者昵称", text: $nicknameDraft)
+                        .accessibilityLabel("学习者昵称")
+                    Button("保存") {
+                        let trimmed = nicknameDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !trimmed.isEmpty else { return }
+                        Task { await vm.updatePreferences(nickname: trimmed) }
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+
             Section("语音与口音") {
                 Picker("默认口音", selection: Binding(
                     get: { vm.profile.voiceAccent },
@@ -127,13 +141,28 @@ public struct PreferencesSettingsView: View {
                     }
                 }
 
+                Picker("系统朗读音色", selection: Binding(
+                    get: { vm.profile.voiceIdentifier },
+                    set: { id in Task { await vm.updatePreferences(voiceIdentifier: id) } }
+                )) {
+                    Text("自动选择最佳音色").tag("")
+                    ForEach(vm.speech.availableEnglishVoices) { voice in
+                        Text("\(voice.name) (\(voice.language))\(voice.isEnhancedOrPremium ? " ★" : "")").tag(voice.id)
+                    }
+                }
+
                 Toggle("默认慢速朗读（0.65x）", isOn: Binding(
                     get: { vm.profile.speechRateSlow },
                     set: { slow in Task { await vm.updatePreferences(speechRateSlow: slow) } }
                 ))
+
+                Toggle("开启答对/答错提示音效", isOn: Binding(
+                    get: { vm.sfx.isEnabled },
+                    set: { enabled in vm.sfx.isEnabled = enabled }
+                ))
             }
 
-            Section("AI 与学习体验") {
+            Section("AI 与可访问性体验") {
                 Toggle("开启每日金句 AI 联网生成", isOn: Binding(
                     get: { vm.profile.aiDailyQuoteEnabled },
                     set: { enabled in Task { await vm.updatePreferences(aiDailyQuoteEnabled: enabled) } }
@@ -143,10 +172,18 @@ public struct PreferencesSettingsView: View {
                     get: { vm.profile.blindListeningMode },
                     set: { blind in Task { await vm.updatePreferences(blindListeningMode: blind) } }
                 ))
+
+                Toggle("减少动态效果（适合敏感视觉用户）", isOn: Binding(
+                    get: { vm.profile.reducedMotion },
+                    set: { reduced in Task { await vm.updatePreferences(reducedMotion: reduced) } }
+                ))
             }
         }
         .formStyle(.grouped)
-        .frame(width: 460, height: 280)
+        .frame(width: 500, height: 390)
         .padding()
+        .onAppear {
+            nicknameDraft = vm.profile.nickname
+        }
     }
 }

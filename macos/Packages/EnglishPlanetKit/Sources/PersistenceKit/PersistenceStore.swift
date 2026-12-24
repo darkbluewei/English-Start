@@ -244,6 +244,58 @@ public actor PersistenceStore {
         return try loadSnapshot()
     }
 
+    public func importProfileSnapshot(_ incoming: UserProfileSnapshot, mode: BackupImportMode) throws -> UserProfileSnapshot {
+        let current = try loadSnapshot()
+        let finalSnap = mode == .merge ? ProfileBackupCodec.merge(existing: current, incoming: incoming) : incoming
+
+        let profile = try ensureProfileEntity()
+        profile.nickname = finalSnap.nickname
+        profile.goalRaw = finalSnap.goal
+        profile.xp = finalSnap.xp
+        profile.streakDays = finalSnap.streakDays
+        profile.lastActiveDate = finalSnap.lastActiveDate
+        profile.voiceAccentRaw = finalSnap.voiceAccent.rawValue
+        profile.voiceIdentifier = finalSnap.voiceIdentifier
+        profile.speechRateSlow = finalSnap.speechRateSlow
+        profile.aiDailyQuoteEnabled = finalSnap.aiDailyQuoteEnabled
+        profile.blindListeningMode = finalSnap.blindListeningMode
+        profile.reducedMotion = finalSnap.reducedMotion
+        profile.bookmarkedVocabIDs = finalSnap.bookmarkedVocab
+        profile.bookmarkedPhraseIDs = finalSnap.bookmarkedPhrases
+        profile.masteredAlphabets = finalSnap.masteredAlphabets
+        profile.masteredPhonics = finalSnap.masteredPhonics
+        profile.masteredGrammar = finalSnap.masteredGrammar
+        profile.completedPacks = finalSnap.completedPacks
+        profile.completedScenarios = finalSnap.completedScenarios
+        profile.masteredNaturalSpeech = finalSnap.masteredNaturalSpeech
+        profile.masteredSlang = finalSnap.masteredSlang
+        profile.gameBestScoresJSON = (try? JSONEncoder().encode(finalSnap.gameBestScores)) ?? Data()
+
+        for old in try modelContext.fetch(FetchDescriptor<SRSRecordEntity>()) {
+            modelContext.delete(old)
+        }
+        for rec in finalSnap.srsRecords.values {
+            modelContext.insert(SRSRecordEntity(dto: rec))
+        }
+
+        for old in try modelContext.fetch(FetchDescriptor<CustomVocabEntity>()) {
+            modelContext.delete(old)
+        }
+        for item in finalSnap.customVocabWords {
+            modelContext.insert(CustomVocabEntity(item: item))
+        }
+
+        for old in try modelContext.fetch(FetchDescriptor<CustomPhraseEntity>()) {
+            modelContext.delete(old)
+        }
+        for item in finalSnap.customPhrases {
+            modelContext.insert(CustomPhraseEntity(item: item))
+        }
+
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
     public func clearAllCustomEntries() throws -> UserProfileSnapshot {
         for row in try modelContext.fetch(FetchDescriptor<CustomVocabEntity>()) {
             modelContext.delete(row)

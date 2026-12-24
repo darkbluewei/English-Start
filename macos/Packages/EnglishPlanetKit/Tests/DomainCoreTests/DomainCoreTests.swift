@@ -196,4 +196,79 @@ struct DomainCoreTests {
         let s4 = try await store.recordGameScore(gameId: GameID.memoryFlip.rawValue, score: 80, xpBonus: 10)
         #expect(s4.gameBestScores[GameID.memoryFlip.rawValue] == 120)
     }
+
+    @Test("ProfileBackupCodec round-trips Web UserProfile JSON and merges cleanly")
+    func webBackupCodecRoundTripAndMerge() throws {
+        let local = UserProfileSnapshot(
+            nickname: "本地学习者",
+            xp: 120,
+            streakDays: 5,
+            speechRateSlow: true,
+            srsRecords: [
+                "v1": SRSRecordDTO(id: "v1", type: "vocab", mastery: 3, intervalIndex: 2, status: .familiar, lastReviewed: 1000, nextReview: 5000, correctCount: 3, wrongCount: 0)
+            ],
+            masteredAlphabets: ["A", "B"],
+            masteredSlang: ["sl_id_01"],
+            gameBestScores: ["memoryFlip": 90]
+        )
+
+        let data = try ProfileBackupCodec.exportWebCompatibleJSON(from: local)
+        let decoded = try ProfileBackupCodec.decodeSnapshot(from: data)
+        #expect(decoded.nickname == "本地学习者")
+        #expect(decoded.speechRateSlow == true)
+        #expect(decoded.gameBestScores["memoryFlip"] == 90)
+        #expect(decoded.masteredSlang == ["sl_id_01"])
+
+        let webIncoming = """
+        {
+          "nickname": "网页同步",
+          "xp": 250,
+          "streakDays": 8,
+          "speechRateMode": "normal",
+          "masteredAlphabets": ["B", "C"],
+          "completedNaturalSpeechIds": ["ns_con_im"],
+          "masteredSlangIds": ["sl_id_02"],
+          "gameHighScores": {
+            "memoryFlip": { "score": 140, "stars": 3 },
+            "wordMatch": { "score": 80, "stars": 2 }
+          },
+          "srsRecords": {
+            "v1": { "id": "v1", "type": "vocab", "mastery": 4, "intervalIndex": 4, "status": "mastered", "lastReviewed": 2000, "nextReview": 9000, "correctCount": 5, "wrongCount": 0 }
+          }
+        }
+        """.data(using: .utf8)!
+
+        let parsedWeb = try ProfileBackupCodec.decodeSnapshot(from: webIncoming)
+        let merged = ProfileBackupCodec.merge(existing: local, incoming: parsedWeb)
+        #expect(merged.xp == 250)
+        #expect(merged.streakDays == 8)
+        #expect(merged.masteredAlphabets == ["A", "B", "C"])
+        #expect(merged.masteredNaturalSpeech == ["ns_con_im"])
+        #expect(merged.masteredSlang == ["sl_id_01", "sl_id_02"])
+        #expect(merged.gameBestScores["memoryFlip"] == 140)
+        #expect(merged.gameBestScores["wordMatch"] == 80)
+        #expect(merged.srsRecords["v1"]?.mastery == 4)
+    }
+
+    @Test("SwiftData PersistenceStore imports profile snapshots in merge and replace modes")
+    func swiftDataBackupImportModes() async throws {
+        let container = try PersistenceContainerFactory.makeContainer(inMemory: true)
+        let store = PersistenceStore(modelContainer: container)
+
+        _ = try await store.markAlphabetMastered("A")
+        let incoming = UserProfileSnapshot(
+            nickname: "恢复用户",
+            xp: 500,
+            masteredAlphabets: ["B"],
+            gameBestScores: ["audioCatch": 110]
+        )
+
+        let merged = try await store.importProfileSnapshot(incoming, mode: .merge)
+        #expect(merged.masteredAlphabets == ["A", "B"])
+        #expect(merged.gameBestScores["audioCatch"] == 110)
+
+        let replaced = try await store.importProfileSnapshot(incoming, mode: .replace)
+        #expect(replaced.masteredAlphabets == ["B"])
+        #expect(replaced.nickname == "恢复用户")
+    }
 }

@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 
 public struct RootSplitView: View {
     @Bindable var vm: AppViewModel
+    @Environment(\.openWindow) private var openWindow
 
     public init(vm: AppViewModel) {
         self.vm = vm
@@ -105,11 +106,20 @@ public struct RootSplitView: View {
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button {
+                    openWindow(id: "mini-flashcard")
+                } label: {
+                    Label("迷你背词卡", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                }
+                .help("打开置顶悬浮迷你背词卡 (Cmd+Shift+M)")
+                .accessibilityLabel("打开置顶迷你背词卡")
+
+                Button {
                     vm.showImportSheet = true
                 } label: {
                     Label("导入词条", systemImage: "square.and.arrow.down")
                 }
                 .help("导入 CSV / TSV / JSON 词条或直接拖拽文件到窗口 (Cmd+I)")
+                .accessibilityLabel("导入词条")
 
                 Button {
                     Task {
@@ -122,6 +132,7 @@ public struct RootSplitView: View {
                     )
                 }
                 .help("切换默认朗读语速 (Cmd+R)")
+                .accessibilityLabel("切换慢速或常速朗读")
 
                 Button {
                     vm.showInspector.toggle()
@@ -129,6 +140,7 @@ public struct RootSplitView: View {
                     Label("详情面板", systemImage: "sidebar.right")
                 }
                 .help("显示或隐藏右侧词条详情面板")
+                .accessibilityLabel("切换右侧详情面板")
             }
         }
         .sheet(isPresented: $vm.showImportSheet) {

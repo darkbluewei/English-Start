@@ -7,6 +7,7 @@ import SwiftUI
 @main
 struct EnglishPlanetMacApp: App {
     @State private var viewModel: AppViewModel
+    @Environment(\.openWindow) private var openWindow
 
     init() {
         do {
@@ -27,6 +28,11 @@ struct EnglishPlanetMacApp: App {
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandMenu("学习控制") {
+                Button("打开迷你置顶背词卡") {
+                    openWindow(id: "mini-flashcard")
+                }
+                .keyboardShortcut("m", modifiers: [.command, .shift])
+
                 Button("导入单词 / 短语...") {
                     viewModel.showImportSheet = true
                 }
@@ -56,8 +62,21 @@ struct EnglishPlanetMacApp: App {
                     .keyboardShortcut("4", modifiers: [.command])
                 Button("名人演讲精读") { viewModel.selectedSection = .speeches }
                     .keyboardShortcut("5", modifiers: [.command])
+                Button("情景对话实战") { viewModel.selectedSection = .speaking }
+                    .keyboardShortcut("6", modifiers: [.command])
+                Button("自然口语解码") { viewModel.selectedSection = .naturalSpeech }
+                    .keyboardShortcut("7", modifiers: [.command])
+                Button("俚语与避坑") { viewModel.selectedSection = .slang }
+                    .keyboardShortcut("8", modifiers: [.command])
+                Button("趣味游戏闯关") { viewModel.selectedSection = .games }
+                    .keyboardShortcut("9", modifiers: [.command])
             }
         }
+
+        Window("迷你背词卡", id: "mini-flashcard") {
+            MiniFlashcardWindowView(vm: viewModel)
+        }
+        .windowResizability(.contentSize)
 
         Settings {
             PreferencesSettingsView(vm: viewModel)

@@ -1,5 +1,7 @@
+import AppKit
 import DomainCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 public struct HomeOverviewView: View {
     @Bindable var vm: AppViewModel
@@ -516,6 +518,9 @@ public struct SearchWorkspaceView: View {
 
 public struct ProgressWorkspaceView: View {
     @Bindable var vm: AppViewModel
+    @Environment(\.openWindow) private var openWindow
+    @State private var importMode: BackupImportMode = .merge
+    @State private var backupMessage: String?
 
     public var body: some View {
         Form {
@@ -541,16 +546,90 @@ public struct ProgressWorkspaceView: View {
                 LabeledContent("已挑战小游戏", value: "\(vm.profile.gameBestScores.count) / 11")
             }
 
-            Section("词条导入与管理") {
-                Button("打开词条导入中心（CSV / TSV / JSON / 粘贴）") {
-                    vm.showImportSheet = true
+            Section("网页版 ↔ macOS 双向 JSON 备份（Phase 4）") {
+                Picker("导入策略", selection: $importMode) {
+                    ForEach(BackupImportMode.allCases, id: \.self) { m in
+                        Text(m.label).tag(m)
+                    }
                 }
-                .buttonStyle(.borderedProminent)
+                HStack(spacing: 12) {
+                    Button("导出网页版兼容备份 (.json)") {
+                        exportBackup()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityHint("将本地全部进度、复习记录、自定义词条与游戏高分导出为兼容网页版的 JSON 备份文件")
+
+                    Button("导入备份文件 (.json)") {
+                        importBackup()
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityHint("导入网页版或 macOS 版导出的 JSON 备份文件")
+                }
+                if let msg = backupMessage {
+                    Text(msg)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            Section("快捷工具与词条管理") {
+                HStack(spacing: 12) {
+                    Button("打开迷你置顶背词卡 (⌘⇧M)") {
+                        openWindow(id: "mini-flashcard")
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button("打开词条导入中心（CSV / TSV / JSON）") {
+                        vm.showImportSheet = true
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
             }
         }
         .formStyle(.grouped)
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func exportBackup() {
+        do {
+            let data = try vm.exportBackupJSON()
+            let panel = NSSavePanel()
+            panel.allowedContentTypes = [.json]
+            let formatter = DateFormatter()
+            formatter.dateFormat = "yyyyMMdd-HHmm"
+            panel.nameFieldStringValue = "english-planet-backup-\(formatter.string(from: .now)).json"
+            panel.prompt = "导出备份"
+            if panel.runModal() == .OK, let url = panel.url {
+                try data.write(to: url, options: .atomic)
+                backupMessage = "已成功导出到：\(url.lastPathComponent)"
+            }
+        } catch {
+            backupMessage = "导出失败：\(error.localizedDescription)"
+        }
+    }
+
+    private func importBackup() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        panel.prompt = "选择备份"
+        if panel.runModal() == .OK, let url = panel.url {
+            let accessing = url.startAccessingSecurityScopedResource()
+            defer {
+                if accessing { url.stopAccessingSecurityScopedResource() }
+            }
+            do {
+                let data = try Data(contentsOf: url)
+                Task {
+                    await vm.importBackupJSON(data: data, mode: importMode)
+                    backupMessage = "已完成备份导入（\(url.lastPathComponent)）"
+                }
+            } catch {
+                backupMessage = "读取备份文件失败：\(error.localizedDescription)"
+            }
+        }
     }
 }
 

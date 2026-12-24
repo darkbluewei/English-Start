@@ -262,7 +262,8 @@ public final class AppViewModel {
         voiceIdentifier: String? = nil,
         speechRateSlow: Bool? = nil,
         aiDailyQuoteEnabled: Bool? = nil,
-        blindListeningMode: Bool? = nil
+        blindListeningMode: Bool? = nil,
+        reducedMotion: Bool? = nil
     ) async {
         do {
             profile = try await store.updatePreferences(
@@ -271,10 +272,26 @@ public final class AppViewModel {
                 voiceIdentifier: voiceIdentifier,
                 speechRateSlow: speechRateSlow,
                 aiDailyQuoteEnabled: aiDailyQuoteEnabled,
-                blindListeningMode: blindListeningMode
+                blindListeningMode: blindListeningMode,
+                reducedMotion: reducedMotion
             )
         } catch {
             showBanner("偏好保存失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func exportBackupJSON() throws -> Data {
+        try ProfileBackupCodec.exportWebCompatibleJSON(from: profile)
+    }
+
+    public func importBackupJSON(data: Data, mode: BackupImportMode) async {
+        do {
+            let incoming = try ProfileBackupCodec.decodeSnapshot(from: data)
+            profile = try await store.importProfileSnapshot(incoming, mode: mode)
+            refreshDueReviewItems(resetIndex: true)
+            showBanner(mode == .merge ? "已与网页/本地备份智能合并（保留最高分与最新复习记录）" : "已按备份文件完整恢复学习数据")
+        } catch {
+            showBanner("备份导入失败：\(error.localizedDescription)")
         }
     }
 
