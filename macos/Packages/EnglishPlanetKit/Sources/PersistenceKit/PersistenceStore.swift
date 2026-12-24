@@ -32,7 +32,11 @@ public actor PersistenceStore {
             customVocabWords: customVocabRows.map { $0.toDTO() },
             customPhrases: customPhraseRows.map { $0.toDTO() },
             bookmarkedVocab: profile.bookmarkedVocabIDs,
-            bookmarkedPhrases: profile.bookmarkedPhraseIDs
+            bookmarkedPhrases: profile.bookmarkedPhraseIDs,
+            masteredAlphabets: profile.masteredAlphabets,
+            masteredPhonics: profile.masteredPhonics,
+            masteredGrammar: profile.masteredGrammar,
+            completedPacks: profile.completedPacks
         )
     }
 
@@ -96,6 +100,46 @@ public actor PersistenceStore {
             profile.bookmarkedVocabIDs.append(id)
         }
         try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func markAlphabetMastered(_ letter: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if !profile.masteredAlphabets.contains(letter) {
+            profile.masteredAlphabets.append(letter)
+            profile.xp += 5
+            try modelContext.save()
+        }
+        return try loadSnapshot()
+    }
+
+    public func markPhonicsMastered(_ ruleId: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if !profile.masteredPhonics.contains(ruleId) {
+            profile.masteredPhonics.append(ruleId)
+            profile.xp += 6
+            try modelContext.save()
+        }
+        return try loadSnapshot()
+    }
+
+    public func markGrammarMastered(_ topicId: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if !profile.masteredGrammar.contains(topicId) {
+            profile.masteredGrammar.append(topicId)
+            profile.xp += 10
+            try modelContext.save()
+        }
+        return try loadSnapshot()
+    }
+
+    public func markPackCompleted(_ packTitle: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if !profile.completedPacks.contains(packTitle) {
+            profile.completedPacks.append(packTitle)
+            profile.xp += 25
+            try modelContext.save()
+        }
         return try loadSnapshot()
     }
 

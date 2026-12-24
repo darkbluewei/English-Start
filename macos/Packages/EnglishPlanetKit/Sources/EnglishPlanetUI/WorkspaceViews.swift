@@ -243,71 +243,142 @@ public struct PhrasesBrowserView: View {
 
 public struct ReviewSessionView: View {
     @Bindable var vm: AppViewModel
-    @State private var index: Int = 0
     @State private var showAnswer: Bool = false
 
     public var body: some View {
         let queue = vm.dueReviewItems
-        VStack(spacing: 24) {
-            if queue.isEmpty {
-                ContentUnavailableView("今日复习已清零", systemImage: "checkmark.seal.fill", description: Text("所有记忆曲线词条均处于巩固期内。"))
-            } else {
-                let current = queue[index % queue.count]
-                Text("科学复习进度：\(min(index + 1, queue.count)) / \(queue.count)")
-                    .font(.callout.monospacedDigit())
-                    .foregroundStyle(.secondary)
-
-                VStack(spacing: 16) {
-                    Text(current.title)
-                        .font(.largeTitle.bold())
-                        .multilineTextAlignment(.center)
-
-                    Button {
-                        vm.speak(current.title)
-                    } label: {
-                        Label("朗读发音 (Space)", systemImage: "speaker.wave.2.fill")
-                    }
-
-                    if showAnswer {
-                        Text(current.subtitle)
-                            .font(.title2)
-                            .foregroundStyle(.blue)
-                            .transition(.opacity)
-                    } else {
-                        Button("显示中文释义") {
-                            showAnswer = true
+        ScrollView {
+            VStack(spacing: 24) {
+                if queue.isEmpty {
+                    ContentUnavailableView(
+                        "今日复习已清零",
+                        systemImage: "checkmark.seal.fill",
+                        description: Text("所有记忆曲线词条均处于巩固期内。")
+                    )
+                    .padding(.top, 48)
+                } else if vm.currentReviewIndex >= queue.count {
+                    VStack(spacing: 16) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.system(size: 48))
+                            .foregroundStyle(.green)
+                        Text("本轮复习已完成！")
+                            .font(.title.bold())
+                        Text("你已完成本轮 \(queue.count) 个记忆曲线词条的巩固。")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                        Button("刷新下一轮复习队列") {
+                            showAnswer = false
+                            vm.refreshDueReviewItems(resetIndex: true)
                         }
                         .buttonStyle(.borderedProminent)
                     }
-                }
-                .padding(32)
-                .frame(maxWidth: 560)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
-
-                HStack(spacing: 16) {
-                    Button("需要重学") {
-                        Task {
-                            await vm.rateItem(id: current.id, type: current.type, isCorrect: false)
+                    .padding(36)
+                    .frame(maxWidth: 520)
+                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
+                    .padding(.top, 36)
+                } else {
+                    let current = queue[vm.currentReviewIndex]
+                    HStack {
+                        Text("科学复习进度：\(vm.currentReviewIndex + 1) / \(queue.count)")
+                            .font(.callout.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("刷新队列") {
                             showAnswer = false
-                            index += 1
+                            vm.refreshDueReviewItems(resetIndex: true)
                         }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
                     }
-                    .keyboardShortcut("1", modifiers: [])
-                    .buttonStyle(.bordered)
+                    .frame(maxWidth: 560)
 
-                    Button("记得牢 (巩固)") {
-                        Task {
-                            await vm.rateItem(id: current.id, type: current.type, isCorrect: true)
-                            showAnswer = false
-                            index += 1
+                    ProgressView(value: Double(vm.currentReviewIndex), total: Double(max(1, queue.count)))
+                        .frame(maxWidth: 560)
+
+                    VStack(spacing: 16) {
+                        Text(current.type == "phrase" ? "短语表达" : "核心单词")
+                            .font(.caption.bold())
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 3)
+                            .background(.quaternary, in: Capsule())
+
+                        Text(current.title)
+                            .font(.largeTitle.bold())
+                            .multilineTextAlignment(.center)
+
+                        if !current.ipa.isEmpty {
+                            Text(current.ipa)
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
                         }
+
+                        Button {
+                            vm.speak(current.title)
+                        } label: {
+                            Label("朗读发音 (Space)", systemImage: "speaker.wave.2.fill")
+                        }
+                        .keyboardShortcut(.space, modifiers: [])
+
+                        Divider()
+                            .padding(.horizontal, 12)
+
+                        VStack(spacing: 8) {
+                            if showAnswer {
+                                Text(current.subtitle)
+                                    .font(.title2.weight(.semibold))
+                                    .foregroundStyle(.blue)
+                                    .multilineTextAlignment(.center)
+                                if !current.contextHint.isEmpty {
+                                    Text(current.contextHint)
+                                        .font(.callout)
+                                        .foregroundStyle(.secondary)
+                                        .multilineTextAlignment(.center)
+                                }
+                            } else {
+                                Button("显示中文释义与提示") {
+                                    showAnswer = true
+                                }
+                                .buttonStyle(.borderedProminent)
+                            }
+                        }
+                        .frame(minHeight: 74, alignment: .center)
                     }
-                    .keyboardShortcut("2", modifiers: [])
-                    .buttonStyle(.borderedProminent)
+                    .padding(32)
+                    .frame(maxWidth: 560)
+                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
+
+                    HStack(spacing: 16) {
+                        Button("1 · 需要重学") {
+                            let target = current
+                            showAnswer = false
+                            vm.currentReviewIndex += 1
+                            Task {
+                                await vm.rateItem(id: target.id, type: target.type, isCorrect: false)
+                            }
+                        }
+                        .keyboardShortcut("1", modifiers: [])
+                        .buttonStyle(.bordered)
+                        .controlSize(.large)
+
+                        Button("2 · 记得牢 (巩固)") {
+                            let target = current
+                            showAnswer = false
+                            vm.currentReviewIndex += 1
+                            Task {
+                                await vm.rateItem(id: target.id, type: target.type, isCorrect: true)
+                            }
+                        }
+                        .keyboardShortcut("2", modifiers: [])
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                    }
                 }
             }
+            .padding(32)
+            .frame(maxWidth: .infinity)
         }
-        .padding(32)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -456,6 +527,13 @@ public struct ProgressWorkspaceView: View {
                 LabeledContent("已记录 SRS 记忆曲线", value: "\(vm.profile.srsRecords.count) 条")
             }
 
+            Section("主线关卡进度（Phase 2）") {
+                LabeledContent("26 个字母描红掌握", value: "\(vm.profile.masteredAlphabets.count) / \(vm.bundle?.alphabet.count ?? 26)")
+                LabeledContent("自然拼读规则掌握", value: "\(vm.profile.masteredPhonics.count) / \(vm.bundle?.phonics.count ?? 15)")
+                LabeledContent("图解语法模块掌握", value: "\(vm.profile.masteredGrammar.count) / \(vm.bundle?.grammar.count ?? 36)")
+                LabeledContent("词汇主题包通关", value: "\(vm.profile.completedPacks.count) / 12")
+            }
+
             Section("词条导入与管理") {
                 Button("打开词条导入中心（CSV / TSV / JSON / 粘贴）") {
                     vm.showImportSheet = true
@@ -465,6 +543,7 @@ public struct ProgressWorkspaceView: View {
         }
         .formStyle(.grouped)
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -474,7 +553,9 @@ public struct DetailInspectorView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if let word = vm.selectedVocab, vm.selectedSection == .vocab || vm.selectedSection == .search {
+                if vm.selectedSection == .review {
+                    reviewInspectorContent
+                } else if let word = vm.selectedVocab, vm.selectedSection == .vocab || vm.selectedSection == .search {
                     HStack {
                         Text("\(word.emoji) \(word.word)")
                             .font(.title2.bold())
@@ -539,6 +620,71 @@ public struct DetailInspectorView: View {
                 }
             }
             .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var reviewInspectorContent: some View {
+        let queue = vm.dueReviewItems
+        if !queue.isEmpty && vm.currentReviewIndex < queue.count {
+            let entry = queue[vm.currentReviewIndex]
+            let record = vm.profile.srsRecords[entry.id]
+            let status = SRSEngine.status(for: record)
+            let acc = SRSEngine.accuracyPercent(for: record)
+            let nextRight = SRSEngine.previewNextInterval(record: record, isCorrect: true)
+            let nextWrong = SRSEngine.previewNextInterval(record: record, isCorrect: false)
+
+            VStack(alignment: .leading, spacing: 12) {
+                Text("当前复习卡片")
+                    .font(.caption.bold())
+                    .foregroundStyle(.secondary)
+                Text(entry.title)
+                    .font(.title2.bold())
+                if !entry.ipa.isEmpty {
+                    Text(entry.ipa)
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+
+                GroupBox("艾宾浩斯记忆状态") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        LabeledContent("当前阶段", value: status.label)
+                        LabeledContent("掌握度", value: "\(record?.mastery ?? 0) / 5")
+                        ProgressView(value: Double(record?.mastery ?? 0), total: 5.0)
+                        LabeledContent("正确率", value: "\(acc)%")
+                        LabeledContent("答对 / 答错", value: "\(record?.correctCount ?? 0) / \(record?.wrongCount ?? 0)")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
+                GroupBox("下次复习间隔预览") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("按 1（重学）：\(nextWrong.label)")
+                            .font(.callout)
+                            .foregroundStyle(.orange)
+                        Text("按 2（记得牢）：\(nextRight.label)")
+                            .font(.callout)
+                            .foregroundStyle(.green)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+
+                if !entry.contextHint.isEmpty {
+                    GroupBox("语境提示") {
+                        Text(entry.contextHint)
+                            .font(.callout)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }
+        } else {
+            ContentUnavailableView(
+                "复习队列已就绪",
+                systemImage: "arrow.clockwise.heart.fill",
+                description: Text("在左侧开始复习后，这里将实时显示艾宾浩斯记忆状态与下次复习间隔预测。")
+            )
         }
     }
 }
@@ -549,9 +695,9 @@ public struct CurriculumPreviewPlaceholderView: View {
 
     public var body: some View {
         let countSummary: String = switch section {
-        case .alphabet: "已内置 \(vm.bundle?.alphabet.count ?? 26) 个字母与描红路径，将在第 2 阶段上线 AppKit 描红画布。"
-        case .phonics: "已内置 \(vm.bundle?.phonics.count ?? 15) 组自然拼读规则，将在第 2 阶段上线交互拼词。"
-        case .grammar: "已内置 \(vm.bundle?.grammar.count ?? 36) 个图解语法模块，将在第 2 阶段上线积木造句。"
+        case .speaking: "34 组情景对话数据已离线就绪，将在第 3 阶段上线角色扮演、跟读录音与离线发音评分。"
+        case .naturalSpeech: "48 组自然口语解码数据已离线就绪，将在第 3 阶段上线连读弱读拆解与听力训练。"
+        case .slang: "56 组俚语与避坑表达已离线就绪，将在第 3 阶段上线俚语实验室与 11 款原生小游戏。"
         default: "对应数据集已完整打包离线就绪，将在后续阶段按模块迁移上线。"
         }
         ContentUnavailableView(
@@ -559,5 +705,6 @@ public struct CurriculumPreviewPlaceholderView: View {
             systemImage: section.systemImage,
             description: Text(countSummary)
         )
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

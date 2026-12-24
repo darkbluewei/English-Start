@@ -48,10 +48,16 @@ public struct RootSplitView: View {
                 switch vm.selectedSection {
                 case .home:
                     HomeOverviewView(vm: vm)
+                case .alphabet:
+                    AlphabetWorkspaceView(vm: vm)
+                case .phonics:
+                    PhonicsWorkspaceView(vm: vm)
                 case .vocab:
-                    VocabBrowserView(vm: vm)
+                    VocabWorkspaceView(vm: vm)
                 case .phrases:
                     PhrasesBrowserView(vm: vm)
+                case .grammar:
+                    GrammarWorkspaceView(vm: vm)
                 case .review:
                     ReviewSessionView(vm: vm)
                 case .speeches:
@@ -64,6 +70,7 @@ public struct RootSplitView: View {
                     CurriculumPreviewPlaceholderView(vm: vm, section: vm.selectedSection)
                 }
             }
+            .id(vm.selectedSection)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .bottom) {
                 if let banner = vm.statusBanner {
@@ -79,6 +86,7 @@ public struct RootSplitView: View {
         }
         .inspector(isPresented: $vm.showInspector) {
             DetailInspectorView(vm: vm)
+                .id(vm.selectedSection)
                 .inspectorColumnWidth(min: 260, ideal: 310, max: 380)
         }
         .searchable(text: $vm.searchQuery, placement: .toolbar, prompt: "全局检索单词、中文释义或短语...")

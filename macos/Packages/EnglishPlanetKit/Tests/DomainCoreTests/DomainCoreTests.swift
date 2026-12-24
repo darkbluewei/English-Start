@@ -86,4 +86,65 @@ struct DomainCoreTests {
         let snap2 = try await store.deleteCustomVocab(id: "cv_test_solenoid")
         #expect(snap2.customVocabWords.isEmpty)
     }
+
+    @Test("SVGPathParser parses all 26 alphabet tracing guides and scores coverage accurately")
+    func parsesAllAlphabetSVGPaths() async throws {
+        let repo = CurriculumRepository()
+        let bundle = try await repo.loadBundle()
+        #expect(bundle.alphabet.count == 26)
+
+        for item in bundle.alphabet {
+            let cmds = SVGPathParser.parse(item.svgPath)
+            #expect(!cmds.isEmpty)
+            let samples = SVGPathParser.samplePoints(item.svgPath, stepsPerSegment: 8)
+            #expect(!samples.isEmpty)
+            #expect(SVGPathParser.coveragePercent(guideSamples: samples, userPoints: samples) == 100)
+            #expect(SVGPathParser.coveragePercent(guideSamples: samples, userPoints: []) == 0)
+        }
+    }
+
+    @Test("Phase 2 curriculum metadata: phonics contrast pairs, grammar exercises, and 12 vocab packs")
+    func phase2CurriculumMetadata() async throws {
+        let repo = CurriculumRepository()
+        let bundle = try await repo.loadBundle()
+
+        let contrastCount = bundle.phonics.filter { $0.contrastPair != nil }.count
+        #expect(contrastCount >= 8)
+
+        let withExercises = bundle.grammar.filter { !($0.exercises ?? []).isEmpty }.count
+        #expect(withExercises >= 30)
+
+        let withSlots = bundle.grammar.filter { !($0.interactiveDemoSlots ?? []).isEmpty }.count
+        #expect(withSlots >= 30)
+
+        #expect(VocabPackMeta.twelvePacks.count == 12)
+        for pack in VocabPackMeta.twelvePacks {
+            let matchSet = Set(pack.matchThemes)
+            let count = bundle.vocab.filter { w in
+                matchSet.contains(w.theme) || (w.themes ?? []).contains(where: { matchSet.contains($0) })
+            }.count
+            #expect(count > 0)
+        }
+    }
+
+    @Test("SwiftData PersistenceStore tracks Phase 2 mastery progress idempotently")
+    func swiftDataPhase2Mastery() async throws {
+        let container = try PersistenceContainerFactory.makeContainer(inMemory: true)
+        let store = PersistenceStore(modelContainer: container)
+
+        _ = try await store.markAlphabetMastered("A")
+        let s1 = try await store.markAlphabetMastered("A")
+        #expect(s1.masteredAlphabets == ["A"])
+        #expect(s1.xp == 5)
+
+        let s2 = try await store.markPhonicsMastered(s1.masteredPhonics.first ?? "ph_short_a")
+        #expect(s2.masteredPhonics.count == 1)
+
+        let s3 = try await store.markGrammarMastered("be_verb")
+        #expect(s3.masteredGrammar == ["be_verb"])
+
+        let s4 = try await store.markPackCompleted("自我介绍")
+        #expect(s4.completedPacks == ["自我介绍"])
+        #expect(s4.xp == 5 + 6 + 10 + 25)
+    }
 }

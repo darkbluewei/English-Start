@@ -273,8 +273,19 @@ public struct AlphabetItem: Codable, Sendable, Identifiable, Hashable {
     public var svgPath: String
 }
 
+public struct PhonicsContrastPair: Codable, Sendable, Hashable {
+    public var wordA: String
+    public var ipaA: String
+    public var meaningA: String
+    public var wordB: String
+    public var ipaB: String
+    public var meaningB: String
+    public var noteZh: String
+}
+
 public struct PhonicsRule: Codable, Sendable, Identifiable, Hashable {
-    public struct PhonicsWord: Codable, Sendable, Hashable {
+    public struct PhonicsWord: Codable, Sendable, Hashable, Identifiable {
+        public var id: String { word }
         public var word: String
         public var ipa: String
         public var meaning: String
@@ -288,6 +299,7 @@ public struct PhonicsRule: Codable, Sendable, Identifiable, Hashable {
     public var titleZh: String
     public var tipZh: String
     public var words: [PhonicsWord]
+    public var contrastPair: PhonicsContrastPair?
 }
 
 public struct GrammarTopicItem: Codable, Sendable, Identifiable, Hashable {
@@ -308,14 +320,80 @@ public struct GrammarTopicItem: Codable, Sendable, Identifiable, Hashable {
         public var reasonZh: String
     }
 
+    public struct SlotOption: Codable, Sendable, Hashable {
+        public var text: String
+        public var zh: String
+    }
+
+    public struct DemoSlot: Codable, Sendable, Hashable {
+        public var label: String
+        public var options: [SlotOption]
+    }
+
+    public struct Exercise: Codable, Sendable, Hashable {
+        public var type: String // "choice" | "build" | "fix"
+        public var promptZh: String
+        public var sentenceWithBlank: String?
+        public var wrongSentence: String?
+        public var options: [String]?
+        public var wordBank: [String]?
+        public var answer: String
+        public var acceptedAnswers: [String]?
+        public var explanationZh: String
+    }
+
     public var id: String
     public var title: String
     public var subtitle: String
     public var oneLineZh: String
     public var formula: String
     public var blocks: [Block]
+    public var interactiveDemoPromptZh: String?
+    public var interactiveDemoSlots: [DemoSlot]?
     public var examples: [Example]
     public var mistake: MistakeGuide
+    public var exercises: [Exercise]?
+}
+
+public struct ReviewQueueEntry: Sendable, Identifiable, Hashable {
+    public let id: String
+    public let type: String // "vocab" | "phrase"
+    public let title: String
+    public let subtitle: String
+    public let ipa: String
+    public let contextHint: String
+
+    public init(id: String, type: String, title: String, subtitle: String, ipa: String = "", contextHint: String = "") {
+        self.id = id
+        self.type = type
+        self.title = title
+        self.subtitle = subtitle
+        self.ipa = ipa
+        self.contextHint = contextHint
+    }
+}
+
+public struct VocabPackMeta: Sendable, Identifiable, Hashable {
+    public var id: String { title }
+    public let title: String
+    public let emoji: String
+    public let summary: String
+    public let matchThemes: [String]
+
+    public static let twelvePacks: [VocabPackMeta] = [
+        .init(title: "自我介绍", emoji: "👋", summary: "姓名、国籍、身份与功能词", matchThemes: ["自我介绍", "功能词"]),
+        .init(title: "打招呼与告别", emoji: "🤝", summary: "见面问候、道别与礼貌祝福", matchThemes: ["打招呼与告别"]),
+        .init(title: "数字与时间", emoji: "🔢", summary: "计数、日期、星期与钟表表达", matchThemes: ["数字、时间、日期", "数字", "时间"]),
+        .init(title: "家庭与朋友", emoji: "👨‍👩‍👧‍👦", summary: "家人称呼、朋友社交与动物", matchThemes: ["家庭与朋友", "家庭", "动物"]),
+        .init(title: "食物与点餐", emoji: "🍜", summary: "三餐、餐厅点餐、忌口与买单", matchThemes: ["食物与点餐", "食物"]),
+        .init(title: "购物与价格", emoji: "🛍️", summary: "询价、试穿、颜色与付款", matchThemes: ["购物与价格", "购物", "颜色"]),
+        .init(title: "交通与问路", emoji: "🚇", summary: "问路、公交、地铁与城市地点", matchThemes: ["交通与问路", "交通", "地点"]),
+        .init(title: "旅行与酒店", emoji: "✈️", summary: "机场、酒店入住、行李与求助", matchThemes: ["旅行与酒店"]),
+        .init(title: "天气与季节", emoji: "☀️", summary: "晴雨冷暖、季节与形容词", matchThemes: ["天气与季节", "天气", "形容词"]),
+        .init(title: "情绪与感受", emoji: "😄", summary: "心情表达、动作与态度回应", matchThemes: ["情绪与感受", "情绪", "动词"]),
+        .init(title: "工作与学习", emoji: "💼", summary: "办公会议、设备培训与校园", matchThemes: ["工作与学习", "工作", "学校"]),
+        .init(title: "看病与应急", emoji: "🏥", summary: "身体部位、症状与紧急求助", matchThemes: ["看病与紧急情况", "身体"]),
+    ]
 }
 
 public struct SpeechPassageDTO: Codable, Sendable, Identifiable, Hashable {
@@ -451,6 +529,10 @@ public struct UserProfileSnapshot: Codable, Sendable {
     public var customPhrases: [PhraseItem]
     public var bookmarkedVocab: [String]
     public var bookmarkedPhrases: [String]
+    public var masteredAlphabets: [String]
+    public var masteredPhonics: [String]
+    public var masteredGrammar: [String]
+    public var completedPacks: [String]
 
     public init(
         nickname: String = "英语探索者",
@@ -469,7 +551,11 @@ public struct UserProfileSnapshot: Codable, Sendable {
         customVocabWords: [VocabItem] = [],
         customPhrases: [PhraseItem] = [],
         bookmarkedVocab: [String] = [],
-        bookmarkedPhrases: [String] = []
+        bookmarkedPhrases: [String] = [],
+        masteredAlphabets: [String] = [],
+        masteredPhonics: [String] = [],
+        masteredGrammar: [String] = [],
+        completedPacks: [String] = []
     ) {
         self.nickname = nickname
         self.goal = goal
@@ -488,5 +574,9 @@ public struct UserProfileSnapshot: Codable, Sendable {
         self.customPhrases = customPhrases
         self.bookmarkedVocab = bookmarkedVocab
         self.bookmarkedPhrases = bookmarkedPhrases
+        self.masteredAlphabets = masteredAlphabets
+        self.masteredPhonics = masteredPhonics
+        self.masteredGrammar = masteredGrammar
+        self.completedPacks = completedPacks
     }
 }

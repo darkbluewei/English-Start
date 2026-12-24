@@ -38,6 +38,9 @@ public final class AppViewModel {
         self.apiClient = ExpressAPIClient(baseURL: apiBaseURL)
     }
 
+    public private(set) var dueReviewItems: [ReviewQueueEntry] = []
+    public var currentReviewIndex: Int = 0
+
     public var allVocabWords: [VocabItem] {
         (bundle?.vocab ?? []) + profile.customVocabWords
     }
@@ -46,28 +49,59 @@ public final class AppViewModel {
         (bundle?.phrases ?? []) + profile.customPhrases
     }
 
-    public var dueReviewItems: [(id: String, type: String, title: String, subtitle: String)] {
+    public func refreshDueReviewItems(resetIndex: Bool = false) {
         let nowMs = Int64(Date.now.timeIntervalSince1970 * 1000)
-        var results: [(String, String, String, String)] = []
+        var results: [ReviewQueueEntry] = []
 
         for word in allVocabWords {
             if let rec = profile.srsRecords[word.id], rec.nextReview <= nowMs {
-                results.append((word.id, "vocab", word.word, word.meaning))
+                results.append(
+                    ReviewQueueEntry(
+                        id: word.id,
+                        type: "vocab",
+                        title: word.word,
+                        subtitle: word.meaning,
+                        ipa: word.ipa,
+                        contextHint: word.example.isEmpty ? word.theme : word.example
+                    )
+                )
             }
         }
         for phrase in allPhrases {
             if let rec = profile.srsRecords[phrase.id], rec.nextReview <= nowMs {
-                results.append((phrase.id, "phrase", phrase.en, phrase.zh))
+                results.append(
+                    ReviewQueueEntry(
+                        id: phrase.id,
+                        type: "phrase",
+                        title: phrase.en,
+                        subtitle: phrase.zh,
+                        ipa: phrase.ipa,
+                        contextHint: phrase.scene
+                    )
+                )
             }
         }
 
         if results.isEmpty {
             // Fallback starter cards if user hasn't reviewed yet
             for word in allVocabWords.prefix(8) {
-                results.append((word.id, "vocab", word.word, word.meaning))
+                results.append(
+                    ReviewQueueEntry(
+                        id: word.id,
+                        type: "vocab",
+                        title: word.word,
+                        subtitle: word.meaning,
+                        ipa: word.ipa,
+                        contextHint: word.example.isEmpty ? word.theme : word.example
+                    )
+                )
             }
         }
-        return Array(results.prefix(25))
+
+        dueReviewItems = Array(results.prefix(25))
+        if resetIndex || currentReviewIndex >= dueReviewItems.count {
+            currentReviewIndex = 0
+        }
     }
 
     public func bootstrap() async {
@@ -79,6 +113,7 @@ public final class AppViewModel {
             self.profile = p
             self.selectedVocab = b.vocab.first
             self.selectedPhrase = b.phrases.first
+            refreshDueReviewItems(resetIndex: true)
         } catch {
             self.loadError = error.localizedDescription
         }
@@ -96,8 +131,47 @@ public final class AppViewModel {
     public func rateItem(id: String, type: String, isCorrect: Bool) async {
         do {
             profile = try await store.recordSRSRating(itemId: id, type: type, isCorrect: isCorrect)
+            if selectedSection != .review {
+                refreshDueReviewItems(resetIndex: false)
+            }
         } catch {
             showBanner("保存复习记录失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func markAlphabetMastered(_ letter: String) async {
+        guard !profile.masteredAlphabets.contains(letter) else { return }
+        do {
+            profile = try await store.markAlphabetMastered(letter)
+        } catch {
+            showBanner("保存字母进度失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func markPhonicsMastered(_ ruleId: String) async {
+        guard !profile.masteredPhonics.contains(ruleId) else { return }
+        do {
+            profile = try await store.markPhonicsMastered(ruleId)
+        } catch {
+            showBanner("保存拼读进度失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func markGrammarMastered(_ topicId: String) async {
+        guard !profile.masteredGrammar.contains(topicId) else { return }
+        do {
+            profile = try await store.markGrammarMastered(topicId)
+        } catch {
+            showBanner("保存语法进度失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func markPackCompleted(_ packTitle: String) async {
+        guard !profile.completedPacks.contains(packTitle) else { return }
+        do {
+            profile = try await store.markPackCompleted(packTitle)
+        } catch {
+            showBanner("保存主题包进度失败：\(error.localizedDescription)")
         }
     }
 
@@ -120,6 +194,7 @@ public final class AppViewModel {
     public func importCustomEntries(vocab: [VocabItem], phrases: [PhraseItem]) async {
         do {
             profile = try await store.importCustomEntries(vocab: vocab, phrases: phrases)
+            refreshDueReviewItems(resetIndex: false)
             showBanner("已导入 \(vocab.count) 个单词、\(phrases.count) 条短语，并同步至词库与复习")
         } catch {
             showBanner("导入失败：\(error.localizedDescription)")
@@ -129,6 +204,7 @@ public final class AppViewModel {
     public func deleteCustomVocab(id: String) async {
         do {
             profile = try await store.deleteCustomVocab(id: id)
+            refreshDueReviewItems(resetIndex: false)
         } catch {
             showBanner("删除失败：\(error.localizedDescription)")
         }
@@ -137,6 +213,7 @@ public final class AppViewModel {
     public func deleteCustomPhrase(id: String) async {
         do {
             profile = try await store.deleteCustomPhrase(id: id)
+            refreshDueReviewItems(resetIndex: false)
         } catch {
             showBanner("删除失败：\(error.localizedDescription)")
         }

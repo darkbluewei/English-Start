@@ -18,6 +18,10 @@ public final class UserProfileEntity {
     public var reducedMotion: Bool
     public var bookmarkedVocabIDs: [String]
     public var bookmarkedPhraseIDs: [String]
+    public var masteredAlphabets: [String] = []
+    public var masteredPhonics: [String] = []
+    public var masteredGrammar: [String] = []
+    public var completedPacks: [String] = []
 
     public init(
         id: String = "active_profile",
@@ -33,7 +37,11 @@ public final class UserProfileEntity {
         blindListeningMode: Bool = false,
         reducedMotion: Bool = false,
         bookmarkedVocabIDs: [String] = [],
-        bookmarkedPhraseIDs: [String] = []
+        bookmarkedPhraseIDs: [String] = [],
+        masteredAlphabets: [String] = [],
+        masteredPhonics: [String] = [],
+        masteredGrammar: [String] = [],
+        completedPacks: [String] = []
     ) {
         self.id = id
         self.nickname = nickname
@@ -49,6 +57,10 @@ public final class UserProfileEntity {
         self.reducedMotion = reducedMotion
         self.bookmarkedVocabIDs = bookmarkedVocabIDs
         self.bookmarkedPhraseIDs = bookmarkedPhraseIDs
+        self.masteredAlphabets = masteredAlphabets
+        self.masteredPhonics = masteredPhonics
+        self.masteredGrammar = masteredGrammar
+        self.completedPacks = completedPacks
     }
 }
 
