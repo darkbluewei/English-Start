@@ -1,0 +1,492 @@
+import Foundation
+
+public enum NavSection: String, CaseIterable, Identifiable, Sendable {
+    case home
+    case alphabet
+    case phonics
+    case vocab
+    case phrases
+    case grammar
+    case speaking
+    case naturalSpeech
+    case speeches
+    case slang
+    case review
+    case search
+    case progress
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .home: return "今日概览"
+        case .alphabet: return "26 个字母入门"
+        case .phonics: return "15 组自然拼读"
+        case .vocab: return "高频单词库"
+        case .phrases: return "日常实用口语"
+        case .grammar: return "图解语法"
+        case .speaking: return "情景对话实战"
+        case .naturalSpeech: return "自然口语解码"
+        case .speeches: return "名人演讲精读"
+        case .slang: return "俚语与避坑"
+        case .review: return "科学复习"
+        case .search: return "全库检索"
+        case .progress: return "学习数据与备份"
+        }
+    }
+
+    public var systemImage: String {
+        switch self {
+        case .home: return "house.fill"
+        case .alphabet: return "character.book.closed"
+        case .phonics: return "waveform.and.magnifyingglass"
+        case .vocab: return "books.vertical.fill"
+        case .phrases: return "bubble.left.and.bubble.right.fill"
+        case .grammar: return "rectangle.3.group.fill"
+        case .speaking: return "mic.fill"
+        case .naturalSpeech: return "ear.and.waveform"
+        case .speeches: return "quote.opening"
+        case .slang: return "exclamationmark.bubble.fill"
+        case .review: return "arrow.clockwise.heart.fill"
+        case .search: return "magnifyingglass"
+        case .progress: return "chart.bar.xaxis"
+        }
+    }
+}
+
+public enum VoiceAccent: String, Codable, CaseIterable, Sendable {
+    case us = "en-US"
+    case gb = "en-GB"
+
+    public var label: String {
+        switch self {
+        case .us: return "美式英语 (en-US)"
+        case .gb: return "英式英语 (en-GB)"
+        }
+    }
+}
+
+public enum SRSStatus: String, Codable, Sendable {
+    case new
+    case learning
+    case familiar
+    case mastered
+    case relearn
+
+    public var label: String {
+        switch self {
+        case .new: return "新学"
+        case .learning: return "学习中"
+        case .familiar: return "较熟"
+        case .mastered: return "已掌握"
+        case .relearn: return "需重学"
+        }
+    }
+}
+
+public struct SRSRecordDTO: Codable, Sendable, Identifiable, Hashable {
+    public var id: String
+    public var type: String // "vocab" | "phrase" | "natural_speech"
+    public var mastery: Int
+    public var intervalIndex: Int
+    public var status: SRSStatus?
+    public var lastReviewed: Int64
+    public var nextReview: Int64
+    public var correctCount: Int
+    public var wrongCount: Int
+
+    public init(
+        id: String,
+        type: String,
+        mastery: Int,
+        intervalIndex: Int,
+        status: SRSStatus?,
+        lastReviewed: Int64,
+        nextReview: Int64,
+        correctCount: Int,
+        wrongCount: Int
+    ) {
+        self.id = id
+        self.type = type
+        self.mastery = mastery
+        self.intervalIndex = intervalIndex
+        self.status = status
+        self.lastReviewed = lastReviewed
+        self.nextReview = nextReview
+        self.correctCount = correctCount
+        self.wrongCount = wrongCount
+    }
+}
+
+public struct VocabItem: Codable, Sendable, Identifiable, Hashable {
+    public var id: String
+    public var word: String
+    public var ipa: String
+    public var pos: String
+    public var meaning: String
+    public var theme: String
+    public var themes: [String]?
+    public var cefr: String?
+    public var emoji: String
+    public var example: String
+    public var exampleZh: String
+    public var example2: String?
+    public var example2Zh: String?
+    public var collocation: String
+    public var synonyms: [String]?
+    public var antonyms: [String]?
+    public var confusableTip: String
+    public var freqTier: String?
+    public var isCustomImported: Bool?
+
+    public init(
+        id: String,
+        word: String,
+        ipa: String,
+        pos: String,
+        meaning: String,
+        theme: String,
+        themes: [String]? = nil,
+        cefr: String? = "A1",
+        emoji: String = "📝",
+        example: String = "",
+        exampleZh: String = "",
+        example2: String? = nil,
+        example2Zh: String? = nil,
+        collocation: String = "",
+        synonyms: [String]? = nil,
+        antonyms: [String]? = nil,
+        confusableTip: String = "",
+        freqTier: String? = "Core",
+        isCustomImported: Bool? = nil
+    ) {
+        self.id = id
+        self.word = word
+        self.ipa = ipa
+        self.pos = pos
+        self.meaning = meaning
+        self.theme = theme
+        self.themes = themes
+        self.cefr = cefr
+        self.emoji = emoji
+        self.example = example
+        self.exampleZh = exampleZh
+        self.example2 = example2
+        self.example2Zh = example2Zh
+        self.collocation = collocation
+        self.synonyms = synonyms
+        self.antonyms = antonyms
+        self.confusableTip = confusableTip
+        self.freqTier = freqTier
+        self.isCustomImported = isCustomImported
+    }
+}
+
+public struct PhraseDialogue: Codable, Sendable, Hashable {
+    public var speakerA: String
+    public var speakerAZh: String
+    public var speakerB: String
+    public var speakerBZh: String
+
+    public init(speakerA: String, speakerAZh: String, speakerB: String, speakerBZh: String) {
+        self.speakerA = speakerA
+        self.speakerAZh = speakerAZh
+        self.speakerB = speakerB
+        self.speakerBZh = speakerBZh
+    }
+}
+
+public struct DialogueRound: Codable, Sendable, Hashable {
+    public var speaker: String
+    public var name: String
+    public var en: String
+    public var zh: String
+}
+
+public struct PhraseItem: Codable, Sendable, Identifiable, Hashable {
+    public var id: String
+    public var en: String
+    public var ipa: String
+    public var zh: String
+    public var category: String
+    public var theme: String?
+    public var scene: String
+    public var register: String
+    public var audioSample: String?
+    public var clozeBlankIndex: Int?
+    public var clozeDistractors: [String]?
+    public var toneReply: String?
+    public var formalVersion: String?
+    public var neutralVersion: String?
+    public var casualVersion: String?
+    public var chinglishError: String?
+    public var correctExpression: String?
+    public var dialogueRounds: [DialogueRound]?
+    public var whenNotToUse: String?
+    public var alternatives: [String]
+    public var dialogue: PhraseDialogue
+    public var mistakeTip: String
+    public var isCustomImported: Bool?
+
+    public init(
+        id: String,
+        en: String,
+        ipa: String,
+        zh: String,
+        category: String,
+        theme: String? = nil,
+        scene: String,
+        register: String = "通用",
+        alternatives: [String] = [],
+        dialogue: PhraseDialogue,
+        mistakeTip: String = "",
+        isCustomImported: Bool? = nil
+    ) {
+        self.id = id
+        self.en = en
+        self.ipa = ipa
+        self.zh = zh
+        self.category = category
+        self.theme = theme
+        self.scene = scene
+        self.register = register
+        self.alternatives = alternatives
+        self.dialogue = dialogue
+        self.mistakeTip = mistakeTip
+        self.isCustomImported = isCustomImported
+    }
+}
+
+public struct AlphabetItem: Codable, Sendable, Identifiable, Hashable {
+    public var id: String { letter }
+    public var letter: String
+    public var lower: String
+    public var nameIpa: String
+    public var phonicSound: String
+    public var phonicTip: String
+    public var word: String
+    public var wordIpa: String
+    public var wordMeaning: String
+    public var emoji: String
+    public var sentence: String
+    public var sentenceZh: String
+    public var svgPath: String
+}
+
+public struct PhonicsRule: Codable, Sendable, Identifiable, Hashable {
+    public struct PhonicsWord: Codable, Sendable, Hashable {
+        public var word: String
+        public var ipa: String
+        public var meaning: String
+        public var emoji: String
+        public var segments: [String]
+    }
+
+    public var id: String
+    public var pattern: String
+    public var ipa: String
+    public var titleZh: String
+    public var tipZh: String
+    public var words: [PhonicsWord]
+}
+
+public struct GrammarTopicItem: Codable, Sendable, Identifiable, Hashable {
+    public struct Block: Codable, Sendable, Hashable {
+        public var label: String
+        public var text: String
+        public var role: String
+    }
+
+    public struct Example: Codable, Sendable, Hashable {
+        public var en: String
+        public var zh: String
+    }
+
+    public struct MistakeGuide: Codable, Sendable, Hashable {
+        public var wrong: String
+        public var right: String
+        public var reasonZh: String
+    }
+
+    public var id: String
+    public var title: String
+    public var subtitle: String
+    public var oneLineZh: String
+    public var formula: String
+    public var blocks: [Block]
+    public var examples: [Example]
+    public var mistake: MistakeGuide
+}
+
+public struct SpeechPassageDTO: Codable, Sendable, Identifiable, Hashable {
+    public var id: String
+    public var sectionLabel: String
+    public var en: String
+    public var pauseAnnotatedEn: String?
+    public var zh: String
+    public var deliveryTip: String?
+}
+
+public struct FamousSpeechDTO: Codable, Sendable, Identifiable, Hashable {
+    public var id: String
+    public var editionType: String
+    public var copyrightNoticeZh: String
+    public var speaker: String
+    public var speakerZh: String
+    public var titleEn: String
+    public var titleZh: String
+    public var yearAndPlace: String
+    public var difficulty: String
+    public var estimatedMinutes: Int
+    public var coreTheme: String
+    public var contextBackground: String
+    public var rhetoricHighlights: [String]
+    public var passages: [SpeechPassageDTO]
+}
+
+public struct CurriculumManifest: Codable, Sendable {
+    public var schemaVersion: Int
+    public var exportedAt: String
+    public var counts: [String: Int]
+}
+
+public struct CurriculumBundle: Sendable {
+    public let manifest: CurriculumManifest
+    public let alphabet: [AlphabetItem]
+    public let phonics: [PhonicsRule]
+    public let vocab: [VocabItem]
+    public let phrases: [PhraseItem]
+    public let grammar: [GrammarTopicItem]
+    public let speeches: [FamousSpeechDTO]
+
+    public init(
+        manifest: CurriculumManifest,
+        alphabet: [AlphabetItem],
+        phonics: [PhonicsRule],
+        vocab: [VocabItem],
+        phrases: [PhraseItem],
+        grammar: [GrammarTopicItem],
+        speeches: [FamousSpeechDTO]
+    ) {
+        self.manifest = manifest
+        self.alphabet = alphabet
+        self.phonics = phonics
+        self.vocab = vocab
+        self.phrases = phrases
+        self.grammar = grammar
+        self.speeches = speeches
+    }
+}
+
+public struct DailyQuoteDTO: Codable, Sendable, Hashable {
+    public struct BreakdownItem: Codable, Sendable, Hashable {
+        public var phrase: String
+        public var ipaOrNote: String
+        public var meaningZh: String
+    }
+
+    public struct GrammarHighlight: Codable, Sendable, Hashable {
+        public var pattern: String
+        public var explanationZh: String
+    }
+
+    public var quoteEn: String
+    public var quoteZh: String
+    public var author: String
+    public var themeTag: String
+    public var breakdown: [BreakdownItem]
+    public var grammarHighlight: GrammarHighlight
+    public var dailyChallengePrompt: String
+    public var date: String
+    public var theme: String
+    public var generatedAt: Int64
+}
+
+public struct MistakeDTO: Codable, Sendable, Identifiable, Hashable {
+    public var id: String
+    public var itemType: String
+    public var prompt: String
+    public var expected: String
+    public var meaning: String
+    public var tip: String
+    public var count: Int
+    public var lastWrongAt: Int64
+
+    public init(
+        id: String,
+        itemType: String,
+        prompt: String,
+        expected: String,
+        meaning: String,
+        tip: String,
+        count: Int,
+        lastWrongAt: Int64
+    ) {
+        self.id = id
+        self.itemType = itemType
+        self.prompt = prompt
+        self.expected = expected
+        self.meaning = meaning
+        self.tip = tip
+        self.count = count
+        self.lastWrongAt = lastWrongAt
+    }
+}
+
+public struct UserProfileSnapshot: Codable, Sendable {
+    public var nickname: String
+    public var goal: String
+    public var xp: Int
+    public var streakDays: Int
+    public var lastActiveDate: String
+    public var voiceAccent: VoiceAccent
+    public var voiceIdentifier: String
+    public var speechRateSlow: Bool
+    public var aiDailyQuoteEnabled: Bool
+    public var blindListeningMode: Bool
+    public var reducedMotion: Bool
+    public var srsRecords: [String: SRSRecordDTO]
+    public var mistakes: [MistakeDTO]
+    public var customVocabWords: [VocabItem]
+    public var customPhrases: [PhraseItem]
+    public var bookmarkedVocab: [String]
+    public var bookmarkedPhrases: [String]
+
+    public init(
+        nickname: String = "英语探索者",
+        goal: String = "日常交流",
+        xp: Int = 0,
+        streakDays: Int = 1,
+        lastActiveDate: String = "",
+        voiceAccent: VoiceAccent = .us,
+        voiceIdentifier: String = "",
+        speechRateSlow: Bool = false,
+        aiDailyQuoteEnabled: Bool = true,
+        blindListeningMode: Bool = false,
+        reducedMotion: Bool = false,
+        srsRecords: [String: SRSRecordDTO] = [:],
+        mistakes: [MistakeDTO] = [],
+        customVocabWords: [VocabItem] = [],
+        customPhrases: [PhraseItem] = [],
+        bookmarkedVocab: [String] = [],
+        bookmarkedPhrases: [String] = []
+    ) {
+        self.nickname = nickname
+        self.goal = goal
+        self.xp = xp
+        self.streakDays = streakDays
+        self.lastActiveDate = lastActiveDate
+        self.voiceAccent = voiceAccent
+        self.voiceIdentifier = voiceIdentifier
+        self.speechRateSlow = speechRateSlow
+        self.aiDailyQuoteEnabled = aiDailyQuoteEnabled
+        self.blindListeningMode = blindListeningMode
+        self.reducedMotion = reducedMotion
+        self.srsRecords = srsRecords
+        self.mistakes = mistakes
+        self.customVocabWords = customVocabWords
+        self.customPhrases = customPhrases
+        self.bookmarkedVocab = bookmarkedVocab
+        self.bookmarkedPhrases = bookmarkedPhrases
+    }
+}

@@ -1,0 +1,229 @@
+import AudioSpeechKit
+import DomainCore
+import Foundation
+import NetworkKit
+import Observation
+import PersistenceKit
+
+@MainActor
+@Observable
+public final class AppViewModel {
+    public private(set) var bundle: CurriculumBundle?
+    public private(set) var profile: UserProfileSnapshot = UserProfileSnapshot()
+    public private(set) var loadError: String?
+    public private(set) var statusBanner: String?
+
+    public var selectedSection: NavSection = .home
+    public var searchQuery: String = ""
+    public var selectedVocab: VocabItem?
+    public var selectedPhrase: PhraseItem?
+    public var showInspector: Bool = true
+    public var showImportSheet: Bool = false
+    public var pendingDroppedImportText: String = ""
+
+    public var cachedFullSpeeches: [String: [SpeechPassageDTO]] = [:]
+    public var dailyQuote: DailyQuoteDTO?
+    public var isFetchingAPI: Bool = false
+
+    public let speech = SpeechCoordinator()
+    private let repository = CurriculumRepository()
+    private let store: PersistenceStore
+    private let apiClient: ExpressAPIClient
+
+    public init(
+        store: PersistenceStore,
+        apiBaseURL: URL = URL(string: "http://127.0.0.1:3000")!
+    ) {
+        self.store = store
+        self.apiClient = ExpressAPIClient(baseURL: apiBaseURL)
+    }
+
+    public var allVocabWords: [VocabItem] {
+        (bundle?.vocab ?? []) + profile.customVocabWords
+    }
+
+    public var allPhrases: [PhraseItem] {
+        (bundle?.phrases ?? []) + profile.customPhrases
+    }
+
+    public var dueReviewItems: [(id: String, type: String, title: String, subtitle: String)] {
+        let nowMs = Int64(Date.now.timeIntervalSince1970 * 1000)
+        var results: [(String, String, String, String)] = []
+
+        for word in allVocabWords {
+            if let rec = profile.srsRecords[word.id], rec.nextReview <= nowMs {
+                results.append((word.id, "vocab", word.word, word.meaning))
+            }
+        }
+        for phrase in allPhrases {
+            if let rec = profile.srsRecords[phrase.id], rec.nextReview <= nowMs {
+                results.append((phrase.id, "phrase", phrase.en, phrase.zh))
+            }
+        }
+
+        if results.isEmpty {
+            // Fallback starter cards if user hasn't reviewed yet
+            for word in allVocabWords.prefix(8) {
+                results.append((word.id, "vocab", word.word, word.meaning))
+            }
+        }
+        return Array(results.prefix(25))
+    }
+
+    public func bootstrap() async {
+        do {
+            async let loadedBundle = repository.loadBundle()
+            async let loadedProfile = store.loadSnapshot()
+            let (b, p) = try await (loadedBundle, loadedProfile)
+            self.bundle = b
+            self.profile = p
+            self.selectedVocab = b.vocab.first
+            self.selectedPhrase = b.phrases.first
+        } catch {
+            self.loadError = error.localizedDescription
+        }
+    }
+
+    public func speak(_ text: String, slowOverride: Bool? = nil) {
+        speech.speak(
+            text,
+            accent: profile.voiceAccent,
+            slow: slowOverride ?? profile.speechRateSlow,
+            voiceIdentifier: profile.voiceIdentifier
+        )
+    }
+
+    public func rateItem(id: String, type: String, isCorrect: Bool) async {
+        do {
+            profile = try await store.recordSRSRating(itemId: id, type: type, isCorrect: isCorrect)
+        } catch {
+            showBanner("保存复习记录失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func toggleBookmarkVocab(_ id: String) async {
+        do {
+            profile = try await store.toggleBookmarkVocab(id)
+        } catch {
+            showBanner("收藏更新失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func toggleBookmarkPhrase(_ id: String) async {
+        do {
+            profile = try await store.toggleBookmarkPhrase(id)
+        } catch {
+            showBanner("收藏更新失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func importCustomEntries(vocab: [VocabItem], phrases: [PhraseItem]) async {
+        do {
+            profile = try await store.importCustomEntries(vocab: vocab, phrases: phrases)
+            showBanner("已导入 \(vocab.count) 个单词、\(phrases.count) 条短语，并同步至词库与复习")
+        } catch {
+            showBanner("导入失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func deleteCustomVocab(id: String) async {
+        do {
+            profile = try await store.deleteCustomVocab(id: id)
+        } catch {
+            showBanner("删除失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func deleteCustomPhrase(id: String) async {
+        do {
+            profile = try await store.deleteCustomPhrase(id: id)
+        } catch {
+            showBanner("删除失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func updatePreferences(
+        nickname: String? = nil,
+        voiceAccent: VoiceAccent? = nil,
+        voiceIdentifier: String? = nil,
+        speechRateSlow: Bool? = nil,
+        aiDailyQuoteEnabled: Bool? = nil,
+        blindListeningMode: Bool? = nil
+    ) async {
+        do {
+            profile = try await store.updatePreferences(
+                nickname: nickname,
+                voiceAccent: voiceAccent,
+                voiceIdentifier: voiceIdentifier,
+                speechRateSlow: speechRateSlow,
+                aiDailyQuoteEnabled: aiDailyQuoteEnabled,
+                blindListeningMode: blindListeningMode
+            )
+        } catch {
+            showBanner("偏好保存失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func loadFullSpeech(speechId: String) async {
+        if let local = try? await store.loadCachedSpeech(speechId: speechId) {
+            cachedFullSpeeches[speechId] = local
+            return
+        }
+        isFetchingAPI = true
+        defer { isFetchingAPI = false }
+        do {
+            let payload = try await apiClient.fetchFullSpeech(speechId: speechId)
+            cachedFullSpeeches[speechId] = payload.paragraphs
+            try? await store.saveCachedSpeech(
+                speechId: speechId,
+                titleEn: payload.titleEn,
+                fullNoticeZh: payload.fullNoticeZh,
+                paragraphs: payload.paragraphs,
+                generatedAtMs: payload.generatedAt
+            )
+            showBanner("已获取并离线缓存完整演讲全文（\(payload.paragraphs.count) 段）")
+        } catch {
+            showBanner("获取全文失败（离线模式下可继续阅读内置节选）：\(error.localizedDescription)")
+        }
+    }
+
+    public func refreshDailyQuote() async {
+        guard profile.aiDailyQuoteEnabled else { return }
+        isFetchingAPI = true
+        defer { isFetchingAPI = false }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: .now)
+        do {
+            dailyQuote = try await apiClient.fetchDailyQuote(
+                date: today,
+                theme: "勇敢开口不怕犯错",
+                goal: profile.goal,
+                previousQuote: dailyQuote?.quoteEn
+            )
+        } catch {
+            showBanner("每日金句联网更新失败：\(error.localizedDescription)")
+        }
+    }
+
+    public func handleDroppedFileURL(_ url: URL) {
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer {
+            if accessing { url.stopAccessingSecurityScopedResource() }
+        }
+        if let text = try? String(contentsOf: url, encoding: .utf8) {
+            pendingDroppedImportText = text
+            showImportSheet = true
+        }
+    }
+
+    private func showBanner(_ text: String) {
+        statusBanner = text
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(4))
+            if statusBanner == text {
+                statusBanner = nil
+            }
+        }
+    }
+}

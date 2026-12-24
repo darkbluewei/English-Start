@@ -1,0 +1,212 @@
+import Foundation
+import SwiftData
+import DomainCore
+
+@ModelActor
+public actor PersistenceStore {
+    public func loadSnapshot() throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        let srsRows = try modelContext.fetch(FetchDescriptor<SRSRecordEntity>())
+        let customVocabRows = try modelContext.fetch(FetchDescriptor<CustomVocabEntity>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)]))
+        let customPhraseRows = try modelContext.fetch(FetchDescriptor<CustomPhraseEntity>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)]))
+
+        var srsMap: [String: SRSRecordDTO] = [:]
+        for row in srsRows {
+            srsMap[row.itemId] = row.toDTO()
+        }
+
+        return UserProfileSnapshot(
+            nickname: profile.nickname,
+            goal: profile.goalRaw,
+            xp: profile.xp,
+            streakDays: profile.streakDays,
+            lastActiveDate: profile.lastActiveDate,
+            voiceAccent: VoiceAccent(rawValue: profile.voiceAccentRaw) ?? .us,
+            voiceIdentifier: profile.voiceIdentifier,
+            speechRateSlow: profile.speechRateSlow,
+            aiDailyQuoteEnabled: profile.aiDailyQuoteEnabled,
+            blindListeningMode: profile.blindListeningMode,
+            reducedMotion: profile.reducedMotion,
+            srsRecords: srsMap,
+            mistakes: [],
+            customVocabWords: customVocabRows.map { $0.toDTO() },
+            customPhrases: customPhraseRows.map { $0.toDTO() },
+            bookmarkedVocab: profile.bookmarkedVocabIDs,
+            bookmarkedPhrases: profile.bookmarkedPhraseIDs
+        )
+    }
+
+    public func updatePreferences(
+        nickname: String? = nil,
+        goal: String? = nil,
+        voiceAccent: VoiceAccent? = nil,
+        voiceIdentifier: String? = nil,
+        speechRateSlow: Bool? = nil,
+        aiDailyQuoteEnabled: Bool? = nil,
+        blindListeningMode: Bool? = nil,
+        reducedMotion: Bool? = nil
+    ) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if let nickname { profile.nickname = nickname }
+        if let goal { profile.goalRaw = goal }
+        if let voiceAccent { profile.voiceAccentRaw = voiceAccent.rawValue }
+        if let voiceIdentifier { profile.voiceIdentifier = voiceIdentifier }
+        if let speechRateSlow { profile.speechRateSlow = speechRateSlow }
+        if let aiDailyQuoteEnabled { profile.aiDailyQuoteEnabled = aiDailyQuoteEnabled }
+        if let blindListeningMode { profile.blindListeningMode = blindListeningMode }
+        if let reducedMotion { profile.reducedMotion = reducedMotion }
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func recordSRSRating(itemId: String, type: String, isCorrect: Bool) throws -> UserProfileSnapshot {
+        let key = "\(type):\(itemId)"
+        let predicate = #Predicate<SRSRecordEntity> { $0.itemKey == key }
+        let existingEntity = try modelContext.fetch(FetchDescriptor(predicate: predicate)).first
+        let nextDTO = SRSEngine.updatedRecord(
+            existing: existingEntity?.toDTO(),
+            itemId: itemId,
+            type: type,
+            isCorrect: isCorrect
+        )
+
+        if let existingEntity {
+            existingEntity.mastery = nextDTO.mastery
+            existingEntity.intervalIndex = nextDTO.intervalIndex
+            existingEntity.statusRaw = (nextDTO.status ?? .new).rawValue
+            existingEntity.lastReviewedMs = nextDTO.lastReviewed
+            existingEntity.nextReviewMs = nextDTO.nextReview
+            existingEntity.correctCount = nextDTO.correctCount
+            existingEntity.wrongCount = nextDTO.wrongCount
+        } else {
+            modelContext.insert(SRSRecordEntity(dto: nextDTO))
+        }
+
+        let profile = try ensureProfileEntity()
+        profile.xp += isCorrect ? 6 : 2
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func toggleBookmarkVocab(_ id: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if let idx = profile.bookmarkedVocabIDs.firstIndex(of: id) {
+            profile.bookmarkedVocabIDs.remove(at: idx)
+        } else {
+            profile.bookmarkedVocabIDs.append(id)
+        }
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func toggleBookmarkPhrase(_ id: String) throws -> UserProfileSnapshot {
+        let profile = try ensureProfileEntity()
+        if let idx = profile.bookmarkedPhraseIDs.firstIndex(of: id) {
+            profile.bookmarkedPhraseIDs.remove(at: idx)
+        } else {
+            profile.bookmarkedPhraseIDs.append(id)
+        }
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func importCustomEntries(vocab: [VocabItem], phrases: [PhraseItem]) throws -> UserProfileSnapshot {
+        var addedCount = 0
+        for item in vocab {
+            let id = item.id
+            let pred = #Predicate<CustomVocabEntity> { $0.id == id }
+            if try modelContext.fetch(FetchDescriptor(predicate: pred)).isEmpty {
+                modelContext.insert(CustomVocabEntity(item: item))
+                addedCount += 1
+            }
+        }
+        for item in phrases {
+            let id = item.id
+            let pred = #Predicate<CustomPhraseEntity> { $0.id == id }
+            if try modelContext.fetch(FetchDescriptor(predicate: pred)).isEmpty {
+                modelContext.insert(CustomPhraseEntity(item: item))
+                addedCount += 1
+            }
+        }
+        if addedCount > 0 {
+            let profile = try ensureProfileEntity()
+            profile.xp += min(30, addedCount * 2)
+        }
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func deleteCustomVocab(id: String) throws -> UserProfileSnapshot {
+        let pred = #Predicate<CustomVocabEntity> { $0.id == id }
+        for row in try modelContext.fetch(FetchDescriptor(predicate: pred)) {
+            modelContext.delete(row)
+        }
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func deleteCustomPhrase(id: String) throws -> UserProfileSnapshot {
+        let pred = #Predicate<CustomPhraseEntity> { $0.id == id }
+        for row in try modelContext.fetch(FetchDescriptor(predicate: pred)) {
+            modelContext.delete(row)
+        }
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func clearAllCustomEntries() throws -> UserProfileSnapshot {
+        for row in try modelContext.fetch(FetchDescriptor<CustomVocabEntity>()) {
+            modelContext.delete(row)
+        }
+        for row in try modelContext.fetch(FetchDescriptor<CustomPhraseEntity>()) {
+            modelContext.delete(row)
+        }
+        try modelContext.save()
+        return try loadSnapshot()
+    }
+
+    public func loadCachedSpeech(speechId: String) throws -> [SpeechPassageDTO]? {
+        let pred = #Predicate<CachedSpeechEntity> { $0.speechId == speechId }
+        guard let entity = try modelContext.fetch(FetchDescriptor(predicate: pred)).first else {
+            return nil
+        }
+        return try JSONDecoder().decode([SpeechPassageDTO].self, from: entity.paragraphsJSON)
+    }
+
+    public func saveCachedSpeech(
+        speechId: String,
+        titleEn: String,
+        fullNoticeZh: String,
+        paragraphs: [SpeechPassageDTO],
+        generatedAtMs: Int64
+    ) throws {
+        let data = try JSONEncoder().encode(paragraphs)
+        let pred = #Predicate<CachedSpeechEntity> { $0.speechId == speechId }
+        if let existing = try modelContext.fetch(FetchDescriptor(predicate: pred)).first {
+            existing.titleEn = titleEn
+            existing.fullNoticeZh = fullNoticeZh
+            existing.paragraphsJSON = data
+            existing.generatedAtMs = generatedAtMs
+        } else {
+            modelContext.insert(
+                CachedSpeechEntity(
+                    speechId: speechId,
+                    titleEn: titleEn,
+                    fullNoticeZh: fullNoticeZh,
+                    paragraphsJSON: data,
+                    generatedAtMs: generatedAtMs
+                )
+            )
+        }
+        try modelContext.save()
+    }
+
+    private func ensureProfileEntity() throws -> UserProfileEntity {
+        let existing = try modelContext.fetch(FetchDescriptor<UserProfileEntity>()).first
+        if let existing { return existing }
+        let created = UserProfileEntity()
+        modelContext.insert(created)
+        try modelContext.save()
+        return created
+    }
+}

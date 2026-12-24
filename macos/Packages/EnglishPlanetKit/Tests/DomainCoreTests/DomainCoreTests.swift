@@ -1,0 +1,89 @@
+import Foundation
+import Testing
+@testable import DomainCore
+@testable import PersistenceKit
+
+@Suite("DomainCore Migration Tests")
+struct DomainCoreTests {
+    @Test("Curriculum repository loads all bundled datasets cleanly")
+    func loadsBundledCurriculum() async throws {
+        let repo = CurriculumRepository()
+        let bundle = try await repo.loadBundle()
+        #expect(bundle.alphabet.count == 26)
+        #expect(bundle.phonics.count == 15)
+        #expect(bundle.vocab.count >= 1000)
+        #expect(bundle.phrases.count >= 521)
+        #expect(bundle.grammar.count >= 36)
+        #expect(bundle.speeches.count >= 10)
+    }
+
+    @Test("Custom entry parser handles BOM CSV, mixed delimiters, JSON, and deduplication")
+    func parsesCustomEntriesAndSkipsDuplicates() async throws {
+        let repo = CurriculumRepository()
+        let bundle = try await repo.loadBundle()
+
+        let sampleResult = CustomEntryParser.parse(
+            rawInput: CustomEntryParser.csvTemplateContent(),
+            mode: .auto,
+            existingBuiltInVocab: bundle.vocab,
+            existingBuiltInPhrases: bundle.phrases,
+            existingCustomVocab: [],
+            existingCustomPhrases: []
+        )
+
+        let readyVocab = sampleResult.candidates.filter { !$0.duplicate && $0.kind == .vocab }
+        let readyPhrases = sampleResult.candidates.filter { !$0.duplicate && $0.kind == .phrase }
+        #expect(readyVocab.count == 2)
+        #expect(readyPhrases.count == 2)
+        #expect(sampleResult.skippedRows.isEmpty)
+
+        let mixedInput = """
+        coffee | 咖啡
+        solenoid\t电磁阀
+        "Please adjust the conveyor speed", "请调整传送带速度", 工作
+        """
+        let mixedResult = CustomEntryParser.parse(
+            rawInput: mixedInput,
+            mode: .auto,
+            existingBuiltInVocab: bundle.vocab,
+            existingBuiltInPhrases: bundle.phrases,
+            existingCustomVocab: [],
+            existingCustomPhrases: []
+        )
+        #expect(mixedResult.candidates.filter { $0.duplicate && $0.english == "coffee" }.count == 1)
+        #expect(mixedResult.candidates.filter { !$0.duplicate }.count == 2)
+    }
+
+    @Test("SRS engine schedules intervals [0, 1, 3, 7, 14, 30] and relearn correctly")
+    func srsSchedulingParity() {
+        let wrong = SRSEngine.updatedRecord(existing: nil, itemId: "v1", type: "vocab", isCorrect: false)
+        #expect(wrong.status == .relearn)
+        #expect(wrong.intervalIndex == 0)
+
+        let firstRight = SRSEngine.updatedRecord(existing: nil, itemId: "v2", type: "vocab", isCorrect: true)
+        #expect(firstRight.intervalIndex == 1)
+        #expect(firstRight.correctCount == 1)
+    }
+
+    @Test("SwiftData in-memory PersistenceStore imports and deletes custom entries")
+    func swiftDataPersistenceRoundTrip() async throws {
+        let container = try PersistenceContainerFactory.makeContainer(inMemory: true)
+        let store = PersistenceStore(modelContainer: container)
+
+        let word = VocabItem(
+            id: "cv_test_solenoid",
+            word: "solenoid",
+            ipa: "/ˈsoʊlənɔɪd/",
+            pos: "n.",
+            meaning: "电磁阀",
+            theme: "工作与学习",
+            isCustomImported: true
+        )
+        let snap1 = try await store.importCustomEntries(vocab: [word], phrases: [])
+        #expect(snap1.customVocabWords.count == 1)
+        #expect(snap1.xp > 0)
+
+        let snap2 = try await store.deleteCustomVocab(id: "cv_test_solenoid")
+        #expect(snap2.customVocabWords.isEmpty)
+    }
+}

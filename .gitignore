@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+macos/*.xcodeproj/
+macos/build/
+macos/dist/
+macos/**/.build/
+macos/**/.swiftpm/

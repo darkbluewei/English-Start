@@ -1,0 +1,48 @@
+name: EnglishPlanetMac
+options:
+  bundleIdPrefix: com.englishplanet
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+packages:
+  EnglishPlanetKit:
+    path: Packages/EnglishPlanetKit
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  EnglishPlanetMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+    dependencies:
+      - package: EnglishPlanetKit
+        product: DomainCore
+      - package: EnglishPlanetKit
+        product: PersistenceKit
+      - package: EnglishPlanetKit
+        product: NetworkKit
+      - package: EnglishPlanetKit
+        product: AudioSpeechKit
+      - package: EnglishPlanetKit
+        product: EnglishPlanetUI
+    info:
+      path: App/Info.plist
+    entitlements:
+      path: App/EnglishPlanetMac.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.englishplanet.mac
+        PRODUCT_NAME: EnglishPlanetMac
+        CODE_SIGN_STYLE: Automatic
+        COMBINE_HIDPI_IMAGES: YES

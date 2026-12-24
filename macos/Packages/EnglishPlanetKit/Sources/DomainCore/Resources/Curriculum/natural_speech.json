@@ -1,0 +1,4530 @@
+[
+  {
+    "id": "ns_con_im",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 1,
+    "titleZh": "I am → I'm",
+    "phenomenonTag": "标准缩约形式（I am → I'm）",
+    "standardWrittenSentence": "I am ready now.",
+    "zhMeaning": "我现在准备好了。",
+    "targetPhenomenon": "I'm",
+    "phenomenonBoundary": "I am → I'm（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "I am",
+    "contractedOrReducedForm": "I'm",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "I am ready now.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "I'm 是标准缩约形式，撇号标示省略了字母 a。它在日常交流和很多友好书面信件里都很自然，并不是“不规范英语”。",
+    "whyHardZh": "I 和 am 合并成 I'm 后只剩双唇闭嘴尾音 /m/，听力时容易忽略 am。",
+    "usageLimits": {
+      "commonCase": "陈述句开头（I'm ready / I'm sorry / I'm from China）最常见。",
+      "contextConstraint": "简短肯定回答结尾必须保留完整形式：\"Yes, I am.\"（不可说 \"Yes, I'm.\"）。",
+      "accentDifference": "美式与英式口语读法高度一致。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ æm ˈredi naʊ/",
+      "natural": "/aɪm ˈredi naʊ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I'm",
+        "role": "focus",
+        "note": "I am 合并为 I'm"
+      },
+      {
+        "text": "ready",
+        "role": "normal"
+      },
+      {
+        "text": "now.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I'm ready",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "now.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"I'm ready now.\" 或完整清晰的 \"I am ready now.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v522",
+      "v544"
+    ],
+    "relatedPhraseIds": [
+      "p020"
+    ],
+    "relatedScenarioIds": [
+      "intro",
+      "greeting"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I'm ready now.",
+      "ttsCarefulText": "I am ready now.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「I'm」与完整「I am」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "I am ready now.（我现在准备好了）",
+        "I will ready now.（结构不完整）",
+        "I was ready yesterday.（过去准备好了）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "I'm 还原为 I am，表示现在已经准备好。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_youre",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 2,
+    "titleZh": "you are → you're",
+    "phenomenonTag": "标准缩约形式（you are → you're）",
+    "standardWrittenSentence": "You are very kind.",
+    "zhMeaning": "你真善良 / 你人真好。",
+    "targetPhenomenon": "you're",
+    "phenomenonBoundary": "you are → you're（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "you are",
+    "contractedOrReducedForm": "you're",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "You are very kind.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "you're 表示“你是 / 你们是”，来自 you are；注意它与表示“你的”的 your 意思完全不同。",
+    "whyHardZh": "you're 读音和所有格 your 接近，初学时容易在听写中混淆。",
+    "usageLimits": {
+      "commonCase": "礼貌夸赞、回应感谢（You're welcome.）或提醒对方时最常听见。",
+      "contextConstraint": "简答末尾不说 \"Yes, you're.\"，要说 \"Yes, you are.\"；正式法律文本一般保留 you are。",
+      "accentDifference": "北美英语常带明显卷舌 /r/；部分非卷舌英式口音听起来接近 /jɔː/。"
+    },
+    "ipaComparison": {
+      "careful": "/juː ɑːr ˈveri kaɪnd/",
+      "natural": "/jʊr ˈveri kaɪnd/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "You're",
+        "role": "focus",
+        "note": "you are 合并为 you're"
+      },
+      {
+        "text": "very",
+        "role": "normal"
+      },
+      {
+        "text": "kind.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "You're very",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "kind.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"You're very kind.\" 或完整清晰的 \"You are very kind.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v523",
+      "v545"
+    ],
+    "relatedPhraseIds": [
+      "p013"
+    ],
+    "relatedScenarioIds": [
+      "greeting",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "You're very kind.",
+      "ttsCarefulText": "You are very kind.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「you're」与完整「you are」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "You are very kind.（你人真好）",
+        "Your very kind.（缺少动词，拼写混淆）",
+        "You were very kind.（你过去很好）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "这里表达现在“你人真好”，还原为 You are very kind.，不是所有格 your。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_hes",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 3,
+    "titleZh": "he is → he's",
+    "phenomenonTag": "标准缩约形式（he is → he's）",
+    "standardWrittenSentence": "He is at home.",
+    "zhMeaning": "他在家。",
+    "targetPhenomenon": "he's",
+    "phenomenonBoundary": "he is → he's（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "he is",
+    "contractedOrReducedForm": "he's",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "He is at home.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "初级阶段先把 he's 当作 he is 来听（后接地点、形容词或名词）；它也可以表示 he has（后接过去分词），具体看下文。",
+    "whyHardZh": "is 缩成轻短尾音 /z/ 贴在 he 后面，还要靠后文区分它是 he is 还是 he has。",
+    "usageLimits": {
+      "commonCase": "介绍他人状态或位置（He's a teacher. / He's at home.）时极常见。",
+      "contextConstraint": "简答末尾用 \"Yes, he is.\"，不可说 \"Yes, he's.\"；需要强调“他确实在”时常重读 \"He IS at home.\"。",
+      "accentDifference": "部分快速连贯口语中 he 开头的 /h/ 会变得很轻。"
+    },
+    "ipaComparison": {
+      "careful": "/hiː ɪz æt hoʊm/",
+      "natural": "/hiːz æt hoʊm/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "He's",
+        "role": "focus",
+        "note": "he is 合并为 he's"
+      },
+      {
+        "text": "at",
+        "role": "normal"
+      },
+      {
+        "text": "home.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "He's at",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "home.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"He's at home.\" 或完整清晰的 \"He is at home.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v524",
+      "v544",
+      "v555"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "He's at home.",
+      "ttsCarefulText": "He is at home.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「he's」与完整「he is」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "He is at home.（他在家）",
+        "He has home.（句意不同）",
+        "His at home.（混淆所有格 his）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "at home 是地点，因此这里的 he's 对应 He is at home.。",
+      "usesScoredTts": false
+    },
+    "disambiguationNote": {
+      "titleZh": "he's 既可能是 he is，也可能是 he has",
+      "detailZh": "遇到 he's 时不要盲猜，看紧跟在后面的词性即可判断：接名词/形容词/地点/动词-ing 时通常是 he is；接动词过去分词（如 left, finished）或 got 时常是 he has。",
+      "extraExamples": [
+        {
+          "en": "He's tired.",
+          "zh": "他累了。（He is）",
+          "note": "后接形容词 tired"
+        },
+        {
+          "en": "He's already left.",
+          "zh": "他已经走了。（He has）",
+          "note": "后接过去分词 left"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ns_con_shes",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 4,
+    "titleZh": "she is → she's",
+    "phenomenonTag": "标准缩约形式（she is → she's）",
+    "standardWrittenSentence": "She is my friend.",
+    "zhMeaning": "她是我的朋友。",
+    "targetPhenomenon": "she's",
+    "phenomenonBoundary": "she is → she's（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "she is",
+    "contractedOrReducedForm": "she's",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "She is my friend.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "she's 在初学阶段最常表示 she is（“她是 / 她正在”），与名词或形容词搭配非常高频。",
+    "whyHardZh": "she 结尾元音直接滑向轻声 /z/，如果语速快，容易只听见 she 和 friend。",
+    "usageLimits": {
+      "commonCase": "介绍人物关系、描述她现在忙不忙（She's busy.）。",
+      "contextConstraint": "答句结尾不能停在 she's（不说 \"Yes, she's.\"）；正式简历或公告常写完整 She is。",
+      "accentDifference": "美式与英式日常交流中读音接近，均以柔和的 /z/ 收尾。"
+    },
+    "ipaComparison": {
+      "careful": "/ʃiː ɪz maɪ frend/",
+      "natural": "/ʃiːz maɪ frend/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "She's",
+        "role": "focus",
+        "note": "she is 合并为 she's"
+      },
+      {
+        "text": "my",
+        "role": "normal"
+      },
+      {
+        "text": "friend.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "She's my",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "friend.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"She's my friend.\" 或完整清晰的 \"She is my friend.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v525",
+      "v544"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "intro",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "She's my friend.",
+      "ttsCarefulText": "She is my friend.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「she's」与完整「she is」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "She is my friend.（她是我的朋友）",
+        "She was my friend.（她曾是我的朋友）",
+        "Her my friend.（语法不对）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "she's 对应现在时陈述 She is my friend.。",
+      "usesScoredTts": false
+    },
+    "disambiguationNote": {
+      "titleZh": "she's 同样可能表示 she has",
+      "detailZh": "和 he's 相同，后接名词、形容词（如 busy）时是 she is；若后接完成时动词（如 gone, finished）则可能是 she has。",
+      "extraExamples": [
+        {
+          "en": "She's in Beijing.",
+          "zh": "她在北京。（She is）",
+          "note": "后接地点"
+        },
+        {
+          "en": "She's seen that movie.",
+          "zh": "她看过那部电影了。（She has）",
+          "note": "后接过去分词 seen"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ns_con_its",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 5,
+    "titleZh": "it is → it's",
+    "phenomenonTag": "标准缩约形式（it is → it's）",
+    "standardWrittenSentence": "It is time to go.",
+    "zhMeaning": "该出发了。",
+    "targetPhenomenon": "it's",
+    "phenomenonBoundary": "it is → it's（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "it is",
+    "contractedOrReducedForm": "it's",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "It is time to go.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "it's 永远带撇号，代表 it is（或 it has）。没有撇号的 its 才是“它的”（所有格）。",
+    "whyHardZh": "it's 读作 /ɪts/，和表示“它的”的 its 读音完全一样，只能通过句意和是否能拆成 it is 来区分。",
+    "usageLimits": {
+      "commonCase": "说时间、天气、感受或评价（It's cold. / It's good. / It's OK.）时几乎人人都用 it's。",
+      "contextConstraint": "不可以用在简短肯定回答末尾：\"Is it ready?\" → \"Yes, it is.\"（不可说 \"Yes, it's.\"）。",
+      "accentDifference": "主要英语口音中 it's 均读作单音节 /ɪts/。"
+    },
+    "ipaComparison": {
+      "careful": "/ɪt ɪz taɪm tuː ɡoʊ/",
+      "natural": "/ɪts taɪm tə ɡoʊ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "It's",
+        "role": "focus",
+        "note": "it is 合并为 it's"
+      },
+      {
+        "text": "time",
+        "role": "normal"
+      },
+      {
+        "text": "to",
+        "role": "normal"
+      },
+      {
+        "text": "go.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "It's time",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "to go.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"It's time to go.\" 或完整清晰的 \"It is time to go.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v526",
+      "v544",
+      "v556",
+      "v261"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "weather",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "It's time to go.",
+      "ttsCarefulText": "It is time to go.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「it's」与完整「it is」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "It is time to go.（该出发了）",
+        "Its time to go.（混淆所有格 its）",
+        "It will time to go.（句意不通）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "能拆回 \"It is time to go.\"，所以使用带撇号的缩约形式 It's。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_were",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 6,
+    "titleZh": "we are → we're",
+    "phenomenonTag": "标准缩约形式（we are → we're）",
+    "standardWrittenSentence": "We are late today.",
+    "zhMeaning": "我们今天迟到了。",
+    "targetPhenomenon": "we're",
+    "phenomenonBoundary": "we are → we're（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "we are",
+    "contractedOrReducedForm": "we're",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "We are late today.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "we're 代表 we are（我们现在是……），撇号表示省略了字母 a；没有撇号的 were 是过去式“曾经是”。",
+    "whyHardZh": "we're 读成一个单音节，而且容易与没有撇号的过去式 were 混淆。",
+    "usageLimits": {
+      "commonCase": "说“我们正在 / 我们快到了 / 我们准备好啦”（We're here. / We're ready.）。",
+      "contextConstraint": "在简短答句末尾（\"Yes, we are.\"）或正式新闻/通知文稿里常保留 we are。",
+      "accentDifference": "美式口音带卷舌音 /wɪr/，不少英式口音读作平滑双元音 /wɪə/。"
+    },
+    "ipaComparison": {
+      "careful": "/wiː ɑːr leɪt təˈdeɪ/",
+      "natural": "/wɪr leɪt təˈdeɪ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "We're",
+        "role": "focus",
+        "note": "we are 合并为 we're"
+      },
+      {
+        "text": "late",
+        "role": "normal"
+      },
+      {
+        "text": "today.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "We're late",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "today.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"We're late today.\" 或完整清晰的 \"We are late today.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v527",
+      "v545"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "transport",
+      "changing_plans"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "We're late today.",
+      "ttsCarefulText": "We are late today.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「we're」与完整「we are」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "We are late today.（我们今天迟到了）",
+        "We were late today.（把现在说成过去）",
+        "We will late today.（缺少动词）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "听到带撇号的 we're 表示现在“我们迟到了”，对应 We are late today.。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_theyre",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 7,
+    "titleZh": "they are → they're",
+    "phenomenonTag": "标准缩约形式（they are → they're）",
+    "standardWrittenSentence": "They are very nice.",
+    "zhMeaning": "他们人很好 / 它们很不错。",
+    "targetPhenomenon": "they're",
+    "phenomenonBoundary": "they are → they're（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "they are",
+    "contractedOrReducedForm": "they're",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "They are very nice.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "they're 来自 they are，用于指代多个人或事物。拼写上有撇号提醒你它是“they + are”。",
+    "whyHardZh": "they're 在快速口语中常与 there / their 读音相近，要根据“是不是主语+are”来识别。",
+    "usageLimits": {
+      "commonCase": "聊到别人或商品（They're fresh. / They're busy.）时很常见。",
+      "contextConstraint": "不可用于简短回答结尾（用 \"Yes, they are.\"）；正式报告常用 they are。",
+      "accentDifference": "美式口音结尾有 /r/ 音，英式口音偏滑音收尾。"
+    },
+    "ipaComparison": {
+      "careful": "/ðeɪ ɑːr ˈveri naɪs/",
+      "natural": "/ðer ˈveri naɪs/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "They're",
+        "role": "focus",
+        "note": "they are 合并为 they're"
+      },
+      {
+        "text": "very",
+        "role": "normal"
+      },
+      {
+        "text": "nice.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "They're very",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "nice.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"They're very nice.\" 或完整清晰的 \"They are very nice.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v528",
+      "v545"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "shopping",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "They're very nice.",
+      "ttsCarefulText": "They are very nice.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「they're」与完整「they are」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "They are very nice.（他们/它们很好）",
+        "Their very nice.（混淆所有格 their）",
+        "There very nice.（缺少动词）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "they're 可还原为 They are，作为主语和系动词使用。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_dont",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 8,
+    "titleZh": "do not → don't",
+    "phenomenonTag": "标准缩约形式（do not → don't）",
+    "standardWrittenSentence": "I do not know.",
+    "zhMeaning": "我不知道。",
+    "targetPhenomenon": "don't",
+    "phenomenonBoundary": "do not → don't（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "do not",
+    "contractedOrReducedForm": "don't",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "I do not know.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "don't 是 do not 的标准否定缩约；在日常对话和友好邮件里都完全得体。",
+    "whyHardZh": "后接辅音（如 know）时，don't 结尾的 /t/ 常不响亮爆破，靠 /oʊn/ 的鼻音节奏就能听出否定。",
+    "usageLimits": {
+      "commonCase": "表达习惯或当前否定（I don't know. / I don't eat meat. / Don't worry.）。",
+      "contextConstraint": "当说话人刻意强调“绝对不”或写正式法律规章时，会拆开并重读 not（\"I do NOT agree.\"）。",
+      "accentDifference": "在快速口语里，don't 的 /t/ 经常只剩一个舌位停顿。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ duː nɑːt noʊ/",
+      "natural": "/aɪ doʊnt noʊ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "focus"
+      },
+      {
+        "text": "don't",
+        "role": "focus",
+        "note": "do not 合并为 don't"
+      },
+      {
+        "text": "know.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I don't",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "know.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"I don't know.\" 或完整清晰的 \"I do not know.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v522",
+      "v547",
+      "v278"
+    ],
+    "relatedPhraseIds": [
+      "p015"
+    ],
+    "relatedScenarioIds": [
+      "repair_misunderstanding",
+      "dietary_preferences"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I don't know.",
+      "ttsCarefulText": "I do not know.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「don't」与完整「do not」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "I do not know.（我不知道）",
+        "I do know.（意思变成肯定）",
+        "I did not know.（时态变成过去）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "don't 是现在时否定 do not 的缩约。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_doesnt",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 9,
+    "titleZh": "does not → doesn't",
+    "phenomenonTag": "标准缩约形式（does not → doesn't）",
+    "standardWrittenSentence": "She does not drink coffee.",
+    "zhMeaning": "她不喝咖啡。",
+    "targetPhenomenon": "doesn't",
+    "phenomenonBoundary": "does not → doesn't（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "does not",
+    "contractedOrReducedForm": "doesn't",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "She does not drink coffee.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "doesn't 用于第三人称单数（he / she / it 等），把 does 和 not 合在一起读。",
+    "whyHardZh": "两个音节里第二个音节轻而短，结尾 /t/ 也常常很轻，容易忽略否定意味。",
+    "usageLimits": {
+      "commonCase": "说明他人饮食习惯、机器故障（It doesn't work.）时非常高频。",
+      "contextConstraint": "正式书面警告或重音反驳时常完整写出或重读 does not。",
+      "accentDifference": "部分口音里结尾 /t/ 变成轻促停顿，重点听前面的 /dʌzən/ 节奏。"
+    },
+    "ipaComparison": {
+      "careful": "/ʃiː dʌz nɑːt drɪŋk ˈkɔːfi/",
+      "natural": "/ʃiː ˈdʌzənt drɪŋk ˈkɔːfi/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "She",
+        "role": "focus"
+      },
+      {
+        "text": "doesn't",
+        "role": "focus",
+        "note": "does not 合并为 doesn't"
+      },
+      {
+        "text": "drink",
+        "role": "normal"
+      },
+      {
+        "text": "coffee.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "She doesn't",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "drink coffee.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"She doesn't drink coffee.\" 或完整清晰的 \"She does not drink coffee.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v525",
+      "v090"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "dietary_preferences",
+      "product_issue"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "She doesn't drink coffee.",
+      "ttsCarefulText": "She does not drink coffee.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「doesn't」与完整「does not」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "She does not drink coffee.（她不喝咖啡）",
+        "She drinks coffee.（变成肯定）",
+        "She did not drink coffee.（过去时）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "doesn't 还原为 does not，表示“她平时不喝咖啡”。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_didnt",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 10,
+    "titleZh": "did not → didn't",
+    "phenomenonTag": "标准缩约形式（did not → didn't）",
+    "standardWrittenSentence": "I did not hear you.",
+    "zhMeaning": "我刚才没听清你说的话。",
+    "targetPhenomenon": "didn't",
+    "phenomenonBoundary": "did not → didn't（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "did not",
+    "contractedOrReducedForm": "didn't",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "I did not hear you.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "didn't 是 did not 的缩约，用来说明过去“没有做某事”，是交流修复（没听见/没收到）的救命句。",
+    "whyHardZh": "中间的 /d/ 和结尾 /t/ 在快语速里都很轻，整体听起来像两个紧凑的鼻音节。",
+    "usageLimits": {
+      "commonCase": "沟通中说 \"Sorry, I didn't catch that.\" 或 \"I didn't see it.\" 时很常见。",
+      "contextConstraint": "在极度正式的声明或需要强烈澄清“我当时真的没做”时，会刻意重读 \"I did NOT...\"。",
+      "accentDifference": "美式与英式日常交流中均高频使用，尾音 /t/ 爆破强弱因语速而异。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ dɪd nɑːt hɪr juː/",
+      "natural": "/aɪ ˈdɪdnt hɪr juː/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "focus"
+      },
+      {
+        "text": "didn't",
+        "role": "focus",
+        "note": "did not 合并为 didn't"
+      },
+      {
+        "text": "hear",
+        "role": "normal"
+      },
+      {
+        "text": "you.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I didn't",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "hear you.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"I didn't hear you.\" 或完整清晰的 \"I did not hear you.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v522",
+      "v523"
+    ],
+    "relatedPhraseIds": [
+      "p015"
+    ],
+    "relatedScenarioIds": [
+      "repair_misunderstanding"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I didn't hear you.",
+      "ttsCarefulText": "I did not hear you.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「didn't」与完整「did not」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "I did not hear you.（我刚才没听见）",
+        "I do not hear you.（一般现在时）",
+        "I heard you.（肯定句）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "didn't 对应过去否定 did not。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_isnt",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 11,
+    "titleZh": "is not → isn't",
+    "phenomenonTag": "标准缩约形式（is not → isn't）",
+    "standardWrittenSentence": "It is not far.",
+    "zhMeaning": "不远。",
+    "targetPhenomenon": "isn't",
+    "phenomenonBoundary": "is not → isn't（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "is not",
+    "contractedOrReducedForm": "isn't",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "It is not far.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "isn't 来自 is not；除了说 It isn't far，也经常用于确认句尾（如 \"It's good, isn't it?\"）。",
+    "whyHardZh": "前面先有 /ɪz/，紧接着鼻音 /n/，语速快时尾音 /t/ 常常轻点一下就过。",
+    "usageLimits": {
+      "commonCase": "日常说明价格不贵、距离不远、今天不冷（It isn't cold.）时常用。",
+      "contextConstraint": "注意与 \"It's not far.\" 同义并用；正式规章文本多用 is not。",
+      "accentDifference": "部分英式口音中末尾 /t/ 弱化为喉塞停顿，重点辨认 /z/ 后接鼻音 /n/。"
+    },
+    "ipaComparison": {
+      "careful": "/ɪt ɪz nɑːt fɑːr/",
+      "natural": "/ɪt ˈɪznt fɑːr/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "It",
+        "role": "focus"
+      },
+      {
+        "text": "isn't",
+        "role": "focus",
+        "note": "is not 合并为 isn't"
+      },
+      {
+        "text": "far.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "It isn't",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "far.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"It isn't far.\" 或完整清晰的 \"It is not far.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v526",
+      "v544"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "directions",
+      "shopping"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "It isn't far.",
+      "ttsCarefulText": "It is not far.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「isn't」与完整「is not」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "It is not far.（不远）",
+        "It is far.（意思相反）",
+        "It was not far.（过去时）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "isn't 是现在时 is not 的否定缩约。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_arent",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 12,
+    "titleZh": "are not → aren't",
+    "phenomenonTag": "标准缩约形式（are not → aren't）",
+    "standardWrittenSentence": "We are not ready yet.",
+    "zhMeaning": "我们还没准备好。",
+    "targetPhenomenon": "aren't",
+    "phenomenonBoundary": "are not → aren't（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "are not",
+    "contractedOrReducedForm": "aren't",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "We are not ready yet.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "aren't 是 are not 的缩约形式，用在 we / you / they 或复数名词后面表达“不是 / 还没有”。",
+    "whyHardZh": "aren't 合在一起接近一个带鼻音的音节，不熟悉拼写时容易听不清后面的 not。",
+    "usageLimits": {
+      "commonCase": "在对话里说 \"You aren't wrong.\" 或 \"They aren't here.\" 时常用。",
+      "contextConstraint": "书面正式通知通常写 are not；也可以说成 \"We're not ready yet.\"，两者同样自然。",
+      "accentDifference": "美式带卷舌音 /ɑːrnt/，不少非卷舌英式口音读作平滑长音加鼻音 /ɑːnt/。"
+    },
+    "ipaComparison": {
+      "careful": "/wiː ɑːr nɑːt ˈredi jet/",
+      "natural": "/wiː ɑːrnt ˈredi jet/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "We",
+        "role": "focus"
+      },
+      {
+        "text": "aren't",
+        "role": "focus",
+        "note": "are not 合并为 aren't"
+      },
+      {
+        "text": "ready",
+        "role": "normal"
+      },
+      {
+        "text": "yet.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "We aren't",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "ready yet.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"We aren't ready yet.\" 或完整清晰的 \"We are not ready yet.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v527",
+      "v545"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "changing_plans",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "We aren't ready yet.",
+      "ttsCarefulText": "We are not ready yet.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「aren't」与完整「are not」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "We are not ready yet.（我们还没准备好）",
+        "We were not ready yet.（过去时）",
+        "We are ready now.（肯定句）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "aren't 对应 are not。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_cant",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 13,
+    "titleZh": "cannot → can't",
+    "phenomenonTag": "标准缩约形式（cannot → can't）",
+    "standardWrittenSentence": "I cannot hear you.",
+    "zhMeaning": "我听不到你说话。",
+    "targetPhenomenon": "can't",
+    "phenomenonBoundary": "cannot → can't（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "cannot",
+    "contractedOrReducedForm": "can't",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "I cannot hear you.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "记住关键线索：在句中肯定句 I can swim 里，can 常弱读且轻短；而否定的 can't 几乎总是读得饱满重读！",
+    "whyHardZh": "can't 的词尾 /t/ 有时非常轻，零基础常因没听见 /t/ 而分不清 can 还是 can't。",
+    "usageLimits": {
+      "commonCase": "表达不能做到、听不清（I can't hear you.）或店里无法支持某种支付时高频出现。",
+      "contextConstraint": "如果噪音大担心对方把 can't 听成 can，直接清晰地说完整词 \"I cannot hear you.\" 反而更不容易误会！",
+      "accentDifference": "这是美音与英音差异最明显的词之一：美式多用前元音 /kænt/，标准英式常用后长元音 /kɑːnt/。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ ˈkænɑːt hɪr juː/",
+      "natural": "/aɪ kænt hɪr juː/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "focus"
+      },
+      {
+        "text": "can't",
+        "role": "focus",
+        "note": "cannot 合并为 can't"
+      },
+      {
+        "text": "hear",
+        "role": "normal"
+      },
+      {
+        "text": "you.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I can't",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "hear you.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"I can't hear you.\" 或完整清晰的 \"I cannot hear you.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v522",
+      "v549",
+      "v523"
+    ],
+    "relatedPhraseIds": [
+      "p015"
+    ],
+    "relatedScenarioIds": [
+      "repair_misunderstanding"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I can't hear you.",
+      "ttsCarefulText": "I cannot hear you.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「can't」与完整「cannot」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "I cannot hear you.（我听不见你说话）",
+        "I can hear you.（听得见，意思相反）",
+        "I could hear you.（过去式肯定）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "can't 是 cannot 的标准缩约，句中通常重读以突出否定意思。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_wont",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 14,
+    "titleZh": "will not → won't",
+    "phenomenonTag": "标准缩约形式（will not → won't）",
+    "standardWrittenSentence": "It will not take long.",
+    "zhMeaning": "这不会花太长时间。",
+    "targetPhenomenon": "won't",
+    "phenomenonBoundary": "will not → won't（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "will not",
+    "contractedOrReducedForm": "won't",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "It will not take long.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "won't 是 will not 的特殊缩约，意思就是“不会 / 将不”。注意不要把它和 want（想要）混淆！",
+    "whyHardZh": "won't 的元音变成了 /oʊ/（或 /əʊ/），和原词 will 的元音 /ɪ/ 完全不同，初学者常认不出来。",
+    "usageLimits": {
+      "commonCase": "安慰别人“很快就好”（It won't take long.）或表示机器开不了（It won't open.）。",
+      "contextConstraint": "正式书面合同与严肃声明通常写 will not；若强调拒绝（\"I will NOT do that\"）也拆开读。",
+      "accentDifference": "美式元音多为 /oʊ/，英式多为 /əʊ/，但都是明确的圆唇双元音 + 鼻音 /n/。"
+    },
+    "ipaComparison": {
+      "careful": "/ɪt wɪl nɑːt teɪk lɔːŋ/",
+      "natural": "/ɪt woʊnt teɪk lɔːŋ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "It",
+        "role": "focus"
+      },
+      {
+        "text": "won't",
+        "role": "focus",
+        "note": "will not 合并为 won't"
+      },
+      {
+        "text": "take",
+        "role": "normal"
+      },
+      {
+        "text": "long.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "It won't",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "take long.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"It won't take long.\" 或完整清晰的 \"It will not take long.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v526",
+      "v550"
+    ],
+    "relatedPhraseIds": [
+      "p113"
+    ],
+    "relatedScenarioIds": [
+      "hotel",
+      "product_issue"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "It won't take long.",
+      "ttsCarefulText": "It will not take long.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「won't」与完整「will not」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "It will not take long.（不会花太久）",
+        "It want take long.（混淆 want）",
+        "It will take long.（意思相反）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "won't 还原为 will not，不是 want。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_ill",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 15,
+    "titleZh": "I will → I'll",
+    "phenomenonTag": "标准缩约形式（I will → I'll）",
+    "standardWrittenSentence": "I will call you later.",
+    "zhMeaning": "我晚点给你打电话。",
+    "targetPhenomenon": "I'll",
+    "phenomenonBoundary": "I will → I'll（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "I will",
+    "contractedOrReducedForm": "I'll",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "I will call you later.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "I'll 表示“我会 / 我将要”。记住它后面直接接动词原形，常用于当下决定帮忙或做约定。",
+    "whyHardZh": "will 缩约后只剩一个轻滑的舌侧音 /l/ 贴在 I 后面，不仔细听很容易听成普通现在时。",
+    "usageLimits": {
+      "commonCase": "点餐（I'll take this one.）或告别约时间（I'll call you later.）。",
+      "contextConstraint": "简短回答必须用完整形式：\"Will you help?\" → \"Yes, I will.\"（不可答 \"Yes, I'll.\"）。",
+      "accentDifference": "在快速口语里 /l/ 会变得较轻柔（dark l），可结合时间词 later / tomorrow 一并理解。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ wɪl kɔːl juː ˈleɪtər/",
+      "natural": "/aɪl kɔːl juː ˈleɪtər/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I'll",
+        "role": "focus",
+        "note": "I will 合并为 I'll"
+      },
+      {
+        "text": "call",
+        "role": "normal"
+      },
+      {
+        "text": "you",
+        "role": "normal"
+      },
+      {
+        "text": "later.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I'll call",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "you later.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"I'll call you later.\" 或完整清晰的 \"I will call you later.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v522",
+      "v550",
+      "v500",
+      "v523"
+    ],
+    "relatedPhraseIds": [
+      "p113"
+    ],
+    "relatedScenarioIds": [
+      "changing_plans",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I'll call you later.",
+      "ttsCarefulText": "I will call you later.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「I'll」与完整「I will」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "I will call you later.（我晚点给你打）",
+        "I called you later.（过去时且句意不通）",
+        "I am call you later.（语法有误）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "I'll 还原为 I will，表达将来约定。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_well",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 16,
+    "titleZh": "we will → we'll",
+    "phenomenonTag": "标准缩约形式（we will → we'll）",
+    "standardWrittenSentence": "We will see you tomorrow.",
+    "zhMeaning": "我们明天见。",
+    "targetPhenomenon": "we'll",
+    "phenomenonBoundary": "we will → we'll（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "we will",
+    "contractedOrReducedForm": "we'll",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "We will see you tomorrow.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "we'll = we will（我们将要……）。撇号帮你把它和表示“好”的单词 well 区分开来。",
+    "whyHardZh": "we'll 在句首往往读得很短，且拼写上必须有撇号以区分形容词/副词 well。",
+    "usageLimits": {
+      "commonCase": "道别约定、改期确认（We'll meet at three.）。",
+      "contextConstraint": "简短答句末尾不说 \"Yes, we'll.\"，必须说 \"Yes, we will.\"。",
+      "accentDifference": "各地英语口音基本一致，注意末尾轻搭上齿龈的 /l/ 音。"
+    },
+    "ipaComparison": {
+      "careful": "/wiː wɪl siː juː təˈmɑːroʊ/",
+      "natural": "/wiːl siː juː təˈmɑːroʊ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "We'll",
+        "role": "focus",
+        "note": "we will 合并为 we'll"
+      },
+      {
+        "text": "see",
+        "role": "normal"
+      },
+      {
+        "text": "you",
+        "role": "normal"
+      },
+      {
+        "text": "tomorrow.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "We'll see",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "you tomorrow.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"We'll see you tomorrow.\" 或完整清晰的 \"We will see you tomorrow.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v527",
+      "v550",
+      "v523"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "changing_plans",
+      "greeting"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "We'll see you tomorrow.",
+      "ttsCarefulText": "We will see you tomorrow.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「we'll」与完整「we will」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "We will see you tomorrow.（我们明天见）",
+        "Well see you tomorrow.（缺少主语且拼写混淆）",
+        "We are see you tomorrow.（语法错误）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "we'll 是 we will 的缩约形式。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_ive",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 17,
+    "titleZh": "I have → I've",
+    "phenomenonTag": "标准缩约形式（I have → I've）",
+    "standardWrittenSentence": "I have got a question.",
+    "zhMeaning": "我有个问题。",
+    "targetPhenomenon": "I've",
+    "phenomenonBoundary": "I have → I've（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "I have",
+    "contractedOrReducedForm": "I've",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "I have got a question.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "I've = I have。在入门阶段，最常听见它和 got 或完成时动词连用，表示“我有 / 我已经……”。",
+    "whyHardZh": "have 缩成轻咬下唇的 /v/ 尾音贴在 I 后面，听力时非常短暂。",
+    "usageLimits": {
+      "commonCase": "提问（I've got a question.）、刚完成（I've finished.）或曾有过经历（I've been there.）。",
+      "contextConstraint": "注意：当 have 表示“吃/喝/举行”实义动作时（如 I have lunch at twelve.），通常不能缩成 I've lunch。",
+      "accentDifference": "极快口语里 I've 甚至可能只留轻触唇齿的动作，凭借后面的 got 或过去分词能迅速判断。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ hæv ɡɑːt ə ˈkwestʃən/",
+      "natural": "/aɪv ɡɑːt ə ˈkwestʃən/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I've",
+        "role": "focus",
+        "note": "I have 合并为 I've"
+      },
+      {
+        "text": "got",
+        "role": "normal"
+      },
+      {
+        "text": "a",
+        "role": "normal"
+      },
+      {
+        "text": "question.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I've got",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "a question.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"I've got a question.\" 或完整清晰的 \"I have got a question.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v522",
+      "v571"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "repair_misunderstanding",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I've got a question.",
+      "ttsCarefulText": "I have got a question.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「I've」与完整「I have」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "I have got a question.（我有个问题）",
+        "I am got a question.（语法错误）",
+        "I will got a question.（语法错误）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "I've 对应 I have，与 got 搭配表示“我有……”。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_weve",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 18,
+    "titleZh": "we have → we've",
+    "phenomenonTag": "标准缩约形式（we have → we've）",
+    "standardWrittenSentence": "We have arrived.",
+    "zhMeaning": "我们已经到了。",
+    "targetPhenomenon": "we've",
+    "phenomenonBoundary": "we have → we've（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "we have",
+    "contractedOrReducedForm": "we've",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "We have arrived.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "we've 来自 we have，常在报告“我们已经到了 / 我们已经订好了”时听见。",
+    "whyHardZh": "we 和微弱的 /v/ 合并成单音节，而且 /v/ 还会直接连到后面元音开头的 arrived。",
+    "usageLimits": {
+      "commonCase": "报平安、确认预订（We've booked a table.）。",
+      "contextConstraint": "同 I've 一样，表示实义动词“吃早饭”（We have breakfast）时不缩约成 we've breakfast。",
+      "accentDifference": "美式与英式日常交流中均为单音节 /wiːv/。"
+    },
+    "ipaComparison": {
+      "careful": "/wiː hæv əˈraɪvd/",
+      "natural": "/wiːv əˈraɪvd/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "We've",
+        "role": "focus",
+        "note": "we have 合并为 we've"
+      },
+      {
+        "text": "arrived.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "We've arrived.",
+        "zh": "前半句主谓词块"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"We've arrived.\" 或完整清晰的 \"We have arrived.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v527",
+      "v571"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "hotel",
+      "transport"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "We've arrived.",
+      "ttsCarefulText": "We have arrived.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「we've」与完整「we have」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "We have arrived.（我们已经到了）",
+        "We will arrived.（时态与动词形式错误）",
+        "We are arrived.（语法错误）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "we've 还原为 we have，表示“我们已经抵达”。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_con_id",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 19,
+    "titleZh": "I would / I had → I'd",
+    "phenomenonTag": "标准缩约形式（I would / I had → I'd）",
+    "standardWrittenSentence": "I would like water, please.",
+    "zhMeaning": "请给我水（我想要水）。",
+    "targetPhenomenon": "I'd",
+    "phenomenonBoundary": "I would / I had → I'd（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "I would / I had",
+    "contractedOrReducedForm": "I'd",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "I would like water, please.",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "零基础最先要掌握的用法是礼貌点单 I'd like（= I would like，“我想要”）。另外 I'd 也可能是 I had，可以通过“进阶解释”了解。",
+    "whyHardZh": "would 和 had 缩成 I'd 后只剩一个轻短的 /d/ 尾音，还要结合后面的词分辨是 would 还是 had。",
+    "usageLimits": {
+      "commonCase": "餐厅点餐、酒店咨询、礼貌提议（I'd like coffee. / I'd love to.）最常用。",
+      "contextConstraint": "简短回答末尾不能用 I'd：\"Would you like tea?\" → \"Yes, I would.\" 或 \"I'd love to.\"。",
+      "accentDifference": "在快速口语里 I'd like 的 /d/ 常轻贴着 l 一带而过；自己说清楚完整 I would like 也完全礼貌。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ wʊd laɪk ˈwɔːtər pliːz/",
+      "natural": "/aɪd laɪk ˈwɔːtər pliːz/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I'd",
+        "role": "focus",
+        "note": "I would / I had 合并为 I'd"
+      },
+      {
+        "text": "like",
+        "role": "normal"
+      },
+      {
+        "text": "water,",
+        "role": "normal"
+      },
+      {
+        "text": "please.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I'd like",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "water, please.",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"I'd like water, please.\" 或完整清晰的 \"I would like water, please.\" 都完全正确。",
+    "relatedVocabIds": [
+      "v522",
+      "v088"
+    ],
+    "relatedPhraseIds": [
+      "p068"
+    ],
+    "relatedScenarioIds": [
+      "ordering",
+      "dietary_preferences"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I'd like water, please.",
+      "ttsCarefulText": "I would like water, please.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「I'd」与完整「I would / I had」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "I would like water, please.（请给我水）",
+        "I had like water, please.（搭配错误）",
+        "ID like water, please.（混淆证件 ID）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "在 I'd like 结构里，I'd 固定对应礼貌意愿 I would。",
+      "usesScoredTts": false
+    },
+    "disambiguationNote": {
+      "titleZh": "I'd 可能是 I would，也可能是 I had",
+      "detailZh": "区分看后面的词：后接动词原形（如 like, love, prefer）时是 I would；后接动词过去分词（如 seen, left）或 better 时是 I had。",
+      "extraExamples": [
+        {
+          "en": "I'd like a cup of tea.",
+          "zh": "我想要一杯茶。（I would）",
+          "note": "后接原形 like"
+        },
+        {
+          "en": "I'd already eaten.",
+          "zh": "我已经吃过了。（I had）",
+          "note": "后接过去分词 eaten"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ns_con_whats",
+    "submoduleId": "contractions",
+    "contentType": "contraction",
+    "stage": "stage1_core",
+    "orderInPath": 20,
+    "titleZh": "what is → what's",
+    "phenomenonTag": "标准缩约形式（what is → what's）",
+    "standardWrittenSentence": "What is your name?",
+    "zhMeaning": "你叫什么名字？",
+    "targetPhenomenon": "what's",
+    "phenomenonBoundary": "what is → what's（标准缩约 ≠ 字母缩写，也不是不规范英语）",
+    "fullForm": "what is",
+    "contractedOrReducedForm": "what's",
+    "spokenUsageStatus": "常用自然表达",
+    "standardWrittenAlt": "What is your name?",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均通用",
+    "beginnerExplanation": "疑问词后面经常接缩约的 's（如 What's, Where's, Who's），在入门阶段最常表示 what is（也可视语境为 what has）。",
+    "whyHardZh": "what 和 is 合为一个紧凑音节 /wɑːts/，容易听成单个词而忽略了系动词 is。",
+    "usageLimits": {
+      "commonCase": "问名字、问时间（What's the time?）、问价格或发生了什么（What's wrong?）。",
+      "contextConstraint": "在非常正式的试卷书面指示或强调“到底是什么”时常写成完整 What is。",
+      "accentDifference": "美式与英式日常提问中均为绝对高频。"
+    },
+    "ipaComparison": {
+      "careful": "/wɑːt ɪz jʊr neɪm/",
+      "natural": "/wɑːts jʊr neɪm/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "What's",
+        "role": "focus",
+        "note": "what is 合并为 what's"
+      },
+      {
+        "text": "your",
+        "role": "normal"
+      },
+      {
+        "text": "name?",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "What's your",
+        "zh": "前半句主谓词块"
+      },
+      {
+        "en": "name?",
+        "zh": "后半句补充信息"
+      }
+    ],
+    "expressionTipZh": "在日常口语中说 \"What's your name?\" 或完整清晰的 \"What is your name?\" 都完全正确。",
+    "relatedVocabIds": [
+      "v544"
+    ],
+    "relatedPhraseIds": [
+      "p020"
+    ],
+    "relatedScenarioIds": [
+      "intro",
+      "greeting"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "What's your name?",
+      "ttsCarefulText": "What is your name?",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "分别提供「what's」与完整「what is」对照，而非单纯放慢语速。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意线索：这句话对应的标准完整表达是？",
+      "options": [
+        "What is your name?（你叫什么名字？）",
+        "What are your name?（单复数不匹配）",
+        "Whats you name?（拼写与语法错误）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "what's 是 what is 的标准缩约，撇号标示省略了字母 i。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link_pick_it_up",
+    "submoduleId": "linking",
+    "contentType": "linking_stage1",
+    "stage": "stage1_core",
+    "orderInPath": 101,
+    "titleZh": "pick‿it‿up（辅音音素 + 元音音素）",
+    "phenomenonTag": "第 1 阶段核心：辅音音素结尾 + 元音音素开头",
+    "standardWrittenSentence": "Please pick it up.",
+    "zhMeaning": "请把它捡起来。",
+    "targetPhenomenon": "pick‿it‿up",
+    "phenomenonBoundary": "k‿ɪ + t‿ʌ（按实际发音音素判断，不额外加元音）",
+    "linkedVisualSentence": "Please pick‿it‿up.",
+    "linkGapIndices": [
+      1,
+      2
+    ],
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "美式与英式日常口语皆常见，受停顿与强调影响",
+    "beginnerExplanation": "判断连读依据的是实际发音音素：pick 发音结尾是辅音 /k/，it 开头是元音 /ɪ/、结尾是辅音 /t/，up 开头是元音 /ʌ/。声音顺滑衔接即可，切忌在词间硬塞额外的元音，单词拼写本身保持原样。",
+    "whyHardZh": "三个词连成一个紧凑短串后，容易误以为是一个长单词而听不出来。",
+    "usageLimits": {
+      "commonCase": "连续不换气的短动词短语中，辅音音素自然滑向下一个元音音素。",
+      "contextConstraint": "语速放慢、词间停顿或刻意强调某个词（如 \"Pick. It. Up.\"）时，完全可以不连读。",
+      "accentDifference": "北美快语速中中间 /t/ 听感更轻柔；部分英式口音里保留较轻清晰的 /t/ 衔接。"
+    },
+    "ipaComparison": {
+      "careful": "/pliːz pɪk ɪt ʌp/",
+      "natural": "/pliːz pɪk‿ɪt‿ʌp/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Please",
+        "role": "normal"
+      },
+      {
+        "text": "pick",
+        "role": "linked",
+        "note": "结尾辅音 /k/ 自然带出下一词"
+      },
+      {
+        "text": "it",
+        "role": "linked",
+        "note": "元音 /ɪ/ 接起，再以 /t/ 滑向 up"
+      },
+      {
+        "text": "up.",
+        "role": "stress",
+        "note": "句子重音常落在 up"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Please",
+        "zh": "请"
+      },
+      {
+        "en": "pick it up.",
+        "zh": "把它捡起来。"
+      }
+    ],
+    "expressionTipZh": "连接线（‿）只是声音提示，拼写绝不粘在一起；自己说的时候按“Please / pick it up”两块说就足够自然。",
+    "relatedVocabIds": [
+      "v526"
+    ],
+    "relatedPhraseIds": [
+      "p015"
+    ],
+    "relatedScenarioIds": [
+      "smalltalk",
+      "product_issue"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Please pick it up.",
+      "ttsCarefulText": "Please. Pick. It. Up.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比自然连贯短语与刻意逐词分开停顿的区别。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听清句意后，还原为标准的书面英语句子：",
+      "options": [
+        "Please pick it up.",
+        "Please pick a cup.",
+        "Please put it down."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "虽然 pick it up 听起来连成一串，标准书面仍是三个独立单词 pick it up。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link_turn_off",
+    "submoduleId": "linking",
+    "contentType": "linking_stage1",
+    "stage": "stage1_core",
+    "orderInPath": 102,
+    "titleZh": "turn‿off（鼻辅音 /n/ + 元音 /ɔː/）",
+    "phenomenonTag": "第 1 阶段核心：辅音音素结尾 + 元音音素开头",
+    "standardWrittenSentence": "Turn off the light.",
+    "zhMeaning": "把灯关掉。",
+    "targetPhenomenon": "turn‿off",
+    "phenomenonBoundary": "n‿ɔː（/n/ 尾音直接连进 off 开头元音）",
+    "linkedVisualSentence": "Turn‿off the light.",
+    "linkGapIndices": [
+      0
+    ],
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式口语皆适用",
+    "beginnerExplanation": "turn 实际发音以鼻辅音 /n/（美式带 /rn/）收尾，off 以元音开头，两词顺滑过渡听起来像 “tur-noff”，但拼写依然是 turn 和 off。",
+    "whyHardZh": "如果没听出 /n/ 滑到下一词开头，容易听成陌生的 noff 而找不到 off。",
+    "usageLimits": {
+      "commonCase": "Turn off / Turn on / Turn it off 等高频开关表达常连贯读出。",
+      "contextConstraint": "如果对方没听清而你刻意加重提示（\"Turn OFF, not ON\"），两词之间会自然停顿断开。",
+      "accentDifference": "美式口语中 turn 带有卷舌色彩 /rn/ 滑向 off；非卷舌英式口音直接以 /n/ 衔接 off。"
+    },
+    "ipaComparison": {
+      "careful": "/tɜːrn ɔːf ðə laɪt/",
+      "natural": "/tɜːrn‿ɔːf ðə laɪt/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Turn",
+        "role": "linked",
+        "note": "结尾辅音滑向 off"
+      },
+      {
+        "text": "off",
+        "role": "stress",
+        "note": "元音开头且表动作方向，通常重读"
+      },
+      {
+        "text": "the",
+        "role": "weak"
+      },
+      {
+        "text": "light.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Turn off",
+        "zh": "关掉"
+      },
+      {
+        "en": "the light.",
+        "zh": "灯。"
+      }
+    ],
+    "expressionTipZh": "把 “Turn off” 当成一个完整小动作词块来记和说，比一字一顿更顺口。",
+    "relatedVocabIds": [],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "hotel",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Turn off the light.",
+      "ttsCarefulText": "Turn. Off. The. Light.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "观察 Turn 和 off 之间不额外加元音的自然衔接。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子大意，标准书面英文句子是？",
+      "options": [
+        "Turn off the light.",
+        "Turn on the light.",
+        "Turn left at the light."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "Turn 结尾辅音直接连进 off，表达“把灯关掉”。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link_an_apple",
+    "submoduleId": "linking",
+    "contentType": "linking_stage1",
+    "stage": "stage1_core",
+    "orderInPath": 103,
+    "titleZh": "an‿apple（不定冠词 an + 元音开头名词）",
+    "phenomenonTag": "第 1 阶段核心：辅音音素结尾 + 元音音素开头",
+    "standardWrittenSentence": "I want an apple.",
+    "zhMeaning": "我想要一个苹果。",
+    "targetPhenomenon": "an‿apple",
+    "phenomenonBoundary": "n‿æ（an 就是为了和后面元音顺滑连接才存在的）",
+    "linkedVisualSentence": "I want an‿apple.",
+    "linkGapIndices": [
+      2
+    ],
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "所有常见英语口音普遍存在",
+    "beginnerExplanation": "英语在元音音素开头的单数名词前用 an（如 an apple, an hour），正是为了用 /n/ 把冠词和元音自然连起来，避免连续两个元音卡顿；但说话慢时也可以停顿。",
+    "whyHardZh": "句中的 an 既轻又快，还会直接黏在 apple 前面，容易被误听成一个词。",
+    "usageLimits": {
+      "commonCase": "an apple / an egg / an orange 在买水果、点餐时非常常见。",
+      "contextConstraint": "只有当你需要对比数量或强调“只要一个”时，才可能停顿并重读 an。",
+      "accentDifference": "各地英语口音都会把 /n/ 自然滑入后面的元音。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ wɑːnt æn ˈæpəl/",
+      "natural": "/aɪ wɑːnt ən‿ˈæpəl/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "normal"
+      },
+      {
+        "text": "want",
+        "role": "stress"
+      },
+      {
+        "text": "an",
+        "role": "weak",
+        "note": "轻读并把 /n/ 连向 apple"
+      },
+      {
+        "text": "apple.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I want",
+        "zh": "我想要"
+      },
+      {
+        "en": "an apple.",
+        "zh": "一个苹果。"
+      }
+    ],
+    "expressionTipZh": "重点记住 an 在句中很轻，不要强行把它读成又长又重的单字，也不需要在 n 和 apple 之间加多余元音。",
+    "relatedVocabIds": [
+      "v276",
+      "v100"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "ordering",
+      "shopping"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I want an apple.",
+      "ttsCarefulText": "I. Want. An. Apple.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "听 an 怎样轻轻把 /n/ 搭到 apple 前面。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "还原听到的完整标准英语句子：",
+      "options": [
+        "I want an apple.",
+        "I want a banana.",
+        "I have two apples."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "轻读的 an 与 apple 自然衔接，标准写法是 I want an apple.。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link_come_in",
+    "submoduleId": "linking",
+    "contentType": "linking_stage1",
+    "stage": "stage1_core",
+    "orderInPath": 104,
+    "titleZh": "come‿in（看实际发音：末尾字母 e 不发音）",
+    "phenomenonTag": "第 1 阶段核心：按实际发音判断（come 结尾是 /m/，不是字母 e）",
+    "standardWrittenSentence": "Please come in.",
+    "zhMeaning": "请进。",
+    "targetPhenomenon": "come‿in",
+    "phenomenonBoundary": "m‿ɪ（come 拼写末字母是 e，但实际结尾发音是辅音 /m/！）",
+    "linkedVisualSentence": "Please come‿in.",
+    "linkGapIndices": [
+      1
+    ],
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式口语皆常见",
+    "beginnerExplanation": "这是检验“看实际发音，不看拼写字母”的最好例子：come 最后一个字母是 e，但这个 e 不发音！实际结尾音素是双唇鼻辅音 /m/，而 in 以元音 /ɪ/ 开头，所以能自然连成 come‿in。",
+    "whyHardZh": "如果只按字母表去想，会误以为 e 和 i 两个元音撞在一起；实际是 /m/ 滑进 /ɪ/。",
+    "usageLimits": {
+      "commonCase": "开门请客人进来（Please come in.）时自然顺滑。",
+      "contextConstraint": "如果隔着门大声喊话或刻意放慢邀请，也可以分开清楚读。",
+      "accentDifference": "美式与英式口语在 come‿in 上几乎完全相同。"
+    },
+    "ipaComparison": {
+      "careful": "/pliːz kʌm ɪn/",
+      "natural": "/pliːz kʌm‿ɪn/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Please",
+        "role": "normal"
+      },
+      {
+        "text": "come",
+        "role": "linked",
+        "note": "末尾 e 不发音，实际结尾音素是 /m/"
+      },
+      {
+        "text": "in.",
+        "role": "stress",
+        "note": "元音 /ɪ/ 开头，接住 /m/"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Please",
+        "zh": "请"
+      },
+      {
+        "en": "come in.",
+        "zh": "进来。"
+      }
+    ],
+    "expressionTipZh": "类似还有 make‿it, take‿a break, have‿a seat——虽然拼写末尾是沉默的 e，实际发音结尾都是辅音，可以自然连读。",
+    "relatedVocabIds": [
+      "v262",
+      "v553"
+    ],
+    "relatedPhraseIds": [
+      "p051",
+      "p138"
+    ],
+    "relatedScenarioIds": [
+      "greeting",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Please come in.",
+      "ttsCarefulText": "Please. Come. In.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "体会字母 e 不发音时，/m/ 与 /ɪ/ 的自然衔接。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听日常礼貌用语，选择标准书面句子：",
+      "options": [
+        "Please come in.",
+        "Please come on.",
+        "Please call me."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "come 实际结尾发音是 /m/，直接滑入 in，意思为“请进”。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link_look_at_it",
+    "submoduleId": "linking",
+    "contentType": "linking_stage1",
+    "stage": "stage1_core",
+    "orderInPath": 105,
+    "titleZh": "look‿at‿it（三词连续辅元衔接）",
+    "phenomenonTag": "第 1 阶段核心：辅音音素结尾 + 元音音素开头",
+    "standardWrittenSentence": "Look at it now.",
+    "zhMeaning": "现在看看它。",
+    "targetPhenomenon": "look‿at‿it",
+    "phenomenonBoundary": "k‿æ + t‿ɪ（辅音 + 元音连续两次搭桥，词间不加额外元音）",
+    "linkedVisualSentence": "Look‿at‿it now.",
+    "linkGapIndices": [
+      0,
+      1
+    ],
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式皆可见，快速口语更明显",
+    "beginnerExplanation": "look 以 /k/ 结尾、at 以元音开头；at 又以 /t/ 结尾、it 以元音开头。三个短词连续顺滑过渡，但注意不需要强求说得很快，按“Look at it / now”两块说就很清楚。",
+    "whyHardZh": "介词 at 在句中常轻读，加上前后两边同时与 look 和 it 相连，初听很容易漏掉 at。",
+    "usageLimits": {
+      "commonCase": "指着菜单、照片或手机屏幕说 Look at it / Look at this 时经常连着说。",
+      "contextConstraint": "如果对方没看清目标，说话人放慢强调时会自然停顿断开。",
+      "accentDifference": "北美日常口语中 at 结尾 /t/ 滑向 it 时听感较轻柔平滑；部分英式口语会带出较轻清的 /t/。"
+    },
+    "ipaComparison": {
+      "careful": "/lʊk æt ɪt naʊ/",
+      "natural": "/lʊk‿ət‿ɪt naʊ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Look",
+        "role": "stress",
+        "note": "动词重读，结尾 /k/ 滑出"
+      },
+      {
+        "text": "at",
+        "role": "linked",
+        "note": "句中介词常轻读，两边都与相邻词衔接"
+      },
+      {
+        "text": "it",
+        "role": "linked",
+        "note": "接住 /t/，不额外加元音"
+      },
+      {
+        "text": "now.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Look at it",
+        "zh": "看看它"
+      },
+      {
+        "en": "now.",
+        "zh": "现在。"
+      }
+    ],
+    "expressionTipZh": "遇到三个小词连读时，先抓核心动词 Look，再把 at it 当成顺滑尾巴听懂即可。",
+    "relatedVocabIds": [
+      "v264",
+      "v555",
+      "v526"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "shopping",
+      "digital_life"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Look at it now.",
+      "ttsCarefulText": "Look. At. It. Now.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "比较自然短词串与逐词停顿读法的节奏差异。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子并还原标准书面表达：",
+      "options": [
+        "Look at it now.",
+        "Look up at it.",
+        "Look after it now."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "look + at + it 构成连续的辅音+元音衔接，标准写法是 Look at it now.。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link2_vowel_glide",
+    "submoduleId": "linking",
+    "contentType": "linking_stage2",
+    "stage": "stage2_optional",
+    "orderInPath": 151,
+    "titleZh": "选学：元音之间的自然过渡（go‿on / see‿it）",
+    "phenomenonTag": "第 2 阶段选学：元音 + 元音过渡滑音",
+    "standardWrittenSentence": "Please go on.",
+    "zhMeaning": "请继续。",
+    "targetPhenomenon": "go‿on / see‿it",
+    "phenomenonBoundary": "圆唇元音后常带轻微 /w/ 过渡，前高元音后常带轻微 /j/ 过渡（自然发生，无需刻意夸张）",
+    "linkedVisualSentence": "Please go‿on.",
+    "linkGapIndices": [
+      1
+    ],
+    "spokenUsageStatus": "优先听懂",
+    "registerTag": "日常口语",
+    "accentTag": "常见自然连贯口语中不自觉出现，不必刻意模仿出重重的 w/y",
+    "beginnerExplanation": "当两个元音挨在一起时，嘴唇和舌头从前一个元音滑向后一个元音，听起来像是中间多了一个极轻的滑音（例如 go on 之间带轻微圆唇滑动，see it 之间带轻微舌面滑动）。这是说话连贯时的自然物理过渡，不是真的多了一个单词。",
+    "whyHardZh": "有时听起来好像隐约多了一个 w 或 y 的音，容易让人以为里面藏着另一个小词。",
+    "usageLimits": {
+      "commonCase": "连贯说话时不刻意在词间完全停顿断开，嘴型滑动就会产生这种轻柔过渡。",
+      "contextConstraint": "语速较慢或需要一字一顿澄清时，两词间短暂换气就不会出现滑音。",
+      "accentDifference": "在多种美式与英式日常口语中均属自然现象，但滑音强弱因人而异，零基础只需听懂即可。"
+    },
+    "ipaComparison": {
+      "careful": "/pliːz ɡoʊ ɑːn/",
+      "natural": "/pliːz ɡoʊ‿ʷɑːn/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Please",
+        "role": "normal"
+      },
+      {
+        "text": "go",
+        "role": "linked",
+        "note": "圆唇收尾自然滑向下一词"
+      },
+      {
+        "text": "on.",
+        "role": "stress",
+        "note": "中间只是顺滑过渡，不另加音节"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Please",
+        "zh": "请"
+      },
+      {
+        "en": "go on.",
+        "zh": "继续。"
+      }
+    ],
+    "expressionTipZh": "不需要故意去“加一个 w 音”，顺着嘴型自然从 go 念到 on 就已经够了。",
+    "relatedVocabIds": [
+      "v261"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "repair_misunderstanding"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Please go on.",
+      "ttsCarefulText": "Please. Go. On.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "选学辨识：感受两个元音相邻时的自然滑过。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听音频判断：go 和 on 之间好像有极轻的滑动，标准书面应写作？",
+      "options": [
+        "Please go on.",
+        "Please go won.",
+        "Please go one."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "那是嘴唇从 /oʊ/ 滑向 /ɑː/ 的自然过渡，并不是单词 won 或 one。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link2_adjacent_cons",
+    "submoduleId": "linking",
+    "contentType": "linking_stage2",
+    "stage": "stage2_optional",
+    "orderInPath": 152,
+    "titleZh": "选学：相同或相近辅音衔接（sit down / good day）",
+    "phenomenonTag": "第 2 阶段选学：同部位辅音共用一次放开",
+    "standardWrittenSentence": "Please sit down.",
+    "zhMeaning": "请坐。",
+    "targetPhenomenon": "sit‿down / good‿day",
+    "phenomenonBoundary": "t + d（同位置塞音不连炸两次，前一个稍停顿蓄力直接放出第二个）",
+    "linkedVisualSentence": "Please sit‿down.",
+    "linkGapIndices": [
+      1
+    ],
+    "spokenUsageStatus": "优先听懂",
+    "registerTag": "日常口语",
+    "accentTag": "常见美式 / 英式自然口语；刻意慢读或强调时会各自读清",
+    "beginnerExplanation": "当上一个词结尾的辅音和下一个词开头的辅音舌位相同或相近时（如 sit 的 /t/ 与 down 的 /d/，或 good 与 day 的双 /d/），母语者常不重复做两次爆破，而是摆好舌位停顿半拍，直接放出后面的音。",
+    "whyHardZh": "听到 sit 的 t 似乎“没响出来”时，初学者常不确定对方说的是 sit 还是其他词。",
+    "usageLimits": {
+      "commonCase": "日常高频组合 sit down, good day, bus stop, big game 常出现这种衔接。",
+      "contextConstraint": "在严肃提醒或逐词听写场景中，说话人也可能刻意把前一个辅音念出。",
+      "accentDifference": "快语速口语尤为明显；你自己说话时把 sit 和 down 分开读清依然非常礼貌。"
+    },
+    "ipaComparison": {
+      "careful": "/pliːz sɪt daʊn/",
+      "natural": "/pliːz sɪt̚‿daʊn/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Please",
+        "role": "normal"
+      },
+      {
+        "text": "sit",
+        "role": "linked",
+        "note": "舌尖抵住上齿龈略停蓄力，不额外加元音"
+      },
+      {
+        "text": "down.",
+        "role": "stress",
+        "note": "直接放出 /d/"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Please",
+        "zh": "请"
+      },
+      {
+        "en": "sit down.",
+        "zh": "坐下。"
+      }
+    ],
+    "expressionTipZh": "千万不要为了“把 t 念出来”而在 sit 后面加出一个多余的元音；只需轻轻停顿半拍过渡到 down 即可。",
+    "relatedVocabIds": [],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "greeting",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Please sit down.",
+      "ttsCarefulText": "Please. Sit. Down.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "选学辨识：注意 sit 结尾不额外添加元音。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句意与节奏提示：说话人想让你做什么？",
+      "options": [
+        "Please sit down.（请坐）",
+        "Please stand up.（请站起来）",
+        "Please slow down.（请放慢）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "sit 的 /t/ 与 down 的 /d/ 共用舌位放开，标准写法仍然是 Please sit down.。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link2_linking_r",
+    "submoduleId": "linking",
+    "contentType": "linking_stage2",
+    "stage": "stage2_optional",
+    "orderInPath": 153,
+    "titleZh": "选学：部分口音中的连接 r（far‿away）",
+    "phenomenonTag": "第 2 阶段选学：口音差异明显的连接 /r/",
+    "standardWrittenSentence": "It is not far away.",
+    "zhMeaning": "并不太远。",
+    "targetPhenomenon": "far‿away",
+    "phenomenonBoundary": "在英式等非卷舌口音里，far 单独读不卷舌，但接元音 away 时常读出连接 /r/",
+    "linkedVisualSentence": "It is not far‿away.",
+    "linkGapIndices": [
+      3
+    ],
+    "spokenUsageStatus": "优先听懂",
+    "registerTag": "日常口语",
+    "accentTag": "口音差异说明：常见于英式（RP）/ 澳式等非卷舌口音；北美卷舌口音本身就一直读出 /r/",
+    "beginnerExplanation": "这是典型的口音差异知识点：在不少英式口音中，单独说 far 时结尾不发 /r/；但当 far 后面紧跟元音开头的词（如 far away, for example）时，这个 r 会重新发出来搭桥。而在标准美式英语里，far 无论单读还是连读都带有卷舌 /r/。",
+    "whyHardZh": "习惯英音的同学听到 far away 突然冒出一个 /r/ 音时可能会觉得陌生。",
+    "usageLimits": {
+      "commonCase": "英联邦新闻、播客或日常英音对话中的 far away / for a minute / her own。",
+      "contextConstraint": "如果说话者在 far 之后做了明显停顿思考，连接 /r/ 常不出现。",
+      "accentDifference": "非常明显的口音差异特征——美式学习者不必硬改去模仿英式连接 r，英式学习者也不必困惑美音为何永远卷舌。"
+    },
+    "ipaComparison": {
+      "careful": "/ɪt ɪz nɑːt fɑːr əˈweɪ/",
+      "natural": "/ɪts nɒt fɑːr‿əˈweɪ/（英音示例，待核验）",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "It is not",
+        "role": "normal"
+      },
+      {
+        "text": "far",
+        "role": "linked",
+        "note": "英音单读不卷舌，后接元音时出现连接 /r/"
+      },
+      {
+        "text": "away.",
+        "role": "stress",
+        "note": "元音开头接住 /r/"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "It is not",
+        "zh": "它并不"
+      },
+      {
+        "en": "far away.",
+        "zh": "遥远。"
+      }
+    ],
+    "expressionTipZh": "按照你当前顺手的口音习惯说就可以，本模块只帮你听懂不同口音里的这一现象。",
+    "relatedVocabIds": [],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "directions"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "It is not far away.",
+      "ttsCarefulText": "It is not far. Away.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "受限于当前浏览器默认语音，切换为英式语音包后体验更接近；此处标为示范音频待核验。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "如果在非卷舌口音中听到 far 和 away 之间滑出了一个轻柔的 /r/，标准拼写应是？",
+      "options": [
+        "It is not far away.",
+        "It is not far r-away.",
+        "It is not for away."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "那是词与词之间搭桥的连接 /r/，单词拼写依然是 far away。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_link2_assimilation",
+    "submoduleId": "linking",
+    "contentType": "linking_stage2",
+    "stage": "stage2_optional",
+    "orderInPath": 154,
+    "titleZh": "选学：常见同化现象（did you / would you）",
+    "phenomenonTag": "第 2 阶段选学：自然快语速里的音变同化（不强制模仿）",
+    "standardWrittenSentence": "Did you see it?",
+    "zhMeaning": "你看见它了吗？",
+    "targetPhenomenon": "did you / would you",
+    "phenomenonBoundary": "d + j 在随意快语速中常融合成柔和的 /dʒ/ 音，正式清晰表达仍可分开读 /dɪd juː/",
+    "linkedVisualSentence": "Did‿you see it?",
+    "linkGapIndices": [
+      0
+    ],
+    "spokenUsageStatus": "优先听懂",
+    "registerTag": "非正式口语",
+    "accentTag": "常见美式与部分英式随口聊天；正式演讲或客服慢速说明往往不发生强同化",
+    "beginnerExplanation": "在很快、很随意的聊天里，did 结尾的 /d/ 碰到 you 开头的 /j/，舌头来不及做两个动作，就会融合听起来像一个柔和的 /dʒ/ 音（类似 would you, could you 也有类似听感）。这只是了解和听懂用，绝对不强迫你模仿。",
+    "whyHardZh": "没听过这个现象时，听到快的 did you 容易误以为对方说了某个不认识的词。",
+    "usageLimits": {
+      "commonCase": "熟人随口问 \"Did you get it?\" / \"Would you like some?\"。",
+      "contextConstraint": "在商务会谈、课堂朗读、需要礼貌确认时，清晰分明地读出 Did you / Would you 反而更显礼貌清楚。",
+      "accentDifference": "北美快语速对话中尤为常见；部分咬字偏重的说话者会一直保留清晰的 /d/ + /j/。"
+    },
+    "ipaComparison": {
+      "careful": "/dɪd juː siː ɪt/",
+      "natural": "/dɪdʒə siː ɪt/（快语速常见，待核验）",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Did",
+        "role": "linked",
+        "note": "结尾 /d/ 与下一词 /j/ 相邻"
+      },
+      {
+        "text": "you",
+        "role": "weak",
+        "note": "快语速下常一起变轻融合"
+      },
+      {
+        "text": "see",
+        "role": "stress",
+        "note": "核心动词重读"
+      },
+      {
+        "text": "it?",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Did you",
+        "zh": "你刚才"
+      },
+      {
+        "en": "see it?",
+        "zh": "看到它了吗？"
+      }
+    ],
+    "expressionTipZh": "零基础优先做到“听得懂”；自己问别人问题时，清清楚楚地说 \"Did you see it?\" 就是满分礼貌表达。",
+    "relatedVocabIds": [
+      "v523",
+      "v526"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "smalltalk",
+      "repair_misunderstanding"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Did you see it?",
+      "ttsCarefulText": "Did. You. See. It?",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "选学说明：合成语音未必能稳定复现快速同化，标为示范音频待核验。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "当听到快速口语里 did you 声音融在一起时，对应的标准书面句子是？",
+      "options": [
+        "Did you see it?",
+        "Do you see it?",
+        "Did she see it?"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "Did you 在快速口语中常见邻近音融合同化，完整书面句子就是 Did you see it?。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_weak_a",
+    "submoduleId": "weak_forms",
+    "contentType": "weak_form",
+    "stage": "stage1_core",
+    "orderInPath": 201,
+    "titleZh": "a（强读 vs 弱读 · a cup of tea）",
+    "phenomenonTag": "高频功能词弱读：冠词 a",
+    "standardWrittenSentence": "I would like a cup of tea.",
+    "zhMeaning": "我想要一杯茶。",
+    "targetPhenomenon": "a",
+    "phenomenonBoundary": "句中通常轻短弱读（并非没有意义，而是让出重音给 cup 和 tea）",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "美式与英式日常交流均存在强弱读交替",
+    "beginnerExplanation": "冠词 a 在句子里负责提示“单数一个”，具有明确的语法意义，绝不是“多余可删掉”。它在句中轻快带过，好让耳朵一下子抓住后面的 cup 和 tea；只有在特意强调“仅仅一个（不是两个）”或对比时才会恢复强读。",
+    "whyHardZh": "背字母表时记住的是 /eɪ/，放进句子却听成极短的轻音，容易误以为没听到冠词。",
+    "usageLimits": {
+      "commonCase": "搭配单数可数名词（a cup of tea, a minute, a glass of water）时几乎总是弱读。",
+      "contextConstraint": "当你想强调“是‘一个’，不是‘这一个’或‘多个’”（\"I said A cup, not THE cup.\"）时会恢复强读。",
+      "accentDifference": "各大主流英语口音在冠词 a 的弱读节奏上基本一致。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ wʊd laɪk eɪ kʌp ʌv tiː/",
+      "natural": "/aɪd laɪk ə kʌp əv tiː/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I would like",
+        "role": "normal"
+      },
+      {
+        "text": "a",
+        "role": "weak",
+        "note": "轻快弱读，提示单数"
+      },
+      {
+        "text": "cup",
+        "role": "stress",
+        "note": "关键量词重读"
+      },
+      {
+        "text": "of",
+        "role": "weak",
+        "note": "介词轻读"
+      },
+      {
+        "text": "tea.",
+        "role": "stress",
+        "note": "核心饮品词重读"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I would like",
+        "zh": "我想要"
+      },
+      {
+        "en": "a cup of tea.",
+        "zh": "一杯茶。"
+      }
+    ],
+    "expressionTipZh": "按 “a cup of tea” 整块记，你自己的口语只要轻快念出这个短词块就非常自然。",
+    "relatedVocabIds": [
+      "v089"
+    ],
+    "relatedPhraseIds": [
+      "p068"
+    ],
+    "relatedScenarioIds": [
+      "ordering",
+      "dietary_preferences"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I would like a cup of tea.",
+      "ttsCarefulText": "a",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "点击强读单字对照听单独重读时的 a，再听整句节奏。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "strongVsWeakDetail": {
+      "word": "a",
+      "strongIpa": "/eɪ/（待核验）",
+      "weakIpa": "/ə/（待核验）",
+      "ipaStatus": "待核验",
+      "whenWeakZh": "位于名词短语内部（如 a cup of tea, take a break）时轻短带过，突出实词。",
+      "whenStrongZh": "单独讨论单词“a”本身，或对比强调“是泛指一个而非特指这一个”时恢复强读。"
+    },
+    "listeningRestoreQuiz": {
+      "promptZh": "听点餐句子，选出完整的标准书面表达：",
+      "options": [
+        "I would like a cup of tea.",
+        "I would like eight cups of tea.",
+        "I want coffee, not tea."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "句中的 a 和 of 都轻快带过，意思是“我想要一杯茶”。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_weak_an",
+    "submoduleId": "weak_forms",
+    "contentType": "weak_form",
+    "stage": "stage1_core",
+    "orderInPath": 202,
+    "titleZh": "an（强读 vs 弱读）",
+    "phenomenonTag": "高频功能词弱读：冠词 an",
+    "standardWrittenSentence": "Please give me an apple.",
+    "zhMeaning": "请给我一个苹果。",
+    "targetPhenomenon": "an",
+    "phenomenonBoundary": "句中轻短弱读并常把 /n/ 连向后词元音，但拼写与语法作用仍在",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式均存在强弱读交替",
+    "beginnerExplanation": "an 在语法上和 a 一样表示“一个（用于元音音素开头词前）”，同样不是“可以忽略不读的词”。句子里它短而轻地把 /n/ 送到后面的名词前面；当刻意区分数量或单独朗读这个词时，才会恢复强读。",
+    "whyHardZh": "轻读的 an 加上连读效果，会让初学者听起来只觉着有个极轻的 n 贴在名词前。",
+    "usageLimits": {
+      "commonCase": "an apple / an hour / an example 等日常表达中通常弱读。",
+      "contextConstraint": "对比强调（\"AN apple, not TWO\"）或停顿卡词时可能恢复较重读音。",
+      "accentDifference": "各地主要口音中弱读形式接近。"
+    },
+    "ipaComparison": {
+      "careful": "/pliːz ɡɪv miː æn ˈæpəl/",
+      "natural": "/pliːz ɡɪv miː ən‿ˈæpəl/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Please give me",
+        "role": "normal"
+      },
+      {
+        "text": "an",
+        "role": "weak",
+        "note": "轻读提示单数，并非没有意义"
+      },
+      {
+        "text": "apple.",
+        "role": "stress",
+        "note": "核心名词重读"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Please give me",
+        "zh": "请给我"
+      },
+      {
+        "en": "an apple.",
+        "zh": "一个苹果。"
+      }
+    ],
+    "expressionTipZh": "听的时候抓住 apple 前面轻轻闪过的 /n/ 提示，就知道是单数一个。",
+    "relatedVocabIds": [
+      "v494",
+      "v100"
+    ],
+    "relatedPhraseIds": [
+      "p231"
+    ],
+    "relatedScenarioIds": [
+      "ordering",
+      "shopping"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Please give me an apple.",
+      "ttsCarefulText": "an",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比单字重读 an 与句中轻读节奏。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "strongVsWeakDetail": {
+      "word": "an",
+      "strongIpa": "/æn/（待核验）",
+      "weakIpa": "/ən/（待核验）",
+      "ipaStatus": "待核验",
+      "whenWeakZh": "正常语速下修饰元音开头的单数名词时轻快带过。",
+      "whenStrongZh": "需要特别强调“一个”、朗读单词表或对比校正时恢复强读。"
+    },
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子大意，标准书面句子是？",
+      "options": [
+        "Please give me an apple.",
+        "Please give me the menu.",
+        "Please give me ten apples."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "an 虽轻读，但仍负责连接和标识单数，完整句子是 Please give me an apple.。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_weak_and",
+    "submoduleId": "weak_forms",
+    "contentType": "weak_form",
+    "stage": "stage1_core",
+    "orderInPath": 203,
+    "titleZh": "and（强读 vs 弱读 · bread and butter）",
+    "phenomenonTag": "高频功能词弱读：连词 and",
+    "standardWrittenSentence": "I have bread and butter.",
+    "zhMeaning": "我有面包和黄油。",
+    "targetPhenomenon": "and",
+    "phenomenonBoundary": "并列搭配中间的 and 常轻快弱读，甚至 /d/ 也变轻（如 bread and butter）",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常固定搭配中极为普遍",
+    "beginnerExplanation": "and 用来连接两个并列成分（bread 和 butter），语法功能不可缺少，绝不是“没有意义所以不读”。为了突出前后两个实词，and 常缩成一个极短的过渡音节；但在停顿犹豫或刻意强调“两者都要”时，它会恢复完整强读。",
+    "whyHardZh": "习惯单独读 /ænd/ 时，在 bread and butter 里常听成很轻的短音，还以为中间没说 and。",
+    "usageLimits": {
+      "commonCase": "在常见成对搭配（bread and butter, coffee and tea, now and then）中几乎总是弱读。",
+      "contextConstraint": "边想边说停顿（\"I want tea, AND... maybe cake.\"）或强调“两者都必须有”时会恢复强读。",
+      "accentDifference": "各地英语口音在并列短语中对 and 的弱读都非常普遍，/d/ 的强弱略有差异。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ hæv bred ænd ˈbʌtər/",
+      "natural": "/aɪ hæv bred ən ˈbʌtər/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I have",
+        "role": "normal"
+      },
+      {
+        "text": "bread",
+        "role": "stress",
+        "note": "第一个关键物品重读"
+      },
+      {
+        "text": "and",
+        "role": "weak",
+        "note": "夹在两个实词之间轻快过渡"
+      },
+      {
+        "text": "butter.",
+        "role": "stress",
+        "note": "第二个关键物品重读"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I have",
+        "zh": "我有"
+      },
+      {
+        "en": "bread and butter.",
+        "zh": "面包和黄油。"
+      }
+    ],
+    "expressionTipZh": "遇到 “A and B” 结构时，把重音放到 A 和 B 上，and 轻轻带过，整句听起来立刻更有英语节奏感。",
+    "relatedVocabIds": [
+      "v571",
+      "v095",
+      "v562"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "ordering",
+      "dietary_preferences"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I have bread and butter.",
+      "ttsCarefulText": "and",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比强读单字 and 与夹在 bread 和 butter 中间的弱读节奏。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "strongVsWeakDetail": {
+      "word": "and",
+      "strongIpa": "/ænd/（待核验）",
+      "weakIpa": "/ən/ 或 /ənd/（待核验）",
+      "ipaStatus": "待核验",
+      "whenWeakZh": "位于两个并列词中间（bread and butter, you and me）流畅带过。",
+      "whenStrongZh": "说话人在 and 处犹豫停顿想词，或强调“不仅这个，还有那个”时恢复清晰强读。"
+    },
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子并选出正确的标准书面表达：",
+      "options": [
+        "I have bread and butter.",
+        "I have bread, no butter.",
+        "I bought fresh bread."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "夹在 bread 与 butter 之间的轻短过渡词正是并列连词 and。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_weak_to",
+    "submoduleId": "weak_forms",
+    "contentType": "weak_form",
+    "stage": "stage1_core",
+    "orderInPath": 204,
+    "titleZh": "to（强读 vs 弱读 · I want to go.）",
+    "phenomenonTag": "高频功能词弱读：to + 动词原形",
+    "standardWrittenSentence": "I want to go.",
+    "zhMeaning": "我想去。",
+    "targetPhenomenon": "to",
+    "phenomenonBoundary": "want [to] go（句中轻读连接动词，不等于删除单词）",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式日常交流均存在强弱读交替",
+    "beginnerExplanation": "to 表示动作目标或连接动词不定式，有实在的语法分工。在句中为了把重音让给 want 和 go，to 常读得又轻又短；但在句末单独结尾或需要对比方向时，to 会立刻恢复饱满强读。",
+    "whyHardZh": "单背 /tuː/ 习惯了之后，句中一闪而过的轻读 to 常让人怀疑中间是不是空了一拍。",
+    "usageLimits": {
+      "commonCase": "位于动词与后续辅音开头动词之间（want to go, need to check）时常弱读。",
+      "contextConstraint": "落在句末不接后续词时（\"Yes, I want to.\"）或对比方向（\"TO Beijing, not FROM Beijing\"）会恢复强读。",
+      "accentDifference": "各地英语均存在弱读，但在元音开头词前有时保留稍明显的 /u/ 滑音。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ wɑːnt tuː ɡoʊ/",
+      "natural": "/aɪ wɑːnt tə ɡoʊ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "normal"
+      },
+      {
+        "text": "want",
+        "role": "stress",
+        "note": "核心愿望动词重读"
+      },
+      {
+        "text": "to",
+        "role": "weak",
+        "note": "轻短过渡，不是删掉"
+      },
+      {
+        "text": "go.",
+        "role": "stress",
+        "note": "核心动作重读"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I want",
+        "zh": "我想"
+      },
+      {
+        "en": "to go.",
+        "zh": "去。"
+      }
+    ],
+    "expressionTipZh": "自己说的时候把 to 念清晰完全没问题，重点是别因为别人念得轻而怀疑漏词。",
+    "relatedVocabIds": [
+      "v276",
+      "v556",
+      "v261"
+    ],
+    "relatedPhraseIds": [
+      "p020"
+    ],
+    "relatedScenarioIds": [
+      "changing_plans",
+      "transport"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I want to go.",
+      "ttsCarefulText": "to",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比强读单字 to 与 I want to go 中的轻快节奏。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "strongVsWeakDetail": {
+      "word": "to",
+      "strongIpa": "/tuː/（待核验）",
+      "weakIpa": "/tə/（接辅音前，待核验）",
+      "ipaStatus": "待核验",
+      "whenWeakZh": "夹在主谓动词和下一个辅音开头的词之间流畅读出。",
+      "whenStrongZh": "放在句尾简答（\"I'd love to.\"）或对比方向（to vs. from）时恢复强读。"
+    },
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子并还原标准书面句：",
+      "options": [
+        "I want to go.",
+        "I want two go.",
+        "I go want."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "want 和 go 中间的轻读词是不定式标记 to。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_weak_of",
+    "submoduleId": "weak_forms",
+    "contentType": "weak_form",
+    "stage": "stage1_core",
+    "orderInPath": 205,
+    "titleZh": "of（强读 vs 弱读 · a cup of tea）",
+    "phenomenonTag": "高频功能词弱读：介词 of",
+    "standardWrittenSentence": "A cup of tea, please.",
+    "zhMeaning": "请来一杯茶。",
+    "targetPhenomenon": "of",
+    "phenomenonBoundary": "cup [of] tea（句中常轻读带过，把重点留给 cup 和 tea）",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "美式与英式口语均极为普遍",
+    "beginnerExplanation": "of 连接容器和饮品（“一杯”的“茶”），它在句子里不可或缺。只是平时不必像单读词汇那样重读它，轻柔滑过去反而让对方更快听出重点是 cup 和 tea。",
+    "whyHardZh": "因为 of 的元音变轻且 /v/ 很柔，初听时常常注意不到它的存在。",
+    "usageLimits": {
+      "commonCase": "a cup of tea, a glass of water, a lot of, kind of 等量词与固定词块中极为常见。",
+      "contextConstraint": "在句末单独出现（\"What is it made of?\"）或特意强调属性时，常恢复较饱满的读音。",
+      "accentDifference": "在快速随意口语里，of 后接辅音时 /v/ 有时会更轻，可从前面量词（cup / glass / lot）判断结构。"
+    },
+    "ipaComparison": {
+      "careful": "/ə kʌp ʌv tiː pliːz/",
+      "natural": "/ə kʌp əv tiː pliːz/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "A",
+        "role": "weak"
+      },
+      {
+        "text": "cup",
+        "role": "stress",
+        "note": "关键容器重读"
+      },
+      {
+        "text": "of",
+        "role": "weak",
+        "note": "轻柔衔接量词与饮品"
+      },
+      {
+        "text": "tea,",
+        "role": "stress",
+        "note": "核心饮品重读"
+      },
+      {
+        "text": "please.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "A cup of tea,",
+        "zh": "一杯茶，"
+      },
+      {
+        "en": "please.",
+        "zh": "谢谢。"
+      }
+    ],
+    "expressionTipZh": "点单时直接整块记住 “a cup of tea / a glass of water”，既自然又不容易卡壳。",
+    "relatedVocabIds": [
+      "v560",
+      "v089",
+      "v088"
+    ],
+    "relatedPhraseIds": [
+      "p068"
+    ],
+    "relatedScenarioIds": [
+      "ordering"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "A cup of tea, please.",
+      "ttsCarefulText": "of",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比单字强读 of 与 a cup of tea 中的轻读节奏。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "strongVsWeakDetail": {
+      "word": "of",
+      "strongIpa": "/ʌv/ 或 /ɒv/（待核验）",
+      "weakIpa": "/əv/（待核验）",
+      "ipaStatus": "待核验",
+      "whenWeakZh": "在量词短语中间（a cup of tea, a bottle of water）轻声过渡。",
+      "whenStrongZh": "落在问句结尾（\"What are you afraid of?\"）或强调对照时恢复强读。"
+    },
+    "listeningRestoreQuiz": {
+      "promptZh": "听点餐句子，选出对应的标准书面表达：",
+      "options": [
+        "A cup of tea, please.",
+        "A cup for me, please.",
+        "Two cups of coffee, please."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "a 和 of 轻读带过，重点听清 cup 与 tea。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_weak_for",
+    "submoduleId": "weak_forms",
+    "contentType": "weak_form",
+    "stage": "stage1_core",
+    "orderInPath": 206,
+    "titleZh": "for（强读 vs 弱读）",
+    "phenomenonTag": "高频功能词弱读：介词 for",
+    "standardWrittenSentence": "This is for you.",
+    "zhMeaning": "这是给你的。",
+    "targetPhenomenon": "for",
+    "phenomenonBoundary": "for 在句中常轻读带过；但在句末或刻意对比时会恢复强读",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "美式带轻微 /r/ 收尾，英式接辅音前多不卷舌",
+    "beginnerExplanation": "for 表示对象、目的或时间长度（如“给你”“等五分钟”），是有实际意义的介词。在句子中间它常常读得很轻，但绝不会“没有意义”；如果是问句结尾（\"Who is it for?\"），for 就会恢复清晰的强读。",
+    "whyHardZh": "与数字 four 拼写不同但强读同音；在句中弱读后节奏变短，常让初学者没留意到对象关系。",
+    "usageLimits": {
+      "commonCase": "for you, for me, for five minutes, thank you for waiting 等日常句型中常弱读。",
+      "contextConstraint": "在句尾没有后续名词（\"Who are you waiting for?\"）或对比强调（\"Is it FOR me or FROM me?\"）时恢复强读。",
+      "accentDifference": "美音在 weak form 中常保留轻量卷舌 /fər/；部分英音在辅音前弱读为轻短的 /fə/。"
+    },
+    "ipaComparison": {
+      "careful": "/ðɪs ɪz fɔːr juː/",
+      "natural": "/ðɪs ɪz fər juː/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "This is",
+        "role": "normal"
+      },
+      {
+        "text": "for",
+        "role": "weak",
+        "note": "句中介词轻读，不是删除"
+      },
+      {
+        "text": "you.",
+        "role": "stress",
+        "note": "传达对象，重音可落在这里"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "This is",
+        "zh": "这是"
+      },
+      {
+        "en": "for you.",
+        "zh": "给你的。"
+      }
+    ],
+    "expressionTipZh": "记住 “for + 对象” 与 “thank you for ...” 这类高频搭配，就能轻松抓住别人表达里的指向。",
+    "relatedVocabIds": [
+      "v557",
+      "v523"
+    ],
+    "relatedPhraseIds": [
+      "p013"
+    ],
+    "relatedScenarioIds": [
+      "greeting",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "This is for you.",
+      "ttsCarefulText": "for",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比强读单字 for 与 This is for you 中的弱读。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "strongVsWeakDetail": {
+      "word": "for",
+      "strongIpa": "/fɔːr/ 或 /fɔː/（待核验）",
+      "weakIpa": "/fər/ 或 /fə/（待核验）",
+      "ipaStatus": "待核验",
+      "whenWeakZh": "后面紧跟着宾语时（for you, for lunch, for ten minutes）轻读过渡。",
+      "whenStrongZh": "落在句尾（\"What is this for?\"）或表示赞成/对比（for vs. against）时恢复强读。"
+    },
+    "listeningRestoreQuiz": {
+      "promptZh": "听这句话，还原标准书面表达：",
+      "options": [
+        "This is for you.",
+        "This is four yuan.",
+        "This is from you."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "句中的弱读介词是表示对象“给”的 for。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_weak_can",
+    "submoduleId": "weak_forms",
+    "contentType": "weak_form",
+    "stage": "stage1_core",
+    "orderInPath": 207,
+    "titleZh": "can（强读 vs 弱读 · I can swim.）",
+    "phenomenonTag": "高频功能词弱读：情态动词 can（辨别肯定与否定关键）",
+    "standardWrittenSentence": "I can swim.",
+    "zhMeaning": "我会游泳。",
+    "targetPhenomenon": "can",
+    "phenomenonBoundary": "肯定句里 can 常轻短带过，重音给实义动词 swim；反问/句末/强调时恢复强读",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "美式与英式均靠“弱读 can vs 重读 can't”区分肯定与否定",
+    "beginnerExplanation": "千万不要以为“功能词永远不能重读”！平时说 I can swim 时，can 轻读把重音让给 swim；但当别人质疑你、你在句末简答（\"Yes, I CAN.\"）或强调“我确实能做到”时，can 会立刻变得又响亮又清晰。",
+    "whyHardZh": "这是初学听力最经典难点：很多人死盯着听 /kæn/，反而把轻读的 I can swim 误判成听不见 can。",
+    "usageLimits": {
+      "commonCase": "普通陈述肯定句中（I can swim. / You can sit here.），can 轻短、后面的动作重读。",
+      "contextConstraint": "在句尾简短回答（\"Yes, I can.\"）或反驳强调（\"I CAN do it!\"）时，必须恢复强读。",
+      "accentDifference": "无论是美音还是英音，肯定句 can 弱读与否定句 can't 重读的节奏对比都是判断核心。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ kæn swɪm/",
+      "natural": "/aɪ kən ˈswɪm/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "normal"
+      },
+      {
+        "text": "can",
+        "role": "weak",
+        "note": "普通肯定句中轻短带过；强调或句尾简答时会强读"
+      },
+      {
+        "text": "swim.",
+        "role": "stress",
+        "note": "核心动作重读"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I can",
+        "zh": "我能够/我会"
+      },
+      {
+        "en": "swim.",
+        "zh": "游泳。"
+      }
+    ],
+    "expressionTipZh": "靠重音节奏就能听清：重音在后面的动作上（I cn SWIM）多半是肯定；如果“can/can't”本身又长又重（如 can't），才要警惕是否定！",
+    "relatedVocabIds": [
+      "v522",
+      "v549"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "smalltalk",
+      "repair_misunderstanding"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I can swim.",
+      "ttsCarefulText": "Yes, I can.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比肯定句中轻读的 can 与句尾恢复强读的 can。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "strongVsWeakDetail": {
+      "word": "can",
+      "strongIpa": "/kæn/（待核验）",
+      "weakIpa": "/kən/（待核验）",
+      "ipaStatus": "待核验",
+      "whenWeakZh": "普通肯定陈述句或一般疑问句中间（I can swim. / Can you help me?）轻短过渡。",
+      "whenStrongZh": "落在句末回答（\"Yes, I can.\"）或强调能力（\"I CAN help!\"）时恢复清晰强读。"
+    },
+    "listeningRestoreQuiz": {
+      "promptZh": "听节奏判断（重音主要落在 swim 上）：说话人想表达？",
+      "options": [
+        "I can swim.（我会游泳）",
+        "I cannot swim.（我不会游泳）",
+        "I want to swim.（我想去游泳）"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "can 在肯定句中轻读，重心落到 swim 上，表达“我会游泳”。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_stress_chunks",
+    "submoduleId": "stress_intonation",
+    "contentType": "stress_intonation",
+    "stage": "stage1_core",
+    "orderInPath": 301,
+    "titleZh": "按意思划分词块（不再一字一卡顿）",
+    "phenomenonTag": "词块节奏与自然停顿参考",
+    "standardWrittenSentence": "On Monday morning, I have an English class.",
+    "zhMeaning": "周一早上，我有一节英语课。",
+    "targetPhenomenon": "按意思分块：On Monday morning, / I have / an English class.",
+    "phenomenonBoundary": "按“时间词块 / 动作主干 / 核心对象”划分，而不是每个单词都停顿；词块边界不是每次必须停顿",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "所有英语口语均按意群组织节奏，具体停顿位置可随气口与语速灵活调整",
+    "beginnerExplanation": "零基础开口最容易变成“On. Monday. Morning. I. Have...”这样逐词蹦出来。其实只需把意思相近的词打包成 2–3 个小词块（时间块 + 对象块），换气轻松、别人听着也毫不费力。注意：词块边界只是参考，不是每次都非停不可！",
+    "whyHardZh": "一听到长句就想从头背到尾，没有按意思拆成小块，耳朵和嘴巴都容易“一口气喘不过来”。",
+    "usageLimits": {
+      "commonCase": "包含时间/地点 + 动作的句子（\"After lunch, / let's take a walk.\"）很适合按意思切分。",
+      "contextConstraint": "同一句话在不同语速下停顿次数不同：说得顺时整句一口气说完也完全自然，不把词块边界当成死板强制停顿。",
+      "accentDifference": "不同母语者的换气停顿习惯略有不同，核心原则始终是“围绕关键词重读，小词贴着走”。"
+    },
+    "ipaComparison": {
+      "careful": "/ɑːn ˈmʌndeɪ ˈmɔːrnɪŋ | aɪ hæv ən ˈɪŋɡlɪʃ klæs/",
+      "natural": "/ɑːn ˈmʌndeɪ ˈmɔːrnɪŋ / aɪ hæv‿ən ˈɪŋɡlɪʃ klæs/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "On Monday morning,",
+        "role": "stress",
+        "note": "时间词块（核心信息：Monday morning）"
+      },
+      {
+        "text": "I have",
+        "role": "normal",
+        "note": "轻量引入"
+      },
+      {
+        "text": "an English class.",
+        "role": "stress",
+        "note": "核心事件词块"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "On Monday morning,",
+        "zh": "在周一早上，"
+      },
+      {
+        "en": "I have an English class.",
+        "zh": "我有一节英语课。"
+      }
+    ],
+    "expressionTipZh": "练习长句时，先在心里把句子分成 2 块（什么时候 + 做什么），每块内部顺滑说完再换气。",
+    "relatedVocabIds": [
+      "v522",
+      "v571"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "changing_plans",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "On Monday morning, I have an English class.",
+      "ttsCarefulText": "On. Monday. Morning. I. Have. An. English. Class.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "对比按意思词块朗读与逐词机械卡顿的区别。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子抓取两大意思词块，完整标准英文是？",
+      "options": [
+        "On Monday morning, I have an English class.",
+        "On Sunday evening, I have a math class.",
+        "Every morning, I go to work."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "抓住 Monday morning 与 English class 两个重读词块就能秒懂整句。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_stress_tea_contrast",
+    "submoduleId": "stress_intonation",
+    "contentType": "stress_intonation",
+    "stage": "stage1_core",
+    "orderInPath": 302,
+    "titleZh": "对比重音 1：I wanted TEA, not coffee.",
+    "phenomenonTag": "句子焦点与对比重音（重读物品词）",
+    "standardWrittenSentence": "I wanted tea, not coffee.",
+    "zhMeaning": "我原本想要的是茶，不是咖啡。",
+    "targetPhenomenon": "I wanted TEA, not coffee.",
+    "phenomenonBoundary": "重音必须结合当前交际语境：把 TEA 读得更清楚饱满，突出澄清“饮品选择”",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "各种英语口音均通过重音位置改变对话焦点",
+    "beginnerExplanation": "当服务员端来咖啡、你想礼貌澄清“我点的是茶”时，不需要整句话扯着嗓子喊，只要把核心差异词 TEA 稍微加重、拉清晰即可。重音位置永远跟着你的当前说话目的走。",
+    "whyHardZh": "很多初学者习惯把句子里每个词用一样的音量平铺念完，对方反而没抓到你最想纠正的那个词。",
+    "usageLimits": {
+      "commonCase": "点错餐、找错时间、订错房间号时，把关键差异词重读出来极其管用。",
+      "contextConstraint": "如果没有对比澄清的需要，普通点单不会把 tea 刻意喊得太重——重音必须结合当下语境！",
+      "accentDifference": "不同口音表达对比重音时，有的偏提高音高，有的偏拉长元音，效果都同样清晰。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ ˈwɑːntɪd tiː nɑːt ˈkɔːfi/",
+      "natural": "/aɪ ˈwɑːntɪd ˈTIː / nɑːt ˈkɔːfi/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I wanted",
+        "role": "normal"
+      },
+      {
+        "text": "TEA,",
+        "role": "stress",
+        "note": "本句主要重音焦点：澄清“是茶”"
+      },
+      {
+        "text": "not",
+        "role": "normal"
+      },
+      {
+        "text": "coffee.",
+        "role": "normal",
+        "note": "对照项，语气平稳带过"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I wanted TEA,",
+        "zh": "我想要的是【茶】，"
+      },
+      {
+        "en": "not coffee.",
+        "zh": "不是咖啡。"
+      }
+    ],
+    "expressionTipZh": "在点餐或核对信息出错时，礼貌加上一句 “Sorry, I wanted TEA, not coffee.” 既清楚又温和。",
+    "relatedVocabIds": [
+      "v522",
+      "v276",
+      "v089",
+      "v090"
+    ],
+    "relatedPhraseIds": [
+      "p068"
+    ],
+    "relatedScenarioIds": [
+      "ordering",
+      "dietary_preferences",
+      "product_issue"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I wanted tea, not coffee.",
+      "ttsCarefulText": "I. Wanted. Tea. Not. Coffee.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "建议点击下方互动重音模拟器，点选不同词感受焦点移动。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子理解交际焦点：说话人此时最想确认什么？",
+      "options": [
+        "他想要的是茶，而不是咖啡。",
+        "他两种饮料都想要。",
+        "他不想喝任何热饮。"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "通过突出重读 tea 并配合 not coffee，明确纠正了饮品选项。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_stress_she_contrast",
+    "submoduleId": "stress_intonation",
+    "contentType": "stress_intonation",
+    "stage": "stage1_core",
+    "orderInPath": 303,
+    "titleZh": "对比重音 2：SHE called me, not Tom.",
+    "phenomenonTag": "句子焦点与对比重音（重读人称主语）",
+    "standardWrittenSentence": "She called me, not Tom.",
+    "zhMeaning": "是【她】给我打的电话，不是汤姆。",
+    "targetPhenomenon": "SHE called me, not Tom.",
+    "phenomenonBoundary": "本来代词 she 通常不重读，但在对比人选的语境里转为主要重音",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "所有常见英语口音通用",
+    "beginnerExplanation": "平时我们说 She called me 时，焦点在 called（打过电话了），she 读得较轻。但当对方误以为是 Tom 打来时，你要把主要重音放到 SHE 上，立刻就能改写整句话的重点！",
+    "whyHardZh": "代词通常被教成“轻读词”，因此当它在对比语境突然变重时，容易反应不过来焦点所在。",
+    "usageLimits": {
+      "commonCase": "核对是谁发的消息、是谁预订的房间（\"I booked it, not John.\"）时很常见。",
+      "contextConstraint": "如果没有对比对象，不要无缘无故把代词读得最重，否则容易让对方误以为你在反驳什么。",
+      "accentDifference": "各地英语均依靠重音凸显对比主语。"
+    },
+    "ipaComparison": {
+      "careful": "/ʃiː kɔːld miː nɑːt tɑːm/",
+      "natural": "/ˈƩIː kɔːld miː / nɑːt tɑːm/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "SHE",
+        "role": "stress",
+        "note": "在对比人选的语境里，代词成为主要重音！"
+      },
+      {
+        "text": "called me,",
+        "role": "normal",
+        "note": "已知信息，轻快跟上"
+      },
+      {
+        "text": "not Tom.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "SHE called me,",
+        "zh": "是【她】给我打的电话，"
+      },
+      {
+        "en": "not Tom.",
+        "zh": "不是汤姆。"
+      }
+    ],
+    "expressionTipZh": "这再次说明“没有哪个词永远不能重读”，重音永远服务于你想重点告诉对方的那个词。",
+    "relatedVocabIds": [
+      "v525",
+      "v500"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "number_verification",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "She called me, not Tom.",
+      "ttsCarefulText": "She. Called. Me. Not. Tom.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "提示：浏览器合成语音可能弱化主语重读对比，具体语感可结合词块朗读自练。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听句子并理解说话人想澄清的重点：",
+      "options": [
+        "打电话的人是她，不是汤姆。",
+        "她给汤姆打了电话。",
+        "没有人给说话人打电话。"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "重音落在 SHE 上并对比 not Tom，澄清了来电者身份。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_stress_greeting_request",
+    "submoduleId": "stress_intonation",
+    "contentType": "stress_intonation",
+    "stage": "stage1_core",
+    "orderInPath": 304,
+    "titleZh": "问候与礼貌请求语调（柔和起伏，而非死板规则）",
+    "phenomenonTag": "问候与请求语调（不把疑问句一律规定成升调）",
+    "standardWrittenSentence": "Excuse me, could you help me?",
+    "zhMeaning": "打扰一下，请问能帮我个忙吗？",
+    "targetPhenomenon": "Excuse me, / could you HELP me?",
+    "phenomenonBoundary": "问候/打扰语柔和微扬引起注意，请求核心 help 清楚，句尾可轻微上扬表友好商量",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "不同地区语调习惯不同：一般疑问句常轻微上扬表客气，但特殊疑问句（Where is...?）常自然平落",
+    "beginnerExplanation": "千万不要死记“所有疑问句都必须升调”！现实里，“Where is the station?” 这类特殊疑问句往往语调平稳或微微下落；而在用 “Could you help me?” 向陌生人客气请求时，句尾轻微柔和上扬会显得友好不生硬。",
+    "whyHardZh": "如果用生硬下降的重音喊出请求句，容易让人误以为命令或不耐烦；反过来把所有问句全读成夸张升调也很不自然。",
+    "usageLimits": {
+      "commonCase": "街头问路、商店求助、餐厅叫服务员时用 “Excuse me, ...”。",
+      "contextConstraint": "注意特殊疑问句（What / Where / When / How）多数情况下语调平稳微降，除非你表达惊喜或请对方再说一遍。",
+      "accentDifference": "部分英式或澳式口语在日常陈述句尾也会微扬；重点是语气温和、语速稳重。"
+    },
+    "ipaComparison": {
+      "careful": "/ɪkˈskjuːz miː kʊd juː help miː/",
+      "natural": "/ɪkˈskjuːz miː ↗ / kʊdʒə ˈhelp miː ↗/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Excuse me,",
+        "role": "normal",
+        "note": "柔和微扬，礼貌引起对方注意"
+      },
+      {
+        "text": "could you",
+        "role": "weak",
+        "note": "轻快过渡"
+      },
+      {
+        "text": "help",
+        "role": "stress",
+        "note": "核心请求词清楚读出"
+      },
+      {
+        "text": "me?",
+        "role": "normal",
+        "note": "友好商量语气"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Excuse me,",
+        "zh": "不好意思打扰一下，"
+      },
+      {
+        "en": "could you help me?",
+        "zh": "能帮我个忙吗？"
+      }
+    ],
+    "expressionTipZh": "打招呼和请求别人帮忙时，面带微笑、语速放缓，比纠结上升几度音高更让人感觉礼貌真诚。",
+    "relatedVocabIds": [
+      "v523"
+    ],
+    "relatedPhraseIds": [
+      "p015"
+    ],
+    "relatedScenarioIds": [
+      "directions",
+      "repair_misunderstanding",
+      "emergency"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Excuse me, could you help me?",
+      "ttsCarefulText": "Excuse me. Could you help me?",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "体会先轻声礼貌引起注意，再清楚说出 help me 的语气。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "在需要向陌生人求助时，哪句最礼貌自然？",
+      "options": [
+        "Excuse me, could you help me?",
+        "Hey you, help me now.",
+        "Where help?"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "用 Excuse me, could you help me? 配合柔和语气是最稳妥得体的求助表达。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_stress_confirm_thanks",
+    "submoduleId": "stress_intonation",
+    "contentType": "stress_intonation",
+    "stage": "stage1_core",
+    "orderInPath": 305,
+    "titleZh": "确认与感谢语调（Thank you so much.）",
+    "phenomenonTag": "礼貌确认与真诚感谢语调",
+    "standardWrittenSentence": "Thank you so much. Have a good day!",
+    "zhMeaning": "非常感谢！祝你今天愉快！",
+    "targetPhenomenon": "THANK you so MUCH. / Have a GOOD day!",
+    "phenomenonBoundary": "真诚感谢时关键词饱满且句尾自然落稳，给人诚恳踏实的听感",
+    "spokenUsageStatus": "常用自然表达",
+    "registerTag": "通用得体",
+    "accentTag": "常见美式 / 英式礼貌表达通用",
+    "beginnerExplanation": "说谢谢时，重音落在 Thank 或 so much 上、句尾平稳微落，听起来真诚暖心；而在简短确认信息（比如复述电话号码或店名 \"Room 302?\"）时，语气微微上扬则表示“我没听错吧，请确认一下”。",
+    "whyHardZh": "初学者因为紧张，说 Thank you 时常急着一口气平平吞掉，显得像急着逃跑。",
+    "usageLimits": {
+      "commonCase": "结账离开、收到指路帮助或对方耐心放慢语速帮你听懂后。",
+      "contextConstraint": "如果是确认核对数字/地址（\"Room three-oh-two?\"），可把句尾轻微扬起表示确认。",
+      "accentDifference": "英美两地真诚致谢均偏向平稳落地；部分快餐店或服务场景也可能听见轻快微扬的道别。"
+    },
+    "ipaComparison": {
+      "careful": "/θæŋk juː soʊ mʌtʃ | hæv ə ɡʊd deɪ/",
+      "natural": "/ˈθæŋk jə soʊ ˈmʌtʃ ↘ / hæv‿ə ˈɡʊd deɪ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Thank you",
+        "role": "stress",
+        "note": "Thank 咬字稳重表达谢意"
+      },
+      {
+        "text": "so much.",
+        "role": "stress",
+        "note": "句尾落稳更显真诚"
+      },
+      {
+        "text": "Have a good day!",
+        "role": "normal",
+        "note": "轻松友好的告别祝愿"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Thank you so much.",
+        "zh": "非常感谢。"
+      },
+      {
+        "en": "Have a good day!",
+        "zh": "祝你今天愉快！"
+      }
+    ],
+    "expressionTipZh": "多用完整稳重的 “Thank you so much.”，它是跨文化交流里最让人如沐春风的万能收尾。",
+    "relatedVocabIds": [
+      "v523"
+    ],
+    "relatedPhraseIds": [
+      "p013"
+    ],
+    "relatedScenarioIds": [
+      "greeting",
+      "hotel",
+      "number_verification"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Thank you so much. Have a good day!",
+      "ttsCarefulText": "Thank you so much. Have a good day.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "感受真诚道谢与告别祝愿的平稳节奏。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听完这段礼貌告别致谢，完整标准英文是？",
+      "options": [
+        "Thank you so much. Have a good day!",
+        "Excuse me, where is the exit?",
+        "Wait a minute, please."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "重读 Thank you 与 so much 传达真诚感谢，再接 Have a good day! 告别。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_inf_gonna",
+    "submoduleId": "informal_reductions",
+    "contentType": "informal_reduction",
+    "stage": "stage2_optional",
+    "orderInPath": 401,
+    "titleZh": "going to → gonna",
+    "phenomenonTag": "非正式口语简化：gonna ≠ 标准缩约",
+    "standardWrittenSentence": "I'm going to call her.",
+    "zhMeaning": "我待会儿要给她打电话。",
+    "targetPhenomenon": "gonna",
+    "phenomenonBoundary": "going to + 动词原形（仅表示将来打算时）→ gonna",
+    "fullForm": "going to",
+    "contractedOrReducedForm": "gonna",
+    "spokenUsageStatus": "优先听懂",
+    "standardWrittenAlt": "I'm going to call her.",
+    "registerTag": "非正式口语",
+    "accentTag": "常见美式与部分日常随意口语；正式邮件与考试作文避免拼写",
+    "beginnerExplanation": "gonna 不属于 I'm、don't 那类标准缩约形式，而是日常随口聊天时 going to 的快速简化读音。正式邮件和考试作文不要写 gonna；注意：只有表示“打算/将要 + 动词”时才可能简化，表示“去某个地方”（I'm going to school.）时绝不能说 gonna school！",
+    "whyHardZh": "如果只在课本里等 going 和 to 两个词，听到快速的 gonna 容易反应慢半拍。",
+    "usageLimits": {
+      "commonCase": "和朋友聊待会儿打算做什么（I'm going to call her / It's going to rain）时非常高频。",
+      "contextConstraint": "绝不可机械替换所有 going to！当 going 表示“前往（地点）”如 I'm going to school. 时，不能改成 I'm gonna school.。",
+      "accentDifference": "北美日常闲聊、美剧与流行歌中极高频；正式汇报和考试场景通常保留 going to。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪm ˈɡoʊɪŋ tuː kɔːl hɜːr/",
+      "natural": "/aɪm ˈɡʌnə kɔːl hɜːr/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I'm",
+        "role": "normal"
+      },
+      {
+        "text": "going to",
+        "role": "focus",
+        "note": "口语可能听作 gonna；标准字幕仍保持 going to"
+      },
+      {
+        "text": "call",
+        "role": "stress",
+        "note": "后面接动词原形才成立"
+      },
+      {
+        "text": "her.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I'm going to",
+        "zh": "我打算/将要"
+      },
+      {
+        "en": "call her.",
+        "zh": "给她打电话。"
+      }
+    ],
+    "expressionTipZh": "优先听懂别人说的 gonna；你自己说完整清晰的 \"I'm going to call her.\" 同样完全合适！",
+    "relatedVocabIds": [
+      "v500",
+      "v261",
+      "v177"
+    ],
+    "relatedPhraseIds": [
+      "p113"
+    ],
+    "relatedScenarioIds": [
+      "changing_plans",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I'm gonna call her.",
+      "ttsCarefulText": "I'm going to call her.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "标准字幕坚持使用标准书面形式 \"I'm going to call her.\"。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听日常口语并还原当前句子的标准书面表达：",
+      "options": [
+        "I'm going to call her.",
+        "I'm going to school.",
+        "I called her yesterday."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "这里的 gonna 对应将来表达 going to call her。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_inf_wanna",
+    "submoduleId": "informal_reductions",
+    "contentType": "informal_reduction",
+    "stage": "stage2_optional",
+    "orderInPath": 402,
+    "titleZh": "want to → wanna",
+    "phenomenonTag": "非正式口语简化：wanna ≠ 标准缩约",
+    "standardWrittenSentence": "Do you want to sit here?",
+    "zhMeaning": "你想坐在这儿吗？",
+    "targetPhenomenon": "wanna",
+    "phenomenonBoundary": "want + to + 动词原形（中间无其他人称时）→ wanna",
+    "fullForm": "want to",
+    "contractedOrReducedForm": "wanna",
+    "spokenUsageStatus": "优先听懂",
+    "standardWrittenAlt": "Do you want to sit here?",
+    "registerTag": "非正式口语",
+    "accentTag": "常见美式与随意日常聊天；正式场合或书面写作建议写 want to / would like to",
+    "beginnerExplanation": "wanna 是 want to 在随意口语里的听感简化，和标准缩约 I'm 不是同一类。不可机械替换所有带 want 和 to 的结构：比如 “I want you to go.” 中间夹了 you，就绝对不能说成 wanna；又如点餐对店员说 I want to / I'd like to 比直接说 wanna 更显礼貌。",
+    "whyHardZh": "want 的 t 和 to 的 t 融合后听起来像双 n 音节，初听很难直接联想到 want to。",
+    "usageLimits": {
+      "commonCase": "熟人之间询问或表达“想做某事”（Do you want to go? / I want to rest.）。",
+      "contextConstraint": "不可替换第三人称单数 wants to（不说 he wanna），也不可替换中间插了人称的 want someone to。正式邮件与考试作文避免拼写 wanna。",
+      "accentDifference": "北美日常口语高频；不少英式发言者即使快说也保留更清晰的 /nt tə/。"
+    },
+    "ipaComparison": {
+      "careful": "/duː juː wɑːnt tuː sɪt hɪr/",
+      "natural": "/də jə ˈwɑːnə sɪt hɪr/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Do you",
+        "role": "weak"
+      },
+      {
+        "text": "want to",
+        "role": "focus",
+        "note": "口语可能听作 wanna；正式书面保持 want to"
+      },
+      {
+        "text": "sit",
+        "role": "stress"
+      },
+      {
+        "text": "here?",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Do you want to",
+        "zh": "你想要"
+      },
+      {
+        "en": "sit here?",
+        "zh": "坐这里吗？"
+      }
+    ],
+    "expressionTipZh": "能听懂 wanna = want to 就很棒了；你自己开口说完整清楚的 \"Do you want to sit here?\" 完全礼貌自然。",
+    "relatedVocabIds": [
+      "v276",
+      "v556",
+      "v523"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "smalltalk",
+      "ordering"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Do you wanna sit here?",
+      "ttsCarefulText": "Do you want to sit here?",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "标准字幕坚持呈现标准英文 Do you want to sit here?。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听熟人聊天并还原标准书面句：",
+      "options": [
+        "Do you want to sit here?",
+        "Do you want me to sit here?",
+        "Did you sit here?"
+      ],
+      "answerIndex": 0,
+      "explanationZh": "这里的 wanna 还原为直接接动词 sit 的 want to。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_inf_gotta",
+    "submoduleId": "informal_reductions",
+    "contentType": "informal_reduction",
+    "stage": "stage2_optional",
+    "orderInPath": 403,
+    "titleZh": "got to / have got to → gotta",
+    "phenomenonTag": "非正式口语简化：gotta（结合具体句型还原完整表达）",
+    "standardWrittenSentence": "I have got to go now.",
+    "zhMeaning": "我得走了 / 我现在必须走了。",
+    "targetPhenomenon": "gotta",
+    "phenomenonBoundary": "结合具体例句还原：此处对应 I have got to go now.（有时口语中也有 You've got to... 等不同完整结构）",
+    "fullForm": "have got to",
+    "contractedOrReducedForm": "gotta",
+    "spokenUsageStatus": "优先听懂",
+    "standardWrittenAlt": "I have got to go now. / I have to go now.",
+    "registerTag": "非正式口语",
+    "accentTag": "常见北美口语与影视台词；正式场合与写作应使用 have to / need to",
+    "beginnerExplanation": "gotta 绝不能一刀切一律还原成同一句话！在本句 “I've gotta go now.” 中它对应 “I have got to go now.”；而在 “You gotta see this.” 里主语是 you，还原则是 “You have got to see this.”。平时自己说完整清晰的 “I have to go now.” 更简单稳妥。",
+    "whyHardZh": "在随口说的时候前面的 have / 've 常变得极轻，只剩主语 + gotta + 动词。",
+    "usageLimits": {
+      "commonCase": "熟人赶时间告别（I've gotta go.）或强烈推荐（You've gotta try this!）。",
+      "contextConstraint": "正式邮件、面试、考试作文绝对不要使用 gotta，应写 have to / must / need to；也不可把不同人称的 gotta 一律解释成同一句。",
+      "accentDifference": "北美非正式口语最为常见，英式口语在表达“必须”时往往更常清晰说 have got to。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ hæv ɡɑːt tuː ɡoʊ naʊ/",
+      "natural": "/aɪ ˈɡɑːtə ɡoʊ naʊ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "normal"
+      },
+      {
+        "text": "have got to",
+        "role": "focus",
+        "note": "在本句对应 have got to（需结合人称与语境还原）"
+      },
+      {
+        "text": "go",
+        "role": "stress"
+      },
+      {
+        "text": "now.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I have got to",
+        "zh": "我必须/我得"
+      },
+      {
+        "en": "go now.",
+        "zh": "现在走了。"
+      }
+    ],
+    "expressionTipZh": "重点识别“需要/必须”这层语气即可；零基础自己表达“我得走了”时直接说 \"I have to go now.\" 最省心也最清晰。",
+    "relatedVocabIds": [
+      "v522",
+      "v571",
+      "v261"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "changing_plans",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I gotta go now.",
+      "ttsCarefulText": "I have got to go now.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "提示：根据具体例句还原出对应人称和结构的标准表达。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听这句 “I gotta go now.”，对应本例句的完整标准表达是？",
+      "options": [
+        "I have got to go now.",
+        "I am going to school now.",
+        "I got a car now."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "结合主语 I 与后续动词 go，本句的 gotta 对应 I have got to go now.（表“我得走了”）。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_inf_kinda",
+    "submoduleId": "informal_reductions",
+    "contentType": "informal_reduction",
+    "stage": "stage2_optional",
+    "orderInPath": 404,
+    "titleZh": "kind of → kinda",
+    "phenomenonTag": "非正式口语简化：kinda（表示“有点儿”）",
+    "standardWrittenSentence": "It is kind of cold today.",
+    "zhMeaning": "今天有点儿冷。",
+    "targetPhenomenon": "kinda",
+    "phenomenonBoundary": "kind of + 形容词/动词（表示“有点儿/稍微”）→ kinda",
+    "fullForm": "kind of",
+    "contractedOrReducedForm": "kinda",
+    "spokenUsageStatus": "可以选学模仿",
+    "standardWrittenAlt": "It is kind of cold today. / It is a little cold today.",
+    "registerTag": "非正式口语",
+    "accentTag": "常见美式日常口语；正式书面或需要礼貌精确表达时用 a little / somewhat",
+    "beginnerExplanation": "当 kind of 用来修饰形容词表示“有点儿、稍微”时，日常口语常连着读成 kinda。但注意：如果 kind of 指“一种（a kind of fruit）”，书面和正式介绍中通常保持清楚的 kind of。",
+    "whyHardZh": "d 和 of 融合轻化后，初学者容易把 kinda 误当成某个不认识的副词。",
+    "usageLimits": {
+      "commonCase": "聊天气或感受（It's kinda cold. / I'm kinda tired.）时表达缓和语气。",
+      "contextConstraint": "正式邮件与考试作文不能写 kinda；自己想简单清楚表达“有点冷”时，说 a little cold 一样地道。",
+      "accentDifference": "美式口语中出现频率很高；英式日常交流也常用 sort of 或 a bit 表达相同意思。"
+    },
+    "ipaComparison": {
+      "careful": "/ɪt ɪz kaɪnd ʌv koʊld təˈdeɪ/",
+      "natural": "/ɪts ˈkaɪndə koʊld təˈdeɪ/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "It is",
+        "role": "normal"
+      },
+      {
+        "text": "kind of",
+        "role": "focus",
+        "note": "修饰形容词表“有点儿”，口语常听作 kinda"
+      },
+      {
+        "text": "cold",
+        "role": "stress"
+      },
+      {
+        "text": "today.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "It is kind of",
+        "zh": "今天有点儿"
+      },
+      {
+        "en": "cold today.",
+        "zh": "冷。"
+      }
+    ],
+    "expressionTipZh": "平时说话说 “It's a little cold today.” 或清晰的 “It's kind of cold.” 都很自然清楚。",
+    "relatedVocabIds": [
+      "v526",
+      "v560"
+    ],
+    "relatedPhraseIds": [],
+    "relatedScenarioIds": [
+      "weather",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "It's kinda cold today.",
+      "ttsCarefulText": "It is kind of cold today.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "正式书面字幕仍保留 kind of，不把 kinda 当作标准拼写。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听日常天气对话并还原标准书面句：",
+      "options": [
+        "It is kind of cold today.",
+        "It is a kind of tea.",
+        "It is very hot today."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "这里的 kinda 对应表示程度“有点儿”的 kind of。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_inf_lemme",
+    "submoduleId": "informal_reductions",
+    "contentType": "informal_reduction",
+    "stage": "stage2_optional",
+    "orderInPath": 405,
+    "titleZh": "let me → lemme",
+    "phenomenonTag": "非正式口语简化：lemme",
+    "standardWrittenSentence": "Let me check my phone.",
+    "zhMeaning": "让我查一下手机。",
+    "targetPhenomenon": "lemme",
+    "phenomenonBoundary": "let 的 /t/ 在 /m/ 前同化消失 → lemme（仅随意口语听感）",
+    "fullForm": "let me",
+    "contractedOrReducedForm": "lemme",
+    "spokenUsageStatus": "优先听懂",
+    "standardWrittenAlt": "Let me check my phone.",
+    "registerTag": "非正式口语",
+    "accentTag": "常见随意日常口语；正式沟通与书面语必须用 Let me",
+    "beginnerExplanation": "说话很快时，let 结尾的 /t/ 还没来得及发出，嘴唇已经合上准备念 me 了，因此听起来像 lemme。这属于快速随意口语现象，正式邮件与工作场合请勿使用 lemme 拼写，自己说清楚的 Let me check 既礼貌又从容。",
+    "whyHardZh": "由于 t 完全被后面的 m 吸收了，只看拼写习惯的耳朵可能会漏掉 let。",
+    "usageLimits": {
+      "commonCase": "熟人边查信息边说 \"Let me check.\" / \"Let me see.\"。",
+      "contextConstraint": "对客户、老师、陌生人礼貌请求时，清晰说出 Let me（或 May I...）更好；考试和正式邮件严禁写 lemme。",
+      "accentDifference": "北美随口交谈中较为常见；较稳重清晰的口音会保留轻微停顿区分 let 和 me。"
+    },
+    "ipaComparison": {
+      "careful": "/let miː tʃek maɪ foʊn/",
+      "natural": "/ˈlemi tʃek maɪ foʊn/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Let me",
+        "role": "focus",
+        "note": "随口语速下可能听作 lemme；字幕保持 Let me"
+      },
+      {
+        "text": "check",
+        "role": "stress",
+        "note": "核心动作重读"
+      },
+      {
+        "text": "my phone.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Let me check",
+        "zh": "让我查看一下"
+      },
+      {
+        "en": "my phone.",
+        "zh": "我的手机。"
+      }
+    ],
+    "expressionTipZh": "“Let me check.” 是非常实用的买时间/缓冲句，自己说的时候慢一点咬清 Let me 显得很有条理。",
+    "relatedVocabIds": [],
+    "relatedPhraseIds": [
+      "p113"
+    ],
+    "relatedScenarioIds": [
+      "digital_life",
+      "number_verification"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Lemme check my phone.",
+      "ttsCarefulText": "Let me check my phone.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "标准字幕一律保留标准英文 Let me check my phone.。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听日常口语并还原标准书面句：",
+      "options": [
+        "Let me check my phone.",
+        "Give me my phone.",
+        "Leave my phone here."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "听到的 lemme 对应礼貌缓冲表达 let me。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_inf_gimme",
+    "submoduleId": "informal_reductions",
+    "contentType": "informal_reduction",
+    "stage": "stage2_optional",
+    "orderInPath": 406,
+    "titleZh": "give me → gimme",
+    "phenomenonTag": "非正式口语简化：gimme（仅熟人随口语体，点单仍用 please）",
+    "standardWrittenSentence": "Please give me a minute.",
+    "zhMeaning": "请给我一分钟（请稍等我一下）。",
+    "targetPhenomenon": "gimme",
+    "phenomenonBoundary": "give 的 /v/ 碰到 me 的 /m/ 后迅速过渡 → gimme（语气偏直接，服务场合慎用）",
+    "fullForm": "give me",
+    "contractedOrReducedForm": "gimme",
+    "spokenUsageStatus": "优先听懂",
+    "standardWrittenAlt": "Please give me a minute.",
+    "registerTag": "书面与正式场合慎用",
+    "accentTag": "常见非常随意的口语或歌词；正式场合与对陌生人请保持清晰完整的 Please give me / Could you give me",
+    "beginnerExplanation": "gimme 是 give me 在极随意聊天里的快速合并音。特别提醒：gimme 听起来很直接甚至带点催促感，在餐厅对店员、工作沟通或正式场合不要模仿 gimme，用完整的 “Could you give me a minute?” 或 “Please give me...” 礼貌得多。",
+    "whyHardZh": "省略了唇齿摩擦音 /v/ 之后，两词直接合为一个带双 m 的短词。",
+    "usageLimits": {
+      "commonCase": "家人朋友间随口递东西或说“给我一点时间”（Give me a break / Give me a sec）。",
+      "contextConstraint": "正式写作、对长辈或店员点餐时切勿用 gimme，请用 Could you give me... / Please give me...。",
+      "accentDifference": "各国流行影视和熟人随口英语均有出现，但不代表所有场景都合适。"
+    },
+    "ipaComparison": {
+      "careful": "/pliːz ɡɪv miː ə ˈmɪnɪt/",
+      "natural": "/ˈɡɪmi ə ˈmɪnɪt/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "Please",
+        "role": "normal"
+      },
+      {
+        "text": "give me",
+        "role": "focus",
+        "note": "随口聊天偶听成 gimme，对店员/陌生人务必说清 give me"
+      },
+      {
+        "text": "a minute.",
+        "role": "stress"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "Please give me",
+        "zh": "请给我"
+      },
+      {
+        "en": "a minute.",
+        "zh": "一分钟。"
+      }
+    ],
+    "expressionTipZh": "作为零基础学习者，记住 gimme = give me 用来听懂影视和路人随口话即可；自己开口一定保持清晰礼貌的 give me！",
+    "relatedVocabIds": [
+      "v494"
+    ],
+    "relatedPhraseIds": [
+      "p231",
+      "p113"
+    ],
+    "relatedScenarioIds": [
+      "repair_misunderstanding",
+      "product_issue"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "Gimme a minute.",
+      "ttsCarefulText": "Please give me a minute.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "语域提醒：礼貌交际优先保持完整清晰的 Please give me / Could you give me。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听懂熟人随口说的这句话，对应礼貌标准的书面表达是？",
+      "options": [
+        "Please give me a minute.",
+        "Please let me go now.",
+        "Please call me tomorrow."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "听到的 gimme 对应完整词组 give me。",
+      "usesScoredTts": false
+    }
+  },
+  {
+    "id": "ns_inf_dunno",
+    "submoduleId": "informal_reductions",
+    "contentType": "informal_reduction",
+    "stage": "stage2_optional",
+    "orderInPath": 407,
+    "titleZh": "don't know → dunno",
+    "phenomenonTag": "非正式口语简化：dunno",
+    "standardWrittenSentence": "I don't know yet.",
+    "zhMeaning": "我还不知道呢。",
+    "targetPhenomenon": "dunno",
+    "phenomenonBoundary": "do not / don't + know 高度简化 → dunno（常伴随耸肩或不确定语气）",
+    "fullForm": "don't know",
+    "contractedOrReducedForm": "dunno",
+    "spokenUsageStatus": "优先听懂",
+    "standardWrittenAlt": "I don't know yet.",
+    "registerTag": "非正式口语",
+    "accentTag": "常见美式 / 英式随意闲聊；正式问答与书面语务必写 I do not know / I don't know",
+    "beginnerExplanation": "dunno 是整句 “I don't know” 里高频出现到极点后的口语简化读法：don't 里的 /t/ 和 know 的鼻音融为一体，听感轻短紧凑。你在课堂、职场或正式场合说清晰的 “I don't know.” 既自然又礼貌。",
+    "whyHardZh": "连续省略多个辅音与饱满元音后，和原本逐字读 I do not know 听感差距很大。",
+    "usageLimits": {
+      "commonCase": "朋友闲聊被问到去哪吃、几点走时随口回答 \"I dunno.\"。",
+      "contextConstraint": "千万不要在工作汇报、考试作文或正式回复里写 dunno；若对方正在认真等你确认信息，清晰说 \"I'm not sure.\" 或 \"I don't know yet.\" 更合适。",
+      "accentDifference": "在美式与英式极随意日常口语中都很常见。"
+    },
+    "ipaComparison": {
+      "careful": "/aɪ doʊnt noʊ jet/",
+      "natural": "/aɪ dəˈnoʊ jet/",
+      "verificationStatus": "待核验"
+    },
+    "tokens": [
+      {
+        "text": "I",
+        "role": "normal"
+      },
+      {
+        "text": "don't know",
+        "role": "focus",
+        "note": "极随意口语常简化为 dunno；标准字幕写 don't know"
+      },
+      {
+        "text": "yet.",
+        "role": "normal"
+      }
+    ],
+    "chunks": [
+      {
+        "en": "I don't know",
+        "zh": "我还不知道"
+      },
+      {
+        "en": "yet.",
+        "zh": "呢。"
+      }
+    ],
+    "expressionTipZh": "如果觉得快速说 I don't know 容易糊成一团，用清楚稳重的 \"I'm not sure.\"（我不太确定）是零基础最优雅的替代表达。",
+    "relatedVocabIds": [
+      "v522",
+      "v278"
+    ],
+    "relatedPhraseIds": [
+      "p015"
+    ],
+    "relatedScenarioIds": [
+      "repair_misunderstanding",
+      "smalltalk"
+    ],
+    "audioSpec": {
+      "ttsNaturalText": "I dunno yet.",
+      "ttsCarefulText": "I don't know yet.",
+      "status": "pending_verification",
+      "accentLabel": "浏览器默认英文语音（待真人音频核验）",
+      "voiceRecordNote": "当前播放由浏览器语音引擎或在线语音合成提供，尚未接入真人自然连读与慢速分读对比录音，标为「示范音频待核验」。调慢语速只降低播放速度，不代表说话人刻意逐词分读。",
+      "distinguishesSpeedFromArticulation": "标准字幕坚持写 I don't know yet.，避免误以为 dunno 是正式拼写。",
+      "canScoreExactListening": false,
+      "contentVersion": "v2.1-batch"
+    },
+    "contentReviewStatus": "pending_verification",
+    "contentVersion": "v2.1-batch",
+    "listeningRestoreQuiz": {
+      "promptZh": "听日常口语并还原标准书面句子：",
+      "options": [
+        "I don't know yet.",
+        "I know it now.",
+        "I don't need it."
+      ],
+      "answerIndex": 0,
+      "explanationZh": "听到的 dunno 是 don't know 的口语高度简化形式。",
+      "usesScoredTts": false
+    }
+  }
+]

@@ -1,0 +1,3526 @@
+[
+  {
+    "id": "intro",
+    "title": "自我介绍",
+    "emoji": "🪪",
+    "description": "自信报出名字、家乡和爱好，开启第一句英文交流。",
+    "roleA": "新朋友 Alex",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "name",
+        "ipa": "/neɪm/",
+        "meaning": "名字"
+      },
+      {
+        "word": "China",
+        "ipa": "/ˈtʃaɪnə/",
+        "meaning": "中国"
+      },
+      {
+        "word": "hobby",
+        "ipa": "/ˈhɑːbi/",
+        "meaning": "爱好"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "My name is...",
+        "ipa": "/maɪ neɪm ɪz/",
+        "zh": "我的名字叫……"
+      },
+      {
+        "en": "I'm from China.",
+        "ipa": "/aɪm frʌm ˈtʃaɪnə/",
+        "zh": "我来自中国。"
+      },
+      {
+        "en": "Nice to meet you!",
+        "ipa": "/naɪs tuː miːt juː/",
+        "zh": "很高兴认识你！"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Alex",
+        "avatar": "🧑‍💻",
+        "en": "Hi there! I'm Alex. What's your name?",
+        "ipa": "/haɪ ðer aɪm ˈælɪks wʌts jʊr neɪm/",
+        "zh": "嗨！我是亚历克斯，你叫什么名字？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Hello Alex! I'm Lin. Nice to meet you.",
+        "ipa": "/həˈloʊ ˈælɪks aɪm lɪn naɪs tuː miːt juː/",
+        "zh": "你好亚历克斯！我是林，很高兴认识你。"
+      },
+      {
+        "speaker": "A",
+        "name": "Alex",
+        "avatar": "🧑‍💻",
+        "en": "Nice to meet you too! Where are you from?",
+        "ipa": "/naɪs tuː miːt juː tuː wer ɑːr juː frʌm/",
+        "zh": "我也很高兴认识你！你来自哪里？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "I'm from China. I love music and food!",
+        "ipa": "/aɪm frʌm ˈtʃaɪnə aɪ lʌv ˈmjuːzɪk ænd fuːd/",
+        "zh": "我来自中国。我喜欢音乐和美食！"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Hi! I'm Alex. What's your name?",
+        "npcIpa": "/haɪ aɪm ˈælɪks wʌts jʊr neɪm/",
+        "npcZh": "嗨！我是亚历克斯，你叫什么名字？",
+        "options": [
+          {
+            "en": "Hi Alex! My name is Lin. Nice to meet you.",
+            "zh": "嗨亚历克斯！我叫林，很高兴认识你。",
+            "isBest": true,
+            "feedbackZh": "非常礼貌又自然！完美回应了对方的自我介绍。"
+          },
+          {
+            "en": "How much is it?",
+            "zh": "这个多少钱？",
+            "isBest": false,
+            "feedbackZh": "这是购物问价的句子，这里对方在问你的名字哦！"
+          },
+          {
+            "en": "My name Lin.",
+            "zh": "我的名字林。",
+            "isBest": false,
+            "feedbackZh": "小提醒：别忘了加上 be 动词 is 哦（My name is...）。"
+          }
+        ]
+      },
+      {
+        "npcLine": "Where are you from, Lin?",
+        "npcIpa": "/wer ɑːr juː frʌm lɪn/",
+        "npcZh": "林，你来自哪里？",
+        "options": [
+          {
+            "en": "I'm from China.",
+            "zh": "我来自中国。",
+            "isBest": true,
+            "feedbackZh": "太棒了！简单清晰又准确！"
+          },
+          {
+            "en": "I am come from China.",
+            "zh": "我来自中国（常见语法错）。",
+            "isBest": false,
+            "feedbackZh": "注意 am 和 come 不能连用，直接说 I’m from China 即可。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I am from China, and I like ",
+      "templateAfter": ".",
+      "zhBefore": "我来自中国，我喜欢",
+      "options": [
+        {
+          "en": "traveling",
+          "zh": "旅行"
+        },
+        {
+          "en": "cooking",
+          "zh": "做饭"
+        },
+        {
+          "en": "music",
+          "zh": "听音乐"
+        },
+        {
+          "en": "learning English",
+          "zh": "学英语"
+        }
+      ]
+    }
+  },
+  {
+    "id": "greeting",
+    "title": "日常打招呼",
+    "emoji": "👋",
+    "description": "早中晚自然寒暄，告别不再只会说 Bye-bye。",
+    "roleA": "邻居 Mia",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "morning",
+        "ipa": "/ˈmɔːrnɪŋ/",
+        "meaning": "早上"
+      },
+      {
+        "word": "weekend",
+        "ipa": "/ˈwiːkend/",
+        "meaning": "周末"
+      },
+      {
+        "word": "later",
+        "ipa": "/ˈleɪtər/",
+        "meaning": "稍后"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Good morning! How are you?",
+        "ipa": "/ɡʊd ˈmɔːrnɪŋ haʊ ɑːr juː/",
+        "zh": "早上好！你好吗？"
+      },
+      {
+        "en": "I'm good, thanks!",
+        "ipa": "/aɪm ɡʊd θæŋks/",
+        "zh": "我很好，谢谢！"
+      },
+      {
+        "en": "Have a nice day!",
+        "ipa": "/hæv ə naɪs deɪ/",
+        "zh": "祝你今天愉快！"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Mia",
+        "avatar": "👩",
+        "en": "Good morning! How are you today?",
+        "ipa": "/ɡʊd ˈmɔːrnɪŋ haʊ ɑːr juː təˈdeɪ/",
+        "zh": "早上好！你今天怎么样？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Morning, Mia! I'm good, thanks. And you?",
+        "ipa": "/ˈmɔːrnɪŋ ˈmiːə aɪm ɡʊd θæŋks ænd juː/",
+        "zh": "早啊米娅！我很好，谢谢，你呢？"
+      },
+      {
+        "speaker": "A",
+        "name": "Mia",
+        "avatar": "👩",
+        "en": "I'm great! Have a nice day at work.",
+        "ipa": "/aɪm ɡreɪt hæv ə naɪs deɪ æt wɜːrk/",
+        "zh": "我超棒！祝你今天工作顺利。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Thank you, you too! See you later.",
+        "ipa": "/θæŋk juː juː tuː siː juː ˈleɪtər/",
+        "zh": "谢谢，你也是！回头见。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Hey! How is it going?",
+        "npcIpa": "/heɪ haʊ ɪz ɪt ˈɡoʊɪŋ/",
+        "npcZh": "嘿！最近怎么样？",
+        "options": [
+          {
+            "en": "Pretty good, thanks! How about you?",
+            "zh": "挺好的，谢谢！你呢？",
+            "isBest": true,
+            "feedbackZh": "太地道了！反问一句 How about you? 让对话继续下去。"
+          },
+          {
+            "en": "Good night!",
+            "zh": "晚安！",
+            "isBest": false,
+            "feedbackZh": "Good night 只在睡前告别用哦。"
+          }
+        ]
+      },
+      {
+        "npcLine": "Enjoy your weekend!",
+        "npcIpa": "/ɪnˈdʒɔɪ jʊr ˈwiːkend/",
+        "npcZh": "祝你周末愉快！",
+        "options": [
+          {
+            "en": "Thanks, you too!",
+            "zh": "谢谢，你也是！",
+            "isBest": true,
+            "feedbackZh": "满分回应！简洁又热情。"
+          },
+          {
+            "en": "I don't know.",
+            "zh": "我不知道。",
+            "isBest": false,
+            "feedbackZh": "别人祝福你时回一句 You too! 就好啦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Have a great ",
+      "templateAfter": "!",
+      "zhBefore": "祝你有个美好的",
+      "options": [
+        {
+          "en": "day",
+          "zh": "一天"
+        },
+        {
+          "en": "weekend",
+          "zh": "周末"
+        },
+        {
+          "en": "trip",
+          "zh": "旅行"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordering",
+    "title": "餐厅点餐与结账",
+    "emoji": "🍜",
+    "description": "看菜单、点招牌菜、询问忌口并礼貌买单。",
+    "roleA": "服务员 Sam",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "menu",
+        "ipa": "/ˈmenjuː/",
+        "meaning": "菜单"
+      },
+      {
+        "word": "water",
+        "ipa": "/ˈwɔːtər/",
+        "meaning": "水"
+      },
+      {
+        "word": "check",
+        "ipa": "/tʃek/",
+        "meaning": "账单"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Could I have the menu, please?",
+        "ipa": "/kʊd aɪ hæv ðə ˈmenjuː pliːz/",
+        "zh": "请给我看一下菜单。"
+      },
+      {
+        "en": "I'd like a cup of coffee.",
+        "ipa": "/aɪd laɪk ə kʌp əv ˈkɔːfi/",
+        "zh": "我想来一杯咖啡。"
+      },
+      {
+        "en": "The check, please.",
+        "ipa": "/ðə tʃek pliːz/",
+        "zh": "请结账。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Sam",
+        "avatar": "🧑‍🍳",
+        "en": "Good afternoon! Are you ready to order?",
+        "ipa": "/ɡʊd ˈɑːftərnuːn ɑːr juː ˈredi tuː ˈɔːrdər/",
+        "zh": "下午好！您准备好点餐了吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Yes. Could I have a bowl of beef noodles, please?",
+        "ipa": "/jes kʊd aɪ hæv ə boʊl əv biːf ˈnuːdlz pliːz/",
+        "zh": "好了。请给我来一碗牛肉面。"
+      },
+      {
+        "speaker": "A",
+        "name": "Sam",
+        "avatar": "🧑‍🍳",
+        "en": "Sure! Would you like anything to drink?",
+        "ipa": "/ʃʊr wʊd juː laɪk ˈeniθɪŋ tuː drɪŋk/",
+        "zh": "好的！您需要喝点什么吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Just some warm water, thanks. And the check later.",
+        "ipa": "/dʒʌst sʌm wɔːrm ˈwɔːtər θæŋks ænd ðə tʃek ˈleɪtər/",
+        "zh": "只要一些温水，谢谢。等下再结账。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Are you ready to order?",
+        "npcIpa": "/ɑːr juː ˈredi tuː ˈɔːrdər/",
+        "npcZh": "您准备好点餐了吗？",
+        "options": [
+          {
+            "en": "Yes, I would like a coffee, please.",
+            "zh": "好了，我想来一杯咖啡。",
+            "isBest": true,
+            "feedbackZh": "非常礼貌标准地点餐回答！"
+          },
+          {
+            "en": "I am a cat.",
+            "zh": "我是一只猫。",
+            "isBest": false,
+            "feedbackZh": "点餐时请告诉服务员你想吃什么哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I would like ",
+      "templateAfter": ", please.",
+      "zhBefore": "我想来一份",
+      "options": [
+        {
+          "en": "a cup of tea",
+          "zh": "一杯茶"
+        },
+        {
+          "en": "some noodles",
+          "zh": "一些面条"
+        },
+        {
+          "en": "a bottle of water",
+          "zh": "一瓶水"
+        }
+      ]
+    }
+  },
+  {
+    "id": "shopping",
+    "title": "商场购物与询价",
+    "emoji": "🛍️",
+    "description": "看中一件衣服，询问价格并要求试穿。",
+    "roleA": "导购 Emma",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "much",
+        "ipa": "/mʌtʃ/",
+        "meaning": "多少（钱）"
+      },
+      {
+        "word": "try",
+        "ipa": "/traɪ/",
+        "meaning": "尝试"
+      },
+      {
+        "word": "size",
+        "ipa": "/saɪz/",
+        "meaning": "尺寸/尺码"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "How much is this?",
+        "ipa": "/haʊ mʌtʃ ɪz ðɪs/",
+        "zh": "这个多少钱？"
+      },
+      {
+        "en": "Can I try it on?",
+        "ipa": "/kæn aɪ traɪ ɪt ɑːn/",
+        "zh": "我能试穿一下吗？"
+      },
+      {
+        "en": "I'll take it.",
+        "ipa": "/aɪl teɪk ɪt/",
+        "zh": "我就要这件了。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Emma",
+        "avatar": "👩‍💼",
+        "en": "Hello! Can I help you find something?",
+        "ipa": "/həˈloʊ kən aɪ help juː faɪnd ˈsʌmθɪŋ/",
+        "zh": "您好！有什么需要我帮您找的吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Yes, how much is this jacket? Can I try it on?",
+        "ipa": "/jes haʊ mʌtʃ ɪz ðɪs ˈdʒækɪt kæn aɪ traɪ ɪt ɑːn/",
+        "zh": "是的，这件夹克多少钱？我能试穿一下吗？"
+      },
+      {
+        "speaker": "A",
+        "name": "Emma",
+        "avatar": "👩‍💼",
+        "en": "It is fifty dollars. The fitting room is right over there.",
+        "ipa": "/ɪt ɪz ˈfɪfti ˈdɑːlərz ðə ˈfɪtɪŋ ruːm ɪz raɪt ˈoʊvər ðer/",
+        "zh": "五十美元。试穿室就在那边。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Great, thank you!",
+        "ipa": "/ɡreɪt θæŋk juː/",
+        "zh": "太好了，谢谢你！"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "How much is this?",
+        "npcIpa": "/haʊ mʌtʃ ɪz ðɪs/",
+        "npcZh": "这个多少钱？",
+        "options": [
+          {
+            "en": "It is twenty dollars.",
+            "zh": "二十美元。",
+            "isBest": true,
+            "feedbackZh": "完美回答价格！"
+          },
+          {
+            "en": "I am fine.",
+            "zh": "我很好。",
+            "isBest": false,
+            "feedbackZh": "对方在问价格哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Do you have this in a ",
+      "templateAfter": " size?",
+      "zhBefore": "你们有",
+      "options": [
+        {
+          "en": "smaller",
+          "zh": "更小"
+        },
+        {
+          "en": "larger",
+          "zh": "更大"
+        }
+      ]
+    }
+  },
+  {
+    "id": "transport",
+    "title": "问路与乘坐地铁",
+    "emoji": "🚇",
+    "description": "在街头向路人打听地铁站方向，顺利到达目的地。",
+    "roleA": "路人 Tom",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "station",
+        "ipa": "/ˈsteɪʃn/",
+        "meaning": "车站"
+      },
+      {
+        "word": "left",
+        "ipa": "/left/",
+        "meaning": "左边"
+      },
+      {
+        "word": "straight",
+        "ipa": "/streɪt/",
+        "meaning": "直行"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Where is the subway station?",
+        "ipa": "/wer ɪz ðə ˈsʌbweɪ ˈsteɪʃn/",
+        "zh": "地铁站在哪里？"
+      },
+      {
+        "en": "Go straight and turn left.",
+        "ipa": "/ɡoʊ streɪt ænd tɜːrn left/",
+        "zh": "一直直走然后左转。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Excuse me, where is the nearest subway station?",
+        "ipa": "/ɪkˈskjuːz miː wer ɪz ðə ˈnɪrɪst ˈsʌbweɪ ˈsteɪʃn/",
+        "zh": "打扰一下，最近的地铁站在哪里？"
+      },
+      {
+        "speaker": "A",
+        "name": "Tom",
+        "avatar": "🚶‍♂️",
+        "en": "Go straight ahead and turn left at the corner.",
+        "ipa": "/ɡoʊ streɪt əˈhed ænd tɜːrn left æt ðə ˈkɔːrnər/",
+        "zh": "一直直走，在拐角处左转。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Is it far from here?",
+        "ipa": "/ɪz ɪt fɑːr frʌm hɪr/",
+        "zh": "离这里远吗？"
+      },
+      {
+        "speaker": "A",
+        "name": "Tom",
+        "avatar": "🚶‍♂️",
+        "en": "No, only five minutes on foot.",
+        "ipa": "/noʊ ˈoʊnli faɪv ˈmɪnɪts ɑːn fʊt/",
+        "zh": "不远，步行只要五分钟。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Excuse me, where is the station?",
+        "npcIpa": "/ɪkˈskjuːz miː wer ɪz ðə ˈsteɪʃn/",
+        "npcZh": "请问车站在哪里？",
+        "options": [
+          {
+            "en": "Go straight and turn right.",
+            "zh": "直走然后右转。",
+            "isBest": true,
+            "feedbackZh": "标准的指路回答！"
+          },
+          {
+            "en": "I like apples.",
+            "zh": "我喜欢苹果。",
+            "isBest": false,
+            "feedbackZh": "别人在问路哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Turn ",
+      "templateAfter": " at the next corner.",
+      "zhBefore": "在下一个路口",
+      "options": [
+        {
+          "en": "left",
+          "zh": "左转"
+        },
+        {
+          "en": "right",
+          "zh": "右转"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hotel",
+    "title": "酒店入住与寄存行李",
+    "emoji": "🏨",
+    "description": "出示护照办理入住，寄存行李并询问退房时间。",
+    "roleA": "前台经理",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "reservation",
+        "ipa": "/ˌrezərˈveɪʃn/",
+        "meaning": "预订"
+      },
+      {
+        "word": "passport",
+        "ipa": "/ˈpæspɔːrt/",
+        "meaning": "护照"
+      },
+      {
+        "word": "breakfast",
+        "ipa": "/ˈbrekfəst/",
+        "meaning": "早餐"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "I have a reservation.",
+        "ipa": "/aɪ hæv ə ˌrezərˈveɪʃn/",
+        "zh": "我有一个预订。"
+      },
+      {
+        "en": "Is breakfast included?",
+        "ipa": "/ɪz ˈbrekfəst ɪnˈkluːdɪd/",
+        "zh": "包含早餐吗？"
+      },
+      {
+        "en": "What time is check-out?",
+        "ipa": "/wʌt taɪm ɪz tʃek aʊt/",
+        "zh": "退房时间是几点？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "前台",
+        "avatar": "🧑‍💼",
+        "en": "Good afternoon! Welcome to our hotel.",
+        "ipa": "/ɡʊd ˈɑːftərnuːn ˈwelkəm tuː ˈaʊər hoʊˈtel/",
+        "zh": "下午好！欢迎来到我们酒店。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Hello, I have a reservation under the name Lin. Here is my passport.",
+        "ipa": "/həˈloʊ aɪ hæv ə ˌrezərˈveɪʃn ˈʌndər ðə neɪm lɪn hɪr ɪz maɪ ˈpæspɔːrt/",
+        "zh": "你好，我以林的名字预订了房间。这是我的护照。"
+      },
+      {
+        "speaker": "A",
+        "name": "前台",
+        "avatar": "🧑‍💼",
+        "en": "Thank you. Breakfast is served from 7 to 10 AM.",
+        "ipa": "/θæŋk juː ˈbrekfəst ɪz sɜːrvd frʌm seɪvən tuː ten eɪ em/",
+        "zh": "谢谢。早餐在早上 7 点到 10 点供应。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Great! What time is check-out tomorrow?",
+        "ipa": "/ɡreɪt wʌt taɪm ɪz tʃek aʊt təˈmɑːroʊ/",
+        "zh": "太好了！明天退房时间是几点？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "May I see your passport, please?",
+        "npcIpa": "/meɪ aɪ siː jʊr ˈpæspɔːrt pliːz/",
+        "npcZh": "请出示您的护照好吗？",
+        "options": [
+          {
+            "en": "Sure, here is my passport and reservation.",
+            "zh": "好的，这是我的护照和预订单。",
+            "isBest": true,
+            "feedbackZh": "非常标准得体的入住回答！"
+          },
+          {
+            "en": "I want to buy shoes.",
+            "zh": "我想买鞋子。",
+            "isBest": false,
+            "feedbackZh": "这里是酒店前台办理入住哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "What time is ",
+      "templateAfter": "?",
+      "zhBefore": "请问",
+      "options": [
+        {
+          "en": "check-out",
+          "zh": "退房"
+        },
+        {
+          "en": "breakfast",
+          "zh": "吃早餐"
+        }
+      ]
+    }
+  },
+  {
+    "id": "airport",
+    "title": "机场值机与行李提取",
+    "emoji": "✈️",
+    "description": "换登机牌、托运行李并在到达后寻找行李提取处。",
+    "roleA": "地勤人员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "flight",
+        "ipa": "/flaɪt/",
+        "meaning": "航班"
+      },
+      {
+        "word": "gate",
+        "ipa": "/ɡeɪt/",
+        "meaning": "登机口"
+      },
+      {
+        "word": "baggage",
+        "ipa": "/ˈbæɡɪdʒ/",
+        "meaning": "行李"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Where is gate number five?",
+        "ipa": "/wer ɪz ɡeɪt ˈnʌmbər faɪv/",
+        "zh": "五号登机口在哪里？"
+      },
+      {
+        "en": "Where is baggage claim?",
+        "ipa": "/wer ɪz ˈbæɡɪdʒ kleɪm/",
+        "zh": "行李提取处在哪里？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "地勤",
+        "avatar": "👩‍✈️",
+        "en": "Good morning! Where are you flying to today?",
+        "ipa": "/ɡʊd ˈmɔːrnɪŋ wer ɑːr juː ˈflaɪɪŋ tuː təˈdeɪ/",
+        "zh": "早上好！您今天飞往哪里？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "I am flying to London. Here is my ticket.",
+        "ipa": "/aɪ əm ˈflaɪɪŋ tuː ˈlʌndən hɪr ɪz maɪ ˈtɪkɪt/",
+        "zh": "我要飞往伦敦。这是我的机票。"
+      },
+      {
+        "speaker": "A",
+        "name": "地勤",
+        "avatar": "👩‍✈️",
+        "en": "Thank you. Your gate is number twelve.",
+        "ipa": "/θæŋk juː jʊr ɡeɪt ɪz ˈnʌmbər twelv/",
+        "zh": "谢谢。您的登机口是 12 号。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Thank you so much!",
+        "ipa": "/θæŋk juː soʊ mʌtʃ/",
+        "zh": "非常感谢！"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Where is baggage claim?",
+        "npcIpa": "/wer ɪz ˈbæɡɪdʒ kleɪm/",
+        "npcZh": "请问行李提取处在哪里？",
+        "options": [
+          {
+            "en": "It is downstairs on your right.",
+            "zh": "在楼下你的右手边。",
+            "isBest": true,
+            "feedbackZh": "清晰准确的指路回答！"
+          },
+          {
+            "en": "I am eating noodles.",
+            "zh": "我在吃面条。",
+            "isBest": false,
+            "feedbackZh": "对方在寻找行李提取处哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Where is ",
+      "templateAfter": "?",
+      "zhBefore": "请问",
+      "options": [
+        {
+          "en": "gate twelve",
+          "zh": "12号登机口"
+        },
+        {
+          "en": "baggage claim",
+          "zh": "行李提取处"
+        }
+      ]
+    }
+  },
+  {
+    "id": "directions",
+    "title": "方向指引与确认",
+    "emoji": "🧭",
+    "description": "向问路人确认目的地是否还在附近，避免走错路。",
+    "roleA": "市民",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "far",
+        "ipa": "/fɑːr/",
+        "meaning": "远的"
+      },
+      {
+        "word": "near",
+        "ipa": "/nɪr/",
+        "meaning": "附近的"
+      },
+      {
+        "word": "corner",
+        "ipa": "/ˈkɔːrnər/",
+        "meaning": "拐角"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Is it far from here?",
+        "ipa": "/ɪz ɪt fɑːr frʌm hɪr/",
+        "zh": "离这里远吗？"
+      },
+      {
+        "en": "It is right around the corner.",
+        "ipa": "/ɪt ɪz raɪt əˈraʊnd ðə ˈkɔːrnər/",
+        "zh": "就在拐角不远处。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Excuse me, is the post office near here?",
+        "ipa": "/ɪkˈskjuːz miː ɪz ðə poʊst ˈɑːfɪs nɪr hɪr/",
+        "zh": "打扰一下，邮局在附近吗？"
+      },
+      {
+        "speaker": "A",
+        "name": "市民",
+        "avatar": "👤",
+        "en": "Yes, it is right around the corner.",
+        "ipa": "/jes ɪt ɪz raɪt əˈraʊnd ðə ˈkɔːrnər/",
+        "zh": "是的，就在拐角不远。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Thank you for your help!",
+        "ipa": "/θæŋk juː fɔːr jʊr help/",
+        "zh": "谢谢你的帮忙！"
+      },
+      {
+        "speaker": "A",
+        "name": "市民",
+        "avatar": "👤",
+        "en": "You are welcome!",
+        "ipa": "/juː ɑːr ˈwelkəm/",
+        "zh": "不客气！"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Is it far from here?",
+        "npcIpa": "/ɪz ɪt fɑːr frʌm hɪr/",
+        "npcZh": "离这里远吗？",
+        "options": [
+          {
+            "en": "No, only two minutes on foot.",
+            "zh": "不远，步行只要两分钟。",
+            "isBest": true,
+            "feedbackZh": "极为地道的日常回答！"
+          },
+          {
+            "en": "I am reading a book.",
+            "zh": "我在读书。",
+            "isBest": false,
+            "feedbackZh": "对方在询问距离远近哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "It is about ",
+      "templateAfter": " minutes on foot.",
+      "zhBefore": "步行大约",
+      "options": [
+        {
+          "en": "five",
+          "zh": "五分钟"
+        },
+        {
+          "en": "ten",
+          "zh": "十分钟"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hospital",
+    "title": "看病与身体不适",
+    "emoji": "🏥",
+    "description": "向医生或药剂师描述头痛发烧等症状，买药求助。",
+    "roleA": "医生",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "headache",
+        "ipa": "/ˈhedeɪk/",
+        "meaning": "头痛"
+      },
+      {
+        "word": "fever",
+        "ipa": "/ˈfiːvər/",
+        "meaning": "发烧"
+      },
+      {
+        "word": "doctor",
+        "ipa": "/ˈdɑːktər/",
+        "meaning": "医生"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "I have a headache.",
+        "ipa": "/aɪ hæv ə ˈhedeɪk/",
+        "zh": "我头痛。"
+      },
+      {
+        "en": "I do not feel well today.",
+        "ipa": "/aɪ duː nɑːt fiːl wel təˈdeɪ/",
+        "zh": "我今天感觉不太舒服。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "医生",
+        "avatar": "👨‍⚕️",
+        "en": "Hello! How are you feeling today?",
+        "ipa": "/həˈloʊ haʊ ɑːr juː ˈfiːlɪŋ təˈdeɪ/",
+        "zh": "你好！你今天感觉怎么样？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "I do not feel well. I have a headache and a fever.",
+        "ipa": "/aɪ duː nɑːt fiːl wel aɪ hæv ə ˈhedeɪk ænd ə ˈfiːvər/",
+        "zh": "我感觉不太舒服。我头痛并且发烧了。"
+      },
+      {
+        "speaker": "A",
+        "name": "医生",
+        "avatar": "👨‍⚕️",
+        "en": "Let me check your temperature. Open your mouth.",
+        "ipa": "/let miː tʃek jʊr ˈtemprətʃər ˈoʊpən jʊr maʊθ/",
+        "zh": "让我量一下体温。张开嘴巴。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Okay, thank you doctor.",
+        "ipa": "/oʊˈkeɪ θæŋk juː ˈdɑːktər/",
+        "zh": "好的，谢谢医生。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "What's wrong with you?",
+        "npcIpa": "/wʌts rɔːŋ wɪð juː/",
+        "npcZh": "你怎么啦？哪里不舒服？",
+        "options": [
+          {
+            "en": "I have a bad headache.",
+            "zh": "我头痛得很厉害。",
+            "isBest": true,
+            "feedbackZh": "准确描述了病情！"
+          },
+          {
+            "en": "I want to play football.",
+            "zh": "我想踢足球。",
+            "isBest": false,
+            "feedbackZh": "看病时要描述身体症状哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I have a ",
+      "templateAfter": ".",
+      "zhBefore": "我得了",
+      "options": [
+        {
+          "en": "headache",
+          "zh": "头痛"
+        },
+        {
+          "en": "cold",
+          "zh": "感冒"
+        }
+      ]
+    }
+  },
+  {
+    "id": "weather",
+    "title": "天气谈论与提醒带伞",
+    "emoji": "☀️",
+    "description": "谈论今天晴朗或下雨的天气，贴心提醒朋友带伞。",
+    "roleA": "朋友 Anna",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "weather",
+        "ipa": "/ˈweðər/",
+        "meaning": "天气"
+      },
+      {
+        "word": "sunny",
+        "ipa": "/ˈsʌni/",
+        "meaning": "晴朗的"
+      },
+      {
+        "word": "umbrella",
+        "ipa": "/ʌmˈbrelə/",
+        "meaning": "雨伞"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "What's the weather like?",
+        "ipa": "/wʌts ðə ˈweðər laɪk/",
+        "zh": "天气怎么样？"
+      },
+      {
+        "en": "Take an umbrella with you.",
+        "ipa": "/teɪk ən ʌmˈbrelə wɪð juː/",
+        "zh": "随身带把伞吧。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Anna",
+        "avatar": "👧",
+        "en": "What is the weather like outside?",
+        "ipa": "/wʌt ɪz ðə ˈweðər laɪk ˈaʊtsaɪd/",
+        "zh": "外面天气怎么样？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "It looks like rain. Take an umbrella with you!",
+        "ipa": "/ɪt lʊks laɪk reɪn teɪk ən ʌmˈbrelə wɪð juː/",
+        "zh": "看起来要下雨了。带把伞吧！"
+      },
+      {
+        "speaker": "A",
+        "name": "Anna",
+        "avatar": "👧",
+        "en": "Good catch! Thank you so much.",
+        "ipa": "/ɡʊd kætʃ θæŋk juː soʊ mʌtʃ/",
+        "zh": "提醒得太及时了！非常感谢。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "You are welcome!",
+        "ipa": "/juː ɑːr ˈwelkəm/",
+        "zh": "不客气！"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "How is the weather today?",
+        "npcIpa": "/haʊ ɪz ðə ˈweðər təˈdeɪ/",
+        "npcZh": "今天天气怎么样？",
+        "options": [
+          {
+            "en": "It is sunny and warm.",
+            "zh": "今天晴朗而且很暖和。",
+            "isBest": true,
+            "feedbackZh": "完美回答天气状况！"
+          },
+          {
+            "en": "I am twenty years old.",
+            "zh": "我二十岁。",
+            "isBest": false,
+            "feedbackZh": "别人在问天气哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "It is ",
+      "templateAfter": " today.",
+      "zhBefore": "今天天气",
+      "options": [
+        {
+          "en": "sunny",
+          "zh": "晴朗"
+        },
+        {
+          "en": "raining",
+          "zh": "下雨"
+        }
+      ]
+    }
+  },
+  {
+    "id": "smalltalk",
+    "title": "日常闲聊与近况",
+    "emoji": "☕",
+    "description": "老朋友重逢，互道最近过得怎么样，分享快乐。",
+    "roleA": "老朋友 Ben",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "busy",
+        "ipa": "/ˈbɪzi/",
+        "meaning": "忙碌的"
+      },
+      {
+        "word": "happy",
+        "ipa": "/ˈhæpi/",
+        "meaning": "高兴的"
+      },
+      {
+        "word": "coffee",
+        "ipa": "/ˈkɔːfi/",
+        "meaning": "咖啡"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "How have you been?",
+        "ipa": "/haʊ hæv juː biːn/",
+        "zh": "你最近过得怎么样？"
+      },
+      {
+        "en": "Just busy with work.",
+        "ipa": "/dʒʌst ˈbɪzi wɪð wɜːrk/",
+        "zh": "就是工作有点忙。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Ben",
+        "avatar": "👦",
+        "en": "Long time no see! How have you been?",
+        "ipa": "/lɔːŋ taɪm noʊ siː haʊ hæv juː biːn/",
+        "zh": "好久不见！你最近过得怎么样？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Pretty good, thanks! Just busy with work.",
+        "ipa": "/ˈprɪti ɡʊd θæŋks dʒʌst ˈbɪzi wɪð wɜːrk/",
+        "zh": "挺好的，谢谢！就是工作有点忙。"
+      },
+      {
+        "speaker": "A",
+        "name": "Ben",
+        "avatar": "👦",
+        "en": "Let us grab a coffee together sometime.",
+        "ipa": "/let ʌs ɡræb ə ˈkɔːfi təˈɡeðər ˈsʌmtaɪm/",
+        "zh": "有空一起去喝杯咖啡吧。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Sounds great! Let us do that this weekend.",
+        "ipa": "/saʊnds ɡreɪt let ʌs duː ðæt ðɪs ˈwiːkend/",
+        "zh": "听起来不错！咱们这周末就去。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "How have you been lately?",
+        "npcIpa": "/haʊ hæv juː biːn ˈleɪtli/",
+        "npcZh": "你最近过得怎么样？",
+        "options": [
+          {
+            "en": "Pretty good, just studying English.",
+            "zh": "挺好的，一直在学英语。",
+            "isBest": true,
+            "feedbackZh": "地道又亲切的寒暄！"
+          },
+          {
+            "en": "One ticket to Paris.",
+            "zh": "一张去巴黎的票。",
+            "isBest": false,
+            "feedbackZh": "答非所问哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Just busy with ",
+      "templateAfter": ".",
+      "zhBefore": "最近都在忙",
+      "options": [
+        {
+          "en": "work",
+          "zh": "工作"
+        },
+        {
+          "en": "study",
+          "zh": "学习"
+        }
+      ]
+    }
+  },
+  {
+    "id": "emergency",
+    "title": "紧急求助与应急",
+    "emoji": "🆘",
+    "description": "丢钱包、迷路、手机没电、急需帮助时冷静开口。",
+    "roleA": "工作人员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "help",
+        "ipa": "/help/",
+        "meaning": "帮助"
+      },
+      {
+        "word": "lost",
+        "ipa": "/lɔːst/",
+        "meaning": "丢失/迷路"
+      },
+      {
+        "word": "police",
+        "ipa": "/pəˈliːs/",
+        "meaning": "警察"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Can you help me? It is urgent.",
+        "ipa": "/kæn juː help miː ɪt ɪz ˈɜːrdʒənt/",
+        "zh": "你能帮我吗？很紧急。"
+      },
+      {
+        "en": "I lost my bag.",
+        "ipa": "/aɪ lɔːst maɪ bæɡ/",
+        "zh": "我的包丢了。"
+      },
+      {
+        "en": "Please call the police.",
+        "ipa": "/pliːz kɔːl ðə pəˈliːs/",
+        "zh": "请帮忙报警。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Excuse me, please help me! I lost my phone.",
+        "ipa": "/ɪkˈskjuːz miː pliːz help miː aɪ lɔːst maɪ foʊn/",
+        "zh": "打扰了，请帮帮我！我的手机丢了。"
+      },
+      {
+        "speaker": "A",
+        "name": "工作人员",
+        "avatar": "👮",
+        "en": "Stay calm. Where did you last see it?",
+        "ipa": "/steɪ kɑːm wer dɪd juː læst siː ɪt/",
+        "zh": "别慌，你最后一次看到它是在哪里？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "At the coffee shop near gate five.",
+        "ipa": "/æt ðə ˈkɔːfi ʃɑːp nɪr ɡeɪt faɪv/",
+        "zh": "在五号口旁边的咖啡店里。"
+      },
+      {
+        "speaker": "A",
+        "name": "工作人员",
+        "avatar": "👮",
+        "en": "Let me call them right now to check.",
+        "ipa": "/let miː kɔːl ðem raɪt naʊ tuː tʃek/",
+        "zh": "我马上打电话过去问一下。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Are you okay? What happened?",
+        "npcIpa": "/ɑːr juː oʊˈkeɪ wʌt ˈhæpənd/",
+        "npcZh": "你还好吗？发生什么事了？",
+        "options": [
+          {
+            "en": "I lost my passport. Please help me!",
+            "zh": "我的护照丢了，请帮帮我！",
+            "isBest": true,
+            "feedbackZh": "表达清晰，立刻能获得工作人员协助！"
+          },
+          {
+            "en": "Practice makes perfect.",
+            "zh": "熟能生巧。",
+            "isBest": false,
+            "feedbackZh": "紧急求助时要直接说出丢了什么或需要什么帮助哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Excuse me, I lost my ",
+      "templateAfter": "!",
+      "zhBefore": "打扰一下，我的……丢了！",
+      "options": [
+        {
+          "en": "wallet",
+          "zh": "钱包"
+        },
+        {
+          "en": "passport",
+          "zh": "护照"
+        },
+        {
+          "en": "phone",
+          "zh": "手机"
+        },
+        {
+          "en": "room key",
+          "zh": "房卡/钥匙"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repair_misunderstanding",
+    "title": "听不懂与请求重复",
+    "emoji": "👂",
+    "description": "当没听清或语速太快时，学会礼貌请对方重复、放慢或解释。",
+    "roleA": "外籍同事 David",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "pardon",
+        "ipa": "/ˈpɑːrdn/",
+        "meaning": "原谅 / 请重复"
+      },
+      {
+        "word": "repeat",
+        "ipa": "/rɪˈpiːt/",
+        "meaning": "重复"
+      },
+      {
+        "word": "slow",
+        "ipa": "/sloʊ/",
+        "meaning": "慢的"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Pardon me? I did not catch that.",
+        "ipa": "/ˈpɑːrdn miː aɪ dɪd nɑːt kætʃ ðæt/",
+        "zh": "请再说一遍？我没听清。"
+      },
+      {
+        "en": "Could you speak a little slower?",
+        "ipa": "/kʊd juː spiːk ə ˈlɪtl ˈsloʊər/",
+        "zh": "请问能说慢一点吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "David",
+        "avatar": "👨‍💼",
+        "en": "We need to submit the quarterly report by Friday morning.",
+        "ipa": "/wiː niːd tuː səbˈmɪt ðə ˈkwɔːrtərli rɪˈpɔːrt baɪ ˈfraɪdeɪ ˈmɔːrnɪŋ/",
+        "zh": "我们需要在周五早上前提交季度报告。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Pardon me? I did not catch that. Could you speak slower?",
+        "ipa": "/ˈpɑːrdn miː aɪ dɪd nɑːt kætʃ ðæt kʊd juː spiːk ˈsloʊər/",
+        "zh": "请再说一遍？我没听清。能说慢一点吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "We need to submit the quarterly report by Friday morning.",
+        "npcIpa": "/wiː niːd tuː səbˈmɪt ðə ˈkwɔːrtərli rɪˈpɔːrt baɪ ˈfraɪdeɪ ˈmɔːrnɪŋ/",
+        "npcZh": "我们需要在周五早上前提交季度报告。",
+        "options": [
+          {
+            "en": "Pardon me? Could you repeat that slowly?",
+            "zh": "请再说一遍？你能慢一点重复吗？",
+            "isBest": true,
+            "feedbackZh": "非常完美！礼貌又清晰地请求对方重复。"
+          },
+          {
+            "en": "Give me money.",
+            "zh": "给我钱。",
+            "isBest": false,
+            "feedbackZh": "答非所问哦！对方是在讲提交报告的时间。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Could you please ",
+      "templateAfter": "?",
+      "zhBefore": "请问你能",
+      "options": [
+        {
+          "en": "speak a little slower",
+          "zh": "说慢一点"
+        },
+        {
+          "en": "repeat that again",
+          "zh": "再重复一遍"
+        },
+        {
+          "en": "spell your name",
+          "zh": "拼写你的名字"
+        }
+      ]
+    }
+  },
+  {
+    "id": "digital_life",
+    "title": "数字化生活与扫码",
+    "emoji": "📱",
+    "description": "体验扫码点餐、使用手机软件与网购快递的现代英语。",
+    "roleA": "餐厅服务员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "code",
+        "ipa": "/koʊd/",
+        "meaning": "代码 / 二维码"
+      },
+      {
+        "word": "scan",
+        "ipa": "/skæn/",
+        "meaning": "扫描"
+      },
+      {
+        "word": "app",
+        "ipa": "/æp/",
+        "meaning": "手机软件"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Scan the QR code to pay.",
+        "ipa": "/skæn ðə kjuː ɑːr koʊd tuː peɪ/",
+        "zh": "扫二维码支付。"
+      },
+      {
+        "en": "Can I order food using this app?",
+        "ipa": "/kæn aɪ ˈɔːrdər fuːd ˈjuːzɪŋ ðɪs æp/",
+        "zh": "能用这个软件点餐吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "服务员",
+        "avatar": "🧑‍🍳",
+        "en": "Good evening! Please scan the QR code on the table to order.",
+        "ipa": "/ɡʊd ˈiːvnɪŋ pliːz skæn ðə kjuː ɑːr koʊd ɑːn ðə ˈteɪbl tuː ˈɔːrdər/",
+        "zh": "晚上好！请扫描桌上的二维码点餐。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Got it. Is free Wi-Fi available here?",
+        "ipa": "/ɡɑːt ɪt ɪz friː ˈwaɪ faɪ əˈveɪləbl hɪr/",
+        "zh": "明白了。这里有免费 Wi-Fi 吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Please scan the QR code on the table to order.",
+        "npcIpa": "/pliːz skæn ðə kjuː ɑːr koʊd ɑːn ðə ˈteɪbl tuː ˈɔːrdər/",
+        "npcZh": "请扫描桌上的二维码点餐。",
+        "options": [
+          {
+            "en": "Got it, let me scan the code now.",
+            "zh": "明白了，我现在扫码。",
+            "isBest": true,
+            "feedbackZh": "极为地道自然！"
+          },
+          {
+            "en": "Where is the airport?",
+            "zh": "机场在哪里？",
+            "isBest": false,
+            "feedbackZh": "这和餐厅点餐无关哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Please ",
+      "templateAfter": " to order food.",
+      "zhBefore": "请",
+      "options": [
+        {
+          "en": "scan the code",
+          "zh": "扫码"
+        },
+        {
+          "en": "use this app",
+          "zh": "使用这个软件"
+        }
+      ]
+    }
+  },
+  {
+    "id": "changing_plans",
+    "title": "更改计划与推迟会议",
+    "emoji": "⏳",
+    "description": "当突发急事或天气变化时，学会礼貌取消或推迟行程。",
+    "roleA": "合伙人 Lisa",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "cancel",
+        "ipa": "/ˈkænsl/",
+        "meaning": "取消"
+      },
+      {
+        "word": "postpone",
+        "ipa": "/poʊˈspoʊn/",
+        "meaning": "推迟"
+      },
+      {
+        "word": "schedule",
+        "ipa": "/ˈskedʒuːl/",
+        "meaning": "日程"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Can we postpone the meeting?",
+        "ipa": "/kæn wiː poʊˈspoʊn ðə ˈmiːɪŋ/",
+        "zh": "我们能推迟会议吗？"
+      },
+      {
+        "en": "Let us reschedule our appointment.",
+        "ipa": "/let ˈʌs ˌriːˈskedʒuːl ˈaʊər əˈpɔɪntmənt/",
+        "zh": "我们重新安排预约吧。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Lisa",
+        "avatar": "👩‍💻",
+        "en": "Are we still meeting at two o'clock today?",
+        "ipa": "/ɑːr wiː stɪl ˈmiːɪŋ æt tuː əˈklɑːk təˈdeɪ/",
+        "zh": "我们今天两点钟照常开会吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Something urgent came up. Can we postpone it to tomorrow?",
+        "ipa": "/ˈsʌmθɪŋ ˈɜːrdʒənt keɪm ʌp kæn wiː poʊˈspoʊn ɪt tuː təˈmɑːroʊ/",
+        "zh": "我遇到了急事。能把会议推迟到明天吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Can we meet at two o'clock?",
+        "npcIpa": "/kæn wiː miːt æt tuː əˈklɑːk/",
+        "npcZh": "我们两点钟能见面吗？",
+        "options": [
+          {
+            "en": "I am busy. Can we postpone it?",
+            "zh": "我很忙，能推迟吗？",
+            "isBest": true,
+            "feedbackZh": "非常符合临时变更计划的商务场景！"
+          },
+          {
+            "en": "I love you.",
+            "zh": "我爱你。",
+            "isBest": false,
+            "feedbackZh": "用在这里不太合适哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Can we postpone the meeting to ",
+      "templateAfter": "?",
+      "zhBefore": "我们可以把会议推迟到",
+      "options": [
+        {
+          "en": "tomorrow morning",
+          "zh": "明天早上"
+        },
+        {
+          "en": "next Monday",
+          "zh": "下周一"
+        },
+        {
+          "en": "this afternoon",
+          "zh": "今天下午"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dietary_preferences",
+    "title": "饮食偏好与过敏忌口",
+    "emoji": "🥗",
+    "description": "在餐厅清楚告知素食需求或坚果花生过敏原，吃得安心。",
+    "roleA": "餐厅服务员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "allergy",
+        "ipa": "/ˈælərdʒi/",
+        "meaning": "过敏"
+      },
+      {
+        "word": "vegetarian",
+        "ipa": "/ˌvedʒəˈteriən/",
+        "meaning": "素食者"
+      },
+      {
+        "word": "nuts",
+        "ipa": "/nʌts/",
+        "meaning": "坚果"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "I am a vegetarian.",
+        "ipa": "/aɪ əm ə ˌvedʒəˈteriən/",
+        "zh": "我是素食主义者。"
+      },
+      {
+        "en": "I have a food allergy to nuts.",
+        "ipa": "/aɪ hæv ə fuːd ˈælərdʒi tuː nʌts/",
+        "zh": "我对坚果过敏。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "服务员",
+        "avatar": "🧑‍🍳",
+        "en": "Does anyone have any food allergies at the table?",
+        "ipa": "/dʌz ˈeniwʌn hæv ˈeni fuːd ˈælərdʒiz æt ðə ˈteɪbl/",
+        "zh": "请问桌上有人有食物过敏吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Yes, I am a vegetarian and I have a food allergy to nuts.",
+        "ipa": "/jes aɪ əm ə ˌvedʒəˈteriən ænd aɪ hæv ə fuːd ˈælərdʒi tuː nʌts/",
+        "zh": "有的，我是素食者，而且我对坚果过敏。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Does this dish contain peanuts?",
+        "npcIpa": "/dʌz ðɪs dɪʃ kənˈteɪn ˈpiːnʌts/",
+        "npcZh": "这道菜含有花生吗？",
+        "options": [
+          {
+            "en": "Please check, I have a food allergy to nuts.",
+            "zh": "请核对一下，我对坚果过敏。",
+            "isBest": true,
+            "feedbackZh": "保护自身健康的极其重要表达！"
+          },
+          {
+            "en": "I want two tickets.",
+            "zh": "我要两张票。",
+            "isBest": false,
+            "feedbackZh": "这里是餐厅点餐问过敏哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I have a food allergy to ",
+      "templateAfter": ".",
+      "zhBefore": "我对",
+      "options": [
+        {
+          "en": "peanuts",
+          "zh": "花生"
+        },
+        {
+          "en": "seafood",
+          "zh": "海鲜"
+        },
+        {
+          "en": "dairy",
+          "zh": "奶制品"
+        }
+      ]
+    }
+  },
+  {
+    "id": "product_issue",
+    "title": "商品破损与退款换货",
+    "emoji": "🛍️",
+    "description": "网购或商场买到损坏商品时，学会礼貌申请退款或换货。",
+    "roleA": "客服人员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "broken",
+        "ipa": "/ˈbroʊkən/",
+        "meaning": "损坏的"
+      },
+      {
+        "word": "refund",
+        "ipa": "/ˈriːfʌnd/",
+        "meaning": "退款"
+      },
+      {
+        "word": "exchange",
+        "ipa": "/ɪksˈtʃeɪndʒ/",
+        "meaning": "更换"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "This item is broken.",
+        "ipa": "/ðɪs ˈaɪtəm ɪz ˈbroʊkən/",
+        "zh": "这件商品坏了。"
+      },
+      {
+        "en": "Can I get a refund or exchange?",
+        "ipa": "/kæn aɪ get ə ˈriːfʌnd ɔːr ɪksˈtʃeɪndʒ/",
+        "zh": "我可以退款还是换货？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "客服",
+        "avatar": "👩‍💼",
+        "en": "Hello! How can I assist you with your order today?",
+        "ipa": "/həˈloʊ haʊ kən aɪ əˈsɪst juː wɪð jʊr ˈɔːrdər təˈdeɪ/",
+        "zh": "您好！今天有什么我可以帮您的订单？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "This item arrived broken. Can I get a full refund?",
+        "ipa": "/ðɪs ˈaɪtəm əˈraɪvd ˈbroʊkən kæn aɪ get ə fʊl ˈriːfʌnd/",
+        "zh": "这件商品送来时是坏的。我可以全额退款吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "What seems to be the problem with the product?",
+        "npcIpa": "/wʌt siːmz tuː biː ðə ˈprɑːbləm wɪð ðə ˈprɑːdʌkt/",
+        "npcZh": "请问产品有什么问题吗？",
+        "options": [
+          {
+            "en": "It is broken, I want a refund.",
+            "zh": "它坏了，我想退款。",
+            "isBest": true,
+            "feedbackZh": "直接点出问题并提出诉求，简洁有力！"
+          },
+          {
+            "en": "The weather is sunny.",
+            "zh": "天气很晴朗。",
+            "isBest": false,
+            "feedbackZh": "答非所问哦！"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "This item is broken. Can I get a ",
+      "templateAfter": "?",
+      "zhBefore": "商品坏了，我可以",
+      "options": [
+        {
+          "en": "refund",
+          "zh": "退款"
+        },
+        {
+          "en": "replacement",
+          "zh": "换新"
+        }
+      ]
+    }
+  },
+  {
+    "id": "number_verification",
+    "title": "金额、电话与地址核对",
+    "emoji": "🔢",
+    "description": "结账、留电话或寄快递时，准确核对数字、金额与地址。",
+    "roleA": "前台工作人员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "total",
+        "ipa": "/ˈtoʊtl/",
+        "meaning": "总数"
+      },
+      {
+        "word": "address",
+        "ipa": "/ˈædres/",
+        "meaning": "地址"
+      },
+      {
+        "word": "number",
+        "ipa": "/ˈnʌmbər/",
+        "meaning": "号码"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "What is the total price?",
+        "ipa": "/wʌt ɪz ðə ˈtoʊtl praɪs/",
+        "zh": "总价格是多少？"
+      },
+      {
+        "en": "Could you double check the address?",
+        "ipa": "/kʊd juː ˈdʌbl tʃek ði ˈædres/",
+        "zh": "能仔细核对地址吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "前台",
+        "avatar": "🧑‍💼",
+        "en": "Your room is confirmed. Please verify your phone number.",
+        "ipa": "/jʊr ruːm ɪz kənˈfɜːrmd pliːz ˈverɪfaɪ jʊr foʊn ˈnʌmbər/",
+        "zh": "您的房间已确认。请核对您的电话号码。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Sure, my number is 555-0192. What is the total price?",
+        "ipa": "/ʃʊr maɪ ˈnʌmbər ɪz wʌt ɪz ðə ˈtoʊtl praɪs/",
+        "zh": "好的，我的号码是 555-0192。总价格是多少？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Please check your delivery address.",
+        "npcIpa": "/pliːz tʃek jʊr dɪˈlɪvəri ˈædres/",
+        "npcZh": "请核对您的收货地址。",
+        "options": [
+          {
+            "en": "Everything is correct. Thank you!",
+            "zh": "一切都对。谢谢你！",
+            "isBest": true,
+            "feedbackZh": "核对无误后的标准礼貌回复！"
+          },
+          {
+            "en": "I want to sleep.",
+            "zh": "我想睡觉。",
+            "isBest": false,
+            "feedbackZh": "这里是在核对快递地址哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "My phone number is ",
+      "templateAfter": ".",
+      "zhBefore": "我的电话号码是",
+      "options": [
+        {
+          "en": "555-0192",
+          "zh": "555-0192"
+        },
+        {
+          "en": "138-0013-8000",
+          "zh": "138-0013-8000"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pharmacy_health",
+    "title": "药店买药与描述症状",
+    "emoji": "💊",
+    "description": "感冒、发烧、咳嗽或头痛时，学会向药剂师准确描述症状并询问用法。",
+    "roleA": "药剂师",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "fever",
+        "ipa": "/ˈfiːvər/",
+        "meaning": "发烧"
+      },
+      {
+        "word": "cough",
+        "ipa": "/kɔːf/",
+        "meaning": "咳嗽"
+      },
+      {
+        "word": "headache",
+        "ipa": "/ˈhedeɪk/",
+        "meaning": "头痛"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Do you have anything for a cough?",
+        "ipa": "/duː juː hæv ˈeniθɪŋ fɔːr ə kɔːf/",
+        "zh": "请问有治咳嗽的药吗？"
+      },
+      {
+        "en": "How often should I take this?",
+        "ipa": "/haʊ ˈɔːfn ʃʊd aɪ teɪk ðɪs/",
+        "zh": "这个药我应该多久吃一次？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "药剂师",
+        "avatar": "🧑‍⚕️",
+        "en": "Hello! What symptoms are you having today?",
+        "ipa": "/həˈloʊ wʌt ˈsɪmptəmz ɑːr juː ˈhævɪŋ təˈdeɪ/",
+        "zh": "您好！您今天有什么症状呢？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "I have a slight fever and a bad headache. Do you have anything for it?",
+        "ipa": "/aɪ hæv ə slaɪt ˈfiːvər ænd ə bæd ˈhedeɪk duː juː hæv ˈeniθɪŋ fɔːr ɪt/",
+        "zh": "我有点低烧，而且头痛得厉害。有对症的药吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Are you allergic to any medicine?",
+        "npcIpa": "/ɑːr juː əˈlɜːrdʒɪk tuː ˈeni ˈmedɪsn/",
+        "npcZh": "您对任何药物过敏吗？",
+        "options": [
+          {
+            "en": "No, I have no allergies. How often should I take it?",
+            "zh": "没有过敏。请问这个药多久吃一次？",
+            "isBest": true,
+            "feedbackZh": "清晰又实用，主动确认了过敏情况与服药频率！"
+          },
+          {
+            "en": "Yes, I like coffee.",
+            "zh": "是的，我喜欢咖啡。",
+            "isBest": false,
+            "feedbackZh": "对方问的是药物过敏情况哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Do you have anything for a ",
+      "templateAfter": "?",
+      "zhBefore": "请问有治……的药吗？",
+      "options": [
+        {
+          "en": "cough",
+          "zh": "咳嗽"
+        },
+        {
+          "en": "headache",
+          "zh": "头痛"
+        },
+        {
+          "en": "slight fever",
+          "zh": "低烧"
+        }
+      ]
+    }
+  },
+  {
+    "id": "renting_repair",
+    "title": "租房沟通与设施报修",
+    "emoji": "🏠",
+    "description": "询问房租水电、反映电梯故障或家电损坏并礼貌预约维修。",
+    "roleA": "房东 / 物业",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "rent",
+        "ipa": "/rent/",
+        "meaning": "租金"
+      },
+      {
+        "word": "elevator",
+        "ipa": "/ˈelɪveɪtər/",
+        "meaning": "电梯"
+      },
+      {
+        "word": "repair",
+        "ipa": "/rɪˈper/",
+        "meaning": "修理"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "The air conditioner is not working.",
+        "ipa": "/ði er kənˈdɪʃənər ɪz nɑːt ˈwɜːrkɪŋ/",
+        "zh": "空调不工作了。"
+      },
+      {
+        "en": "When can someone come to repair it?",
+        "ipa": "/wen kæn ˈsʌmwʌn kʌm tuː rɪˈper ɪt/",
+        "zh": "什么时候能有人来修呢？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "物业",
+        "avatar": "🧑‍🔧",
+        "en": "Good morning! How can I help you with your apartment?",
+        "ipa": "/ɡʊd ˈmɔːrnɪŋ haʊ kæn aɪ help juː wɪð jʊr əˈpɑːrtmənt/",
+        "zh": "早上好！关于您的公寓有什么可以帮您？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Hi, the elevator on floor five is out of order, and my sink needs repair.",
+        "ipa": "/haɪ ði ˈelɪveɪtər ɑːn flɔːr faɪv ɪz aʊt əv ˈɔːrdər ænd maɪ sɪŋk niːdz rɪˈper/",
+        "zh": "你好，五楼的电梯停运了，而且我的洗手池需要维修。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Can the repair worker visit tomorrow at 10 AM?",
+        "npcIpa": "/kæn ðə rɪˈper ˈwɜːrkər ˈvɪzɪt təˈmɑːroʊ æt ten eɪ em/",
+        "npcZh": "维修师傅明天上午十点过来可以吗？",
+        "options": [
+          {
+            "en": "Yes, I will be home tomorrow morning. Thank you!",
+            "zh": "可以，我明天早上在家。谢谢！",
+            "isBest": true,
+            "feedbackZh": "确认时间简洁礼貌！"
+          },
+          {
+            "en": "I am allergic to nuts.",
+            "zh": "我对坚果过敏。",
+            "isBest": false,
+            "feedbackZh": "这里是在确认上门维修时间哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "The ",
+      "templateAfter": " is not working.",
+      "zhBefore": "……坏了/不工作了。",
+      "options": [
+        {
+          "en": "elevator",
+          "zh": "电梯"
+        },
+        {
+          "en": "Wi-Fi",
+          "zh": "无线网络"
+        },
+        {
+          "en": "heating",
+          "zh": "暖气"
+        }
+      ]
+    }
+  },
+  {
+    "id": "making_appointment",
+    "title": "预约时间与电话确认",
+    "emoji": "📅",
+    "description": "预约牙医、剪发或线下办事时，学会说清想要的时间并礼貌改期。",
+    "roleA": "接待员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "appointment",
+        "ipa": "/əˈpɔɪntmənt/",
+        "meaning": "预约"
+      },
+      {
+        "word": "available",
+        "ipa": "/əˈveɪləbl/",
+        "meaning": "有空的"
+      },
+      {
+        "word": "confirm",
+        "ipa": "/kənˈfɜːrm/",
+        "meaning": "确认"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "I would like to make an appointment.",
+        "ipa": "/aɪ wʊd laɪk tuː meɪk ən əˈpɔɪntmənt/",
+        "zh": "我想预约一下。"
+      },
+      {
+        "en": "Do you have anything available this Friday?",
+        "ipa": "/duː juː hæv ˈeniθɪŋ əˈveɪləbl ðɪs ˈfraɪdeɪ/",
+        "zh": "本周五还有空位吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "接待员",
+        "avatar": "💁",
+        "en": "Sunny Dental Clinic, how may I help you?",
+        "ipa": "/ˈsʌni ˈdentl ˈklɪnɪk haʊ meɪ aɪ help juː/",
+        "zh": "阳光牙科诊所，请问有什么可以帮您？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Hi, I would like to make an appointment for a check-up this week.",
+        "ipa": "/haɪ aɪ wʊd laɪk tuː meɪk ən əˈpɔɪntmənt fɔːr ə tʃek ʌp ðɪs wiːk/",
+        "zh": "你好，我想预约本周做一次检查。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "We have an opening on Thursday at 2:30 PM. Does that work for you?",
+        "npcIpa": "/wiː hæv ən ˈoʊpənɪŋ ɑːn ˈθɜːrzdeɪ æt tuː ˈθɜːrti piː em dʌz ðæt wɜːrk fɔːr juː/",
+        "npcZh": "我们周四下午两点半有空档。这个时间方便吗？",
+        "options": [
+          {
+            "en": "Yes, Thursday at 2:30 PM works great for me!",
+            "zh": "可以，周四下午两点半很合适！",
+            "isBest": true,
+            "feedbackZh": "用 works for me 确认时间非常地道！"
+          },
+          {
+            "en": "Check, please.",
+            "zh": "请买单。",
+            "isBest": false,
+            "feedbackZh": "这句是餐厅结账时说的哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I would like to make an appointment for ",
+      "templateAfter": ".",
+      "zhBefore": "我想预约……",
+      "options": [
+        {
+          "en": "a haircut",
+          "zh": "剪头发"
+        },
+        {
+          "en": "a check-up",
+          "zh": "检查身体"
+        },
+        {
+          "en": "tomorrow afternoon",
+          "zh": "明天下午"
+        }
+      ]
+    }
+  },
+  {
+    "id": "job_interview",
+    "title": "英文面试自我介绍入门",
+    "emoji": "💼",
+    "description": "用简洁自信的短句介绍经历、优势与学习能力，轻松应对基础英文面试。",
+    "roleA": "面试官",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "interview",
+        "ipa": "/ˈɪntərvjuː/",
+        "meaning": "面试"
+      },
+      {
+        "word": "teamwork",
+        "ipa": "/ˈtiːmwɜːrk/",
+        "meaning": "团队合作"
+      },
+      {
+        "word": "improve",
+        "ipa": "/ɪmˈpruːv/",
+        "meaning": "提升"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Thank you for having me today.",
+        "ipa": "/θæŋk juː fɔːr ˈhævɪŋ miː təˈdeɪ/",
+        "zh": "谢谢今天给我这次面试机会。"
+      },
+      {
+        "en": "I enjoy working with a team.",
+        "ipa": "/aɪ ɪnˈdʒɔɪ ˈwɜːrkɪŋ wɪð ə tiːm/",
+        "zh": "我喜欢团队协作。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "面试官",
+        "avatar": "👔",
+        "en": "Welcome! Could you tell me a little bit about yourself?",
+        "ipa": "/ˈwelkəm kʊd juː tel miː ə ˈlɪtl bɪt əˈbaʊt jərˈself/",
+        "zh": "欢迎！能简单介绍一下你自己吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Thank you for having me! I am a fast learner and I enjoy solving problems with a team.",
+        "ipa": "/θæŋk juː fɔːr ˈhævɪŋ miː aɪ æm ə fæst ˈlɜːrnər ænd aɪ ɪnˈdʒɔɪ ˈsɑːlvɪŋ ˈprɑːbləmz wɪð ə tiːm/",
+        "zh": "谢谢邀请！我学习很快，也很喜欢和团队一起解决问题。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Do you have any questions for us?",
+        "npcIpa": "/duː juː hæv ˈeni ˈkwestʃənz fɔːr ʌs/",
+        "npcZh": "你有什么问题想问我们吗？",
+        "options": [
+          {
+            "en": "Yes, what does a normal day look like in this role?",
+            "zh": "有的，这个岗位平时的一天大概是怎么样的？",
+            "isBest": true,
+            "feedbackZh": "非常专业且真诚的面试反问！"
+          },
+          {
+            "en": "Where is the bathroom?",
+            "zh": "洗手间在哪里？",
+            "isBest": false,
+            "feedbackZh": "正式反问环节建议问岗位职责或团队协作方式。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I am good at ",
+      "templateAfter": ".",
+      "zhBefore": "我擅长……",
+      "options": [
+        {
+          "en": "teamwork",
+          "zh": "团队合作"
+        },
+        {
+          "en": "solving problems",
+          "zh": "解决问题"
+        },
+        {
+          "en": "learning new tools",
+          "zh": "学习新工具"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bank_account",
+    "title": "银行办卡与换汇",
+    "emoji": "🏦",
+    "description": "学会在银行办理开户、查询余额、兑换外币和挂失银行卡。",
+    "roleA": "银行柜员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "account",
+        "ipa": "/əˈkaʊnt/",
+        "meaning": "账户"
+      },
+      {
+        "word": "currency",
+        "ipa": "/ˈkɜːrənsi/",
+        "meaning": "货币"
+      },
+      {
+        "word": "balance",
+        "ipa": "/ˈbæləns/",
+        "meaning": "余额"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "I would like to exchange some currency.",
+        "ipa": "/aɪ wʊd laɪk tuː ɪksˈtʃeɪndʒ sʌm ˈkɜːrənsi/",
+        "zh": "我想兑换一些外币。"
+      },
+      {
+        "en": "What is the exchange rate today?",
+        "ipa": "/wʌt ɪz ði ɪksˈtʃeɪndʒ reɪt təˈdeɪ/",
+        "zh": "今天的汇率是多少？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "柜员",
+        "avatar": "🧑‍💼",
+        "en": "Good afternoon! How can I help you today?",
+        "ipa": "/ɡʊd ˌæftərˈnuːn haʊ kæn aɪ help juː təˈdeɪ/",
+        "zh": "下午好！今天有什么可以帮您？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Hi, I would like to open a basic bank account. What documents do I need?",
+        "ipa": "/haɪ aɪ wʊd laɪk tuː ˈoʊpən ə ˈbeɪsɪk bæŋk əˈkaʊnt wʌt ˈdɑːkjəmənts duː aɪ niːd/",
+        "zh": "你好，我想开一个基础银行账户，需要什么证件？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Please bring your passport and proof of address.",
+        "npcIpa": "/pliːz brɪŋ jʊr ˈpæspɔːrt ænd pruːf əv ˈædres/",
+        "npcZh": "请带上您的护照和住址证明。",
+        "options": [
+          {
+            "en": "Got it! Is there a monthly fee for this account?",
+            "zh": "明白了！这个账户有月费吗？",
+            "isBest": true,
+            "feedbackZh": "实用又细心的追问，避免隐藏费用！"
+          },
+          {
+            "en": "Two lattes, please.",
+            "zh": "请给我两杯拿铁。",
+            "isBest": false,
+            "feedbackZh": "这里是在银行办业务哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I would like to ",
+      "templateAfter": ".",
+      "zhBefore": "我想要……",
+      "options": [
+        {
+          "en": "check my balance",
+          "zh": "查询余额"
+        },
+        {
+          "en": "exchange some cash",
+          "zh": "兑换一些现金"
+        },
+        {
+          "en": "open an account",
+          "zh": "开设账户"
+        }
+      ]
+    }
+  },
+  {
+    "id": "post_office",
+    "title": "邮局寄包裹与查物流",
+    "emoji": "📦",
+    "description": "轻松搞定国际邮寄、选配送速度、询问运费和填写地址。",
+    "roleA": "邮局工作人员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "package",
+        "ipa": "/ˈpækɪdʒ/",
+        "meaning": "包裹"
+      },
+      {
+        "word": "shipping",
+        "ipa": "/ˈʃɪpɪŋ/",
+        "meaning": "运费 / 配送"
+      },
+      {
+        "word": "address",
+        "ipa": "/ˈædres/",
+        "meaning": "地址"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "I would like to send this package to China.",
+        "ipa": "/aɪ wʊd laɪk tuː send ðɪs ˈpækɪdʒ tuː ˈtʃaɪnə/",
+        "zh": "我想把这个包裹寄到中国。"
+      },
+      {
+        "en": "How long will delivery take?",
+        "ipa": "/haʊ lɔːŋ wɪl dɪˈlɪvəri teɪk/",
+        "zh": "大概需要几天寄到？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "工作人员",
+        "avatar": "📮",
+        "en": "Would you like standard or express shipping?",
+        "ipa": "/wʊd juː laɪk ˈstændərd ɔːr ɪkˈspres ˈʃɪpɪŋ/",
+        "zh": "您要寄标准快递还是加急快递？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "How much is standard shipping, and does it come with tracking?",
+        "ipa": "/haʊ mʌtʃ ɪz ˈstændərd ˈʃɪpɪŋ ænd dʌz ɪt kʌm wɪð ˈtrækɪŋ/",
+        "zh": "标准快递多少钱，包含物流追踪吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Standard shipping is twenty dollars and takes about seven days.",
+        "npcIpa": "/ˈstændərd ˈʃɪpɪŋ ɪz ˈtwenti ˈdɑːlərz ænd teɪks əˈbaʊt ˈsevən deɪz/",
+        "npcZh": "标准快递二十美元，大概需要七天。",
+        "options": [
+          {
+            "en": "That works for me. Could I get a receipt with the tracking number?",
+            "zh": "这个挺合适的，能给我带追踪单号的小票吗？",
+            "isBest": true,
+            "feedbackZh": "太地道了！寄包裹一定要保留 tracking number！"
+          },
+          {
+            "en": "Less ice, please.",
+            "zh": "请少冰。",
+            "isBest": false,
+            "feedbackZh": "这句是点饮料用的哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Does this package include ",
+      "templateAfter": "?",
+      "zhBefore": "这个包裹包含……吗？",
+      "options": [
+        {
+          "en": "a tracking number",
+          "zh": "物流单号"
+        },
+        {
+          "en": "shipping insurance",
+          "zh": "运输保险"
+        },
+        {
+          "en": "express delivery",
+          "zh": "加急配送"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hair_salon",
+    "title": "理发店描述发型",
+    "emoji": "💇",
+    "description": "不再怕理发翻车！用简单词说清“只修一点点”、“剪短两厘米”。",
+    "roleA": "理发师",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "trim",
+        "ipa": "/trɪm/",
+        "meaning": "略微修剪"
+      },
+      {
+        "word": "shorter",
+        "ipa": "/ˈʃɔːrtər/",
+        "meaning": "更短一点"
+      },
+      {
+        "word": "wash",
+        "ipa": "/wɑːʃ/",
+        "meaning": "洗头"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Just a little trim, please.",
+        "ipa": "/dʒʌst ə ˈlɪtl trɪm pliːz/",
+        "zh": "请稍微修剪一点点就好。"
+      },
+      {
+        "en": "Please keep the length mostly the same.",
+        "ipa": "/pliːz kiːp ðə leŋθ ˈmoʊstli ðə seɪm/",
+        "zh": "请尽量保持原来的长度。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "理发师",
+        "avatar": "✂️",
+        "en": "What are we doing with your hair today?",
+        "ipa": "/wʌt ɑːr wiː ˈduːɪŋ wɪð jʊr her təˈdeɪ/",
+        "zh": "今天想怎么剪头发呢？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Just a light trim, please—about two centimeters shorter. Here is a reference photo.",
+        "ipa": "/dʒʌst ə laɪt trɪm pliːz əˈbaʊt tuː ˈsentɪmiːtərz ˈʃɔːrtər hɪr ɪz ə ˈrefərəns ˈfoʊtoʊ/",
+        "zh": "稍微修一下就好，剪短大概两厘米。这是参考图。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "How does the length look in the mirror?",
+        "npcIpa": "/haʊ dʌz ðə leŋθ lʊk ɪn ðə ˈmɪrər/",
+        "npcZh": "照镜子看看这个长度怎么样？",
+        "options": [
+          {
+            "en": "It looks great! Thank you so much.",
+            "zh": "看起来太棒了！非常感谢！",
+            "isBest": true,
+            "feedbackZh": "礼貌大方又自然！"
+          },
+          {
+            "en": "Where is Gate 12?",
+            "zh": "12 号登机口在哪里？",
+            "isBest": false,
+            "feedbackZh": "理发师在问发型长度哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Could you make it a little ",
+      "templateAfter": "?",
+      "zhBefore": "能剪得……一点吗？",
+      "options": [
+        {
+          "en": "shorter on the sides",
+          "zh": "两边更短"
+        },
+        {
+          "en": "lighter in the front",
+          "zh": "前面更轻薄"
+        },
+        {
+          "en": "tidier around the neck",
+          "zh": "脖子后面更利落"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gym_fitness",
+    "title": "健身房办理与请教器械",
+    "emoji": "🏋️",
+    "description": "轻松询问体验课、储物柜位置和健身房月卡收费。",
+    "roleA": "健身房前台",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "locker",
+        "ipa": "/ˈlɑːkər/",
+        "meaning": "储物柜"
+      },
+      {
+        "word": "exercise",
+        "ipa": "/ˈeksərsaɪz/",
+        "meaning": "锻炼"
+      },
+      {
+        "word": "stretch",
+        "ipa": "/stretʃ/",
+        "meaning": "拉伸"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Do you offer a one-day pass?",
+        "ipa": "/duː juː ˈɔːfər ə wʌn deɪ pæs/",
+        "zh": "你们提供单日体验卡吗？"
+      },
+      {
+        "en": "Are towels provided in the locker room?",
+        "ipa": "/ɑːr ˈtaʊəlz prəˈvaɪdɪd ɪn ðə ˈlɑːkər ruːm/",
+        "zh": "更衣室提供毛巾吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "前台",
+        "avatar": "🤸",
+        "en": "Welcome to FitZone! Are you a member?",
+        "ipa": "/ˈwelkəm tuː fɪtzoʊn ɑːr juː ə ˈmembər/",
+        "zh": "欢迎来到活力健身！请问您是会员吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Not yet—do you have a trial pass or a monthly plan?",
+        "ipa": "/nɑːt jet duː juː hæv ə ˈtraɪəl pæs ɔːr ə ˈmʌnθli plæn/",
+        "zh": "还不是——请问有体验卡或月卡方案吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Yes! Your first trial class is free if you sign up online.",
+        "npcIpa": "/jes jʊr fɜːrst ˈtraɪəl klæs ɪz friː ɪf juː saɪn ʌp ˈɑːnlaɪn/",
+        "npcZh": "有的！如果您在线预约，第一节体验课免费。",
+        "options": [
+          {
+            "en": "Awesome, I will sign up right now. Where are the lockers?",
+            "zh": "太好了，我现在就约。储物柜在哪里？",
+            "isBest": true,
+            "feedbackZh": "衔接流畅，顺便问到了核心实用信息！"
+          },
+          {
+            "en": "Can I return these shoes?",
+            "zh": "我能退这双鞋吗？",
+            "isBest": false,
+            "feedbackZh": "那是商店退货句子哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Where can I find the ",
+      "templateAfter": "?",
+      "zhBefore": "我在哪里可以找到……？",
+      "options": [
+        {
+          "en": "stretching area",
+          "zh": "拉伸区"
+        },
+        {
+          "en": "water fountain",
+          "zh": "饮水机"
+        },
+        {
+          "en": "locker room",
+          "zh": "更衣室"
+        }
+      ]
+    }
+  },
+  {
+    "id": "car_rental",
+    "title": "租车柜台取车与保险",
+    "emoji": "🚗",
+    "description": "自驾旅行必备：核对车辆划痕、加油规则和保险条款。",
+    "roleA": "租车专员",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "insurance",
+        "ipa": "/ɪnˈʃʊrəns/",
+        "meaning": "保险"
+      },
+      {
+        "word": "deposit",
+        "ipa": "/dɪˈpɑːzɪt/",
+        "meaning": "押金"
+      },
+      {
+        "word": "highway",
+        "ipa": "/ˈhaɪweɪ/",
+        "meaning": "高速"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Should I return the car with a full tank?",
+        "ipa": "/ʃʊd aɪ rɪˈtɜːrn ðə kɑːr wɪð ə fʊl tæŋk/",
+        "zh": "还车时需要加满油吗？"
+      },
+      {
+        "en": "Does this price include full insurance?",
+        "ipa": "/dʌz ðɪs praɪs ɪnˈkluːd fʊl ɪnˈʃʊrəns/",
+        "zh": "这个价格包含全险吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "专员",
+        "avatar": "🗝️",
+        "en": "Here are your keys. Please return the car by 5 PM on Sunday.",
+        "ipa": "/hɪr ɑːr jʊr kiːz pliːz rɪˈtɜːrn ðə kɑːr baɪ faɪv piː em ɑːn ˈsʌndeɪ/",
+        "zh": "这是您的车钥匙，请在周日下午五点前还车。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Thank you. Should I take photos of the car before driving off?",
+        "ipa": "/θæŋk juː ʃʊd aɪ teɪk ˈfoʊtoʊz əv ðə kɑːr bɪˈfɔːr ˈdraɪvɪŋ ɔːf/",
+        "zh": "谢谢。开车离开前我应该先拍几张车身照片吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Yes, good habit! And please bring it back with a full tank of gas.",
+        "npcIpa": "/jes ɡʊd ˈhæbɪt ænd pliːz brɪŋ ɪt bæk wɪð ə fʊl tæŋk əv ɡæs/",
+        "npcZh": "是的，好习惯！还车时请加满油。",
+        "options": [
+          {
+            "en": "Understood. Is there a gas station near the airport?",
+            "zh": "明白了，机场附近有加油站吗？",
+            "isBest": true,
+            "feedbackZh": "太靠谱了，提前问清楚免得还车赶时间！"
+          },
+          {
+            "en": "I have a slight fever.",
+            "zh": "我有点低烧。",
+            "isBest": false,
+            "feedbackZh": "这是看病表达哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Does the rental include ",
+      "templateAfter": "?",
+      "zhBefore": "租车费用包含……吗？",
+      "options": [
+        {
+          "en": "full insurance",
+          "zh": "全险"
+        },
+        {
+          "en": "an extra driver",
+          "zh": "额外驾驶员"
+        },
+        {
+          "en": "free cancellation",
+          "zh": "免费取消"
+        }
+      ]
+    }
+  },
+  {
+    "id": "coffee_shop_chat",
+    "title": "咖啡馆拼桌与轻社交",
+    "emoji": "☕",
+    "description": "练习询问空位、借插座充电，以及轻松自然的英式/美式破冰闲聊。",
+    "roleA": "咖啡馆邻桌",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "seat",
+        "ipa": "/siːt/",
+        "meaning": "座位"
+      },
+      {
+        "word": "charger",
+        "ipa": "/ˈtʃɑːrdʒər/",
+        "meaning": "充电器"
+      },
+      {
+        "word": "signal",
+        "ipa": "/ˈsɪɡnəl/",
+        "meaning": "信号"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Excuse me, is this seat taken?",
+        "ipa": "/ɪkˈskjuːz miː ɪz ðɪs siːt ˈteɪkən/",
+        "zh": "打扰一下，这个座位有人吗？"
+      },
+      {
+        "en": "Mind watching my laptop for a minute?",
+        "ipa": "/maɪnd ˈwɑːtʃɪŋ maɪ ˈlæptɑːp fɔːr ə ˈmɪnɪt/",
+        "zh": "介意帮我看一分钟电脑吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "邻桌",
+        "avatar": "🧑‍💻",
+        "en": "No, not at all—go right ahead!",
+        "ipa": "/noʊ nɑːt æt ɔːl ɡoʊ raɪt əˈhed/",
+        "zh": "没人坐，请便！"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Thanks a lot! By the way, is there a power outlet near here?",
+        "ipa": "/θæŋks ə lɑːt baɪ ðə weɪ ɪz ðer ə ˈpaʊər ˈaʊtlet nɪr hɪr/",
+        "zh": "多谢！顺便问一下，这附近有电源插座吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Yes, there is one right under the window ledge!",
+        "npcIpa": "/jes ðer ɪz wʌn raɪt ˈʌndər ðə ˈwɪndoʊ ledʒ/",
+        "npcZh": "有的，就在窗台下面！",
+        "options": [
+          {
+            "en": "Found it—you are a lifesaver, thanks!",
+            "zh": "找到了——你真是救星，太感谢了！",
+            "isBest": true,
+            "feedbackZh": "you are a lifesaver 超地道温暖！"
+          },
+          {
+            "en": "I am allergic to nuts.",
+            "zh": "我对坚果过敏。",
+            "isBest": false,
+            "feedbackZh": "这句是点餐忌口表达哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Excuse me, could I ",
+      "templateAfter": "?",
+      "zhBefore": "打扰一下，我可以……吗？",
+      "options": [
+        {
+          "en": "sit right here",
+          "zh": "坐这里"
+        },
+        {
+          "en": "use this outlet",
+          "zh": "用一下这个插座"
+        },
+        {
+          "en": "borrow a napkin",
+          "zh": "借一张纸巾"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inkjet_site_survey",
+    "title": "喷码机海外安装前现场勘察",
+    "emoji": "🏭",
+    "description": "和海外工厂电工与车间主管确认电压、接地、支架固定位置、喷距间隙及安全规范。",
+    "roleA": "工厂主管 Mark",
+    "roleB": "现场工程师（你）",
+    "coreWords": [
+      {
+        "word": "voltage",
+        "ipa": "/ˈvoʊltɪdʒ/",
+        "meaning": "电压"
+      },
+      {
+        "word": "grounding",
+        "ipa": "/ˈɡraʊndɪŋ/",
+        "meaning": "接地"
+      },
+      {
+        "word": "clearance",
+        "ipa": "/ˈklɪrəns/",
+        "meaning": "喷距间隙"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Let us confirm the power voltage before turning it on.",
+        "ipa": "/let ʌs kənˈfɜːrm ðə ˈpaʊər ˈvoʊltɪdʒ bɪˈfɔːr ˈtɜːrnɪŋ ɪt ɑːn/",
+        "zh": "通电前我们先确认一下电源电压。"
+      },
+      {
+        "en": "Is this power line properly grounded?",
+        "ipa": "/ɪz ðɪs ˈpaʊər laɪn ˈprɑːpərli ˈɡraʊndɪd/",
+        "zh": "这条供电线路有可靠接地吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Mark",
+        "avatar": "👷",
+        "en": "Welcome to our plant! The line stops for twenty minutes at noon. Feel free to inspect the mounting area.",
+        "ipa": "/ˈwelkəm tuː ˈaʊər plænt ðə laɪn stɑːps fɔːr ˈtwenti ˈmɪnɪts æt nuːn fiːl friː tuː ɪnˈspekt ðə ˈmaʊntɪŋ ˈeriə/",
+        "zh": "欢迎来到我们工厂！中午产线会停二十分钟，你可以看看安装位置。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Thank you! First, could you confirm whether this outlet is 220V single phase and properly grounded?",
+        "ipa": "/θæŋk juː fɜːrst kʊd juː kənˈfɜːrm ˈweðər ðɪs ˈaʊtlet ɪz tuː ˈtwenti viː ˈsɪŋɡl feɪz ænd ˈprɑːpərli ˈɡraʊndɪd/",
+        "zh": "谢谢！首先能确认一下这个插座是单相 220V 且可靠接地吗？"
+      },
+      {
+        "speaker": "A",
+        "name": "Mark",
+        "avatar": "👷",
+        "en": "Yes, our electrician checked it yesterday. Where would you like to bolt the floor stand?",
+        "ipa": "/jes ˈaʊər ɪˌlekˈtrɪʃn tʃekt ɪt ˈjestərdeɪ wer wʊd juː laɪk tuː boʊlt ðə flɔːr stænd/",
+        "zh": "是的，我们电工昨天刚测过。你想把落地支架固定在哪儿？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Right beside this conveyor rail—please leave a 5 mm clearance and keep signal wires away from power cables.",
+        "ipa": "/raɪt bɪˈsaɪd ðɪs kənˈveɪər reɪl pliːz liːv ə faɪv ˈmɪlɪmiːtər ˈklɪrəns ænd kiːp ˈsɪɡnəl ˈwaɪərz əˈweɪ frəm ˈpaʊər ˈkeɪblz/",
+        "zh": "就在这条输送带导轨旁——留 5 毫米间隙，信号线和强电线分开走。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Can we plug in the printer right now to test?",
+        "npcIpa": "/kæn wiː plʌɡ ɪn ðə ˈprɪntər raɪt naʊ tuː test/",
+        "npcZh": "我们现在能直接插电测机器吗？",
+        "options": [
+          {
+            "en": "Please wait a moment—let us verify the voltage and grounding first.",
+            "zh": "请稍等——我们先核实一下电压和接地再通电。",
+            "isBest": true,
+            "feedbackZh": "太专业安全了！国外通电前务必先测电压接地！"
+          },
+          {
+            "en": "Table for two, please.",
+            "zh": "请给我一张两人桌。",
+            "isBest": false,
+            "feedbackZh": "那是餐厅领位句子哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Please confirm the ",
+      "templateAfter": " before power on.",
+      "zhBefore": "通电前请先确认……",
+      "options": [
+        {
+          "en": "power voltage",
+          "zh": "电源电压"
+        },
+        {
+          "en": "grounding wire",
+          "zh": "接地线"
+        },
+        {
+          "en": "cable connections",
+          "zh": "线缆连接"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inkjet_commissioning",
+    "title": "喷码机通电调试与打码测试",
+    "emoji": "🖨️",
+    "description": "练习充墨排气、光电触发测试、编码器校准、日期格式确认、延迟微调与扫码附着力测试。",
+    "roleA": "品控经理 Elena",
+    "roleB": "现场工程师（你）",
+    "coreWords": [
+      {
+        "word": "encoder",
+        "ipa": "/ɪnˈkoʊdər/",
+        "meaning": "编码器"
+      },
+      {
+        "word": "alignment",
+        "ipa": "/əˈlaɪnmənt/",
+        "meaning": "对准/对齐"
+      },
+      {
+        "word": "adhesion",
+        "ipa": "/ədˈhiːʒn/",
+        "meaning": "附着力"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Could you confirm the exact date format you need?",
+        "ipa": "/kʊd juː kənˈfɜːrm ði ɪɡˈzækt deɪt ˈfɔːrmæt juː niːd/",
+        "zh": "能确认一下你们要求的确切日期格式吗？"
+      },
+      {
+        "en": "Please do a rub test to check ink adhesion.",
+        "ipa": "/pliːz duː ə rʌb test tuː tʃek ɪŋk ədˈhiːʒn/",
+        "zh": "请做一下摩擦测试检查墨水附着力。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Elena",
+        "avatar": "👩‍🔬",
+        "en": "Pressure looks steady now. Should we print the expiry date in DD/MM/YYYY format?",
+        "ipa": "/ˈpreʃər lʊks ˈstedi naʊ ʃʊd wiː prɪnt ði ɪkˈspaɪəri deɪt ɪn deɪ mʌnθ jɪr ˈfɔːrmæt/",
+        "zh": "压力现在看起来很稳了。我们要用日/月/年格式喷有效期吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Yes, let us verify that format first. Then wave your hand across the sensor to test the trigger.",
+        "ipa": "/jes let ʌs ˈverɪfaɪ ðæt ˈfɔːrmæt fɜːrst ðen weɪv jʊr hænd əˈkrɔːs ðə ˈsensər tuː test ðə ˈtrɪɡər/",
+        "zh": "对，我们先确认格式。然后在传感器前挥手测一下触发信号。"
+      },
+      {
+        "speaker": "A",
+        "name": "Elena",
+        "avatar": "👩‍🔬",
+        "en": "The green light blinked! Oh, the first sample print looks slightly too far left.",
+        "ipa": "/ðə ɡriːn laɪt blɪŋkt oʊ ðə fɜːrst ˈsæmpl prɪnt lʊks ˈslaɪtli tuː fɑːr left/",
+        "zh": "绿灯闪了！咦，第一个样品喷码稍微偏左了一点。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Easy fix—let us add 15 milliseconds of delay, run ten bottles, and scan the barcode.",
+        "ipa": "/ˈiːzi fɪks let ʌs æd ˌfɪfˈtiːn ˈmɪlɪsekəndz əv dɪˈleɪ rʌn ten ˈbɑːtlz ænd skæn ðə ˈbɑːrkoʊd/",
+        "zh": "好解决——把延迟加 15 毫秒，再跑十个瓶子并用扫码枪扫条码测试。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "The code sits dead center now! How do we make sure the ink will not rub off?",
+        "npcIpa": "/ðə koʊd sɪts ded ˈsentər naʊ haʊ duː wiː meɪk ʃʊr ði ɪŋk wɪl nɑːt rʌb ɔːf/",
+        "npcZh": "喷码现在正好居中了！怎么确认墨水不会蹭掉呢？",
+        "options": [
+          {
+            "en": "Wait ten seconds and do a quick rub test—no smudge means good adhesion!",
+            "zh": "等十秒做个快速摩擦测试——不蹭花就说明附着力好！",
+            "isBest": true,
+            "feedbackZh": "现场最直观的验收方式，既专业又令人放心！"
+          },
+          {
+            "en": "Let us call an ambulance.",
+            "zh": "我们叫救护车吧。",
+            "isBest": false,
+            "feedbackZh": "这和喷码测试无关哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "The print is slightly too ",
+      "templateAfter": "—let us adjust the delay.",
+      "zhBefore": "喷码位置稍微太……了，我们调一下延迟。",
+      "options": [
+        {
+          "en": "far to the left",
+          "zh": "偏左"
+        },
+        {
+          "en": "far to the right",
+          "zh": "偏右"
+        },
+        {
+          "en": "close to the edge",
+          "zh": "靠近边缘"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inkjet_troubleshooting",
+    "title": "产线故障排查与墨路维护",
+    "emoji": "🔧",
+    "description": "快速定位喷嘴堵塞、报警代码、文字倒置、接头松动、黏度偏高与漏墨应急停机。",
+    "roleA": "夜班领班 Carlos",
+    "roleB": "售后工程师（你）",
+    "coreWords": [
+      {
+        "word": "clogged",
+        "ipa": "/klɑːɡd/",
+        "meaning": "堵塞的"
+      },
+      {
+        "word": "viscosity",
+        "ipa": "/vɪˈskɑːsəti/",
+        "meaning": "黏度"
+      },
+      {
+        "word": "alarm",
+        "ipa": "/əˈlɑːrm/",
+        "meaning": "报警"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Could you take a clear photo of the alarm code?",
+        "ipa": "/kʊd juː teɪk ə klɪr ˈfoʊtoʊ əv ði əˈlɑːrm koʊd/",
+        "zh": "能把报警代码清晰拍张照发我吗？"
+      },
+      {
+        "en": "Try reseating the sensor cable and watch the light.",
+        "ipa": "/traɪ riːˈsiːtɪŋ ðə ˈsensər ˈkeɪbl ænd wɑːtʃ ðə laɪt/",
+        "zh": "试试把传感器线重新拔插牢固看灯亮不亮。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Carlos",
+        "avatar": "🧑‍🔧",
+        "en": "Line two stopped! The letters look broken and there is a red warning on screen.",
+        "ipa": "/laɪn tuː stɑːpt ðə ˈletərz lʊk ˈbroʊkən ænd ðer ɪz ə red ˈwɔːrnɪŋ ɑːn skriːn/",
+        "zh": "二号线停了！字迹断墨了，屏幕上有红色警告。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Do not reset it yet—please take a clear photo of the alarm code and check the makeup bottle.",
+        "ipa": "/duː nɑːt ˈriːset ɪt jet pliːz teɪk ə klɪr ˈfoʊtoʊ əv ði əˈlɑːrm koʊd ænd tʃek ðə ˈmeɪkʌp ˈbɑːtl/",
+        "zh": "先别复位——麻烦拍张清晰的报警代码照片，再看看稀释液瓶子。"
+      },
+      {
+        "speaker": "A",
+        "name": "Carlos",
+        "avatar": "🧑‍🔧",
+        "en": "Alarm E204 says high viscosity, and the nozzle tip has dried ink on it.",
+        "ipa": "/əˈlɑːrm iː tuː oʊ fɔːr sez haɪ vɪˈskɑːsəti ænd ðə ˈnɑːzl tɪp hæz draɪd ɪŋk ɑːn ɪt/",
+        "zh": "报警 E204 提示黏度过高，喷嘴前端还有干墨。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Got it! Add a fresh makeup bottle, gently flush the nozzle with solvent, and observe for ten minutes.",
+        "ipa": "/ɡɑːt ɪt æd ə freʃ ˈmeɪkʌp ˈbɑːtl ˈdʒentli flʌʃ ðə ˈnɑːzl wɪð ˈsɑːlvənt ænd əbˈzɜːrv fɔːr ten ˈmɪnɪts/",
+        "zh": "明白了！换上新稀释液，用溶剂轻轻冲洗喷嘴，复机观察十分钟。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Oh! And there is a small ink drip under the bottom tube fitting.",
+        "npcIpa": "/oʊ ænd ðer ɪz ə smɔːl ɪŋk drɪp ˈʌndər ðə ˈbɑːtəm tuːb ˈfɪtɪŋ/",
+        "npcZh": "哦！还有底部管接头下面在轻微滴墨。",
+        "options": [
+          {
+            "en": "Shut the power off right away and place an absorb pad under the leak.",
+            "zh": "立刻断电停机，在漏点下面放上吸液垫！",
+            "isBest": true,
+            "feedbackZh": "安全第一！处理漏液的标准应急反应。"
+          },
+          {
+            "en": "Speed up the conveyor belt.",
+            "zh": "把传送带加速吧。",
+            "isBest": false,
+            "feedbackZh": "漏墨时必须先停机断电排除隐患！"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "It might be ",
+      "templateAfter": "—let us check that first.",
+      "zhBefore": "可能是……，我们先检查这个。",
+      "options": [
+        {
+          "en": "a clogged nozzle",
+          "zh": "喷嘴堵塞"
+        },
+        {
+          "en": "a loose sensor connector",
+          "zh": "传感器接头松了"
+        },
+        {
+          "en": "high ink viscosity",
+          "zh": "墨水黏度偏高"
+        }
+      ]
+    }
+  },
+  {
+    "id": "inkjet_operator_training",
+    "title": "海外工厂操作员培训与验收",
+    "emoji": "🎓",
+    "description": "带外国操作员从零学会戴 PPE、编辑有效期模板、自动清洗关机、复述考核及签字验收移交。",
+    "roleA": "新操作员 Priya",
+    "roleB": "培训工程师（你）",
+    "coreWords": [
+      {
+        "word": "operator",
+        "ipa": "/ˈɑːpəreɪtər/",
+        "meaning": "操作员"
+      },
+      {
+        "word": "shutdown",
+        "ipa": "/ˈʃʌtdaʊn/",
+        "meaning": "关机流程"
+      },
+      {
+        "word": "handover",
+        "ipa": "/ˈhændoʊvər/",
+        "meaning": "验收移交"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Today I will show you, then you try it yourself.",
+        "ipa": "/təˈdeɪ aɪ wɪl ʃoʊ juː ðen juː traɪ ɪt jərˈself/",
+        "zh": "今天我先演示一遍，然后大家亲自上手试一下。"
+      },
+      {
+        "en": "Run the auto-clean cycle before daily shutdown.",
+        "ipa": "/rʌn ði ˈɔːtoʊ kliːn ˈsaɪkl bɪˈfɔːr ˈdeɪli ˈʃʌtdaʊn/",
+        "zh": "每天关机前请执行自动清洗流程。"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "Priya",
+        "avatar": "👩‍🏭",
+        "en": "Good morning! We are ready for the printer training.",
+        "ipa": "/ɡʊd ˈmɔːrnɪŋ wiː ɑːr ˈredi fɔːr ðə ˈprɪntər ˈtreɪnɪŋ/",
+        "zh": "早上好！我们准备好参加喷码机培训了。"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Welcome! Safety first—always wear gloves and goggles when changing cartridges. I will show you once, then you try.",
+        "ipa": "/ˈwelkəm ˈseɪfti fɜːrst ˈɔːlweɪz wer ɡlʌvz ænd ˈɡɑːɡlz wen ˈtʃeɪndʒɪŋ ˈkɑːrtrɪdʒɪz aɪ wɪl ʃoʊ juː wʌns ðen juː traɪ/",
+        "zh": "欢迎！安全第一——换墨盒务必戴手套和护目镜。我先演示一遍，然后大家上手。"
+      },
+      {
+        "speaker": "A",
+        "name": "Priya",
+        "avatar": "👩‍🏭",
+        "en": "Can I turn off the main wall switch right after work?",
+        "ipa": "/kæn aɪ tɜːrn ɔːf ðə meɪn wɔːl swɪtʃ raɪt ˈæftər wɜːrk/",
+        "zh": "下班后我能直接关掉墙上的总电闸吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Never cut power directly! Tap \"Auto-Clean Shutdown\" and wait until the ready light turns off.",
+        "ipa": "/ˈnevər kʌt ˈpaʊər dəˈrektli tæp ˈɔːtoʊ kliːn ˈʃʌtdaʊn ænd weɪt ənˈtɪl ðə ˈredi laɪt tɜːrnz ɔːf/",
+        "zh": "千万不能直接断电！点“自动清洗关机”，等指示灯灭掉后再离开。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Great, I tried creating a template and running shutdown. Anything else?",
+        "npcIpa": "/ɡreɪt aɪ traɪd kriˈeɪtɪŋ ə ˈtemplət ænd ˈrʌnɪŋ ˈʃʌtdaʊn ˈeniθɪŋ els/",
+        "npcZh": "太好了，我试了新建模板和关机清洗，还有别的吗？",
+        "options": [
+          {
+            "en": "Awesome job! Now walk me through the steps once, then let us sign the handover report.",
+            "zh": "做得超棒！再给我复述一遍步骤，然后我们签验收交接单。",
+            "isBest": true,
+            "feedbackZh": "用 teach-back 复述确认掌握程度，再顺利闭环签单！"
+          },
+          {
+            "en": "I forgot my passport at home.",
+            "zh": "我把护照忘在家里了。",
+            "isBest": false,
+            "feedbackZh": "这和验收培训流程无关哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Always ",
+      "templateAfter": " before daily shutdown.",
+      "zhBefore": "每天关机前务必……",
+      "options": [
+        {
+          "en": "run the auto-clean cycle",
+          "zh": "执行自动清洗流程"
+        },
+        {
+          "en": "wipe the printhead gently",
+          "zh": "轻擦喷头表面"
+        },
+        {
+          "en": "save your message template",
+          "zh": "保存当前信息模板"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hotel_business_support",
+    "title": "出差酒店报销发票与转接头",
+    "emoji": "🧾",
+    "description": "海外出差高频需求：向酒店前台借电源转换器、打印公司抬头报销发票、约早班去工厂的车。",
+    "roleA": "酒店前台",
+    "roleB": "出差工程师（你）",
+    "coreWords": [
+      {
+        "word": "invoice",
+        "ipa": "/ˈɪnvɔɪs/",
+        "meaning": "报销发票"
+      },
+      {
+        "word": "adapter",
+        "ipa": "/əˈdæptər/",
+        "meaning": "转换插头"
+      },
+      {
+        "word": "pickup",
+        "ipa": "/ˈpɪkʌp/",
+        "meaning": "接送"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "Could I get an invoice with our company name?",
+        "ipa": "/kʊd aɪ ɡet ən ˈɪnvɔɪs wɪð ˈaʊər ˈkʌmpəni neɪm/",
+        "zh": "能开一张带公司抬头的发票吗？"
+      },
+      {
+        "en": "Could you call a taxi for seven tomorrow morning?",
+        "ipa": "/kʊd juː kɔːl ə ˈtæksi fɔːr ˈsevən təˈmɑːroʊ ˈmɔːrnɪŋ/",
+        "zh": "能帮我约一辆明早七点的出租车吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "前台",
+        "avatar": "🛎️",
+        "en": "Good evening! Is everything comfortable with your stay?",
+        "ipa": "/ɡʊd ˈiːvnɪŋ ɪz ˈevriθɪŋ ˈkʌmftəbl wɪð jʊr steɪ/",
+        "zh": "晚上好！您住得还舒心吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🌟",
+        "en": "Very nice, thanks! Could I borrow a plug adapter and book a taxi to the industrial park at 7 AM?",
+        "ipa": "/ˈveri naɪs θæŋks kʊd aɪ ˈbɑːroʊ ə plʌɡ əˈdæptər ænd bʊk ə ˈtæksi tuː ði ɪnˈdʌstriəl pɑːrk æt ˈsevən eɪ em/",
+        "zh": "非常好，谢谢！能借个电源转换器并约辆明早七点去工业园的出租车吗？"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Certainly! Would you like your check-out receipt emailed as a PDF?",
+        "npcIpa": "/ˈsɜːrtnli wʊd juː laɪk jʊr tʃek aʊt rɪˈsiːt ˈiːmeɪld æz ə piː diː ef/",
+        "npcZh": "当然！您需要把退房账单 PDF 发到邮箱吗？",
+        "options": [
+          {
+            "en": "Yes, please include our company name for expense reimbursement.",
+            "zh": "好的，请加上我们公司抬头方便报销。",
+            "isBest": true,
+            "feedbackZh": "太清晰了，出差财务报销一步到位！"
+          },
+          {
+            "en": "My phone battery is green.",
+            "zh": "我的手机电池是绿色的。",
+            "isBest": false,
+            "feedbackZh": "答非所问哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "Could I get ",
+      "templateAfter": " for my business trip?",
+      "zhBefore": "我出差能要一份……吗？",
+      "options": [
+        {
+          "en": "an itemized invoice",
+          "zh": "带明细的发票"
+        },
+        {
+          "en": "a travel plug adapter",
+          "zh": "旅行转换插头"
+        },
+        {
+          "en": "a 7 AM wake-up call",
+          "zh": "明早七点的叫醒服务"
+        }
+      ]
+    }
+  },
+  {
+    "id": "factory_safety_checkin",
+    "title": "海外工厂门岗登记与访客通行",
+    "emoji": "🛂",
+    "description": "顺利通过国外工厂安保门岗：说明来访目的、登记对接人、领访客证与 PPE 装备。",
+    "roleA": "工厂保安",
+    "roleB": "你",
+    "coreWords": [
+      {
+        "word": "permission",
+        "ipa": "/pərˈmɪʃn/",
+        "meaning": "许可"
+      },
+      {
+        "word": "goggles",
+        "ipa": "/ˈɡɑːɡlz/",
+        "meaning": "护目镜"
+      },
+      {
+        "word": "badge",
+        "ipa": "/bædʒ/",
+        "meaning": "通行胸卡"
+      }
+    ],
+    "corePhrases": [
+      {
+        "en": "I have an appointment with the plant manager.",
+        "ipa": "/aɪ hæv ən əˈpɔɪntmənt wɪð ðə plænt ˈmænɪdʒər/",
+        "zh": "我和工厂经理约好了。"
+      },
+      {
+        "en": "Is photography allowed in this zone?",
+        "ipa": "/ɪz fəˈtɑːɡrəfi əˈlaʊd ɪn ðɪs zoʊn/",
+        "zh": "这个区域允许拍照吗？"
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "A",
+        "name": "保安",
+        "avatar": "👮",
+        "en": "Hello! Please sign in here. Who are you visiting today?",
+        "ipa": "/həˈloʊ pliːz saɪn ɪn hɪr huː ɑːr juː ˈvɪzɪtɪŋ təˈdeɪ/",
+        "zh": "您好！请在这里登记。您今天来找谁？"
+      },
+      {
+        "speaker": "B",
+        "name": "你",
+        "avatar": "🛠️",
+        "en": "Hi, I am here to install the inkjet printer for Mr. Mark. Here is my passport and invitation.",
+        "ipa": "/haɪ aɪ æm hɪr tuː ɪnˈstɔːl ði ˈɪŋkdʒet ˈprɪntər fɔːr ˈmɪstər mɑːrk hɪr ɪz maɪ ˈpæspɔːrt ænd ˌɪnvɪˈteɪʃn/",
+        "zh": "您好，我来给马克先生安装喷码机的。这是我的护照和邀请函。"
+      }
+    ],
+    "interactiveTurns": [
+      {
+        "npcLine": "Please wear your visitor badge at all times and leave lighters outside.",
+        "npcIpa": "/pliːz wer jʊr ˈvɪzɪtər bædʒ æt ɔːl taɪmz ænd liːv ˈlaɪtərz ˌaʊtˈsaɪd/",
+        "npcZh": "请全程佩戴访客证，打火机请留在门外。",
+        "options": [
+          {
+            "en": "Understood! Where should I put on my safety goggles and vest?",
+            "zh": "明白！我应该在哪里穿戴护目镜和反光背心？",
+            "isBest": true,
+            "feedbackZh": "配合安全管理又显职业素养！"
+          },
+          {
+            "en": "One iced coffee, please.",
+            "zh": "请给我一杯冰咖啡。",
+            "isBest": false,
+            "feedbackZh": "门岗登记时别说点单句哦。"
+          }
+        ]
+      }
+    ],
+    "patternReplacer": {
+      "templateBefore": "I am here for ",
+      "templateAfter": ".",
+      "zhBefore": "我今天来这里是为了……",
+      "options": [
+        {
+          "en": "equipment installation",
+          "zh": "设备安装"
+        },
+        {
+          "en": "on-site commissioning",
+          "zh": "现场联机调试"
+        },
+        {
+          "en": "operator training",
+          "zh": "操作员培训"
+        }
+      ]
+    }
+  }
+]

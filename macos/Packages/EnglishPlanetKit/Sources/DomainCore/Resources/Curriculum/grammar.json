@@ -1,0 +1,4245 @@
+[
+  {
+    "id": "be-verb",
+    "title": "be 动词：am / is / are",
+    "subtitle": "英语最核心的“是”与状态连接词",
+    "oneLineZh": "根据主语是谁来选搭档：我用 am，你/复数用 are，单个他她它用 is。",
+    "formula": "主语 + am / is / are + 名词或形容词",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / She / They",
+        "role": "subject"
+      },
+      {
+        "label": "be动词",
+        "text": "am / is / are",
+        "role": "verb"
+      },
+      {
+        "label": "表语",
+        "text": "happy / a student",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "点击积木组合主语和心情，观察 be 动词如何自动匹配：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我"
+          },
+          {
+            "text": "You",
+            "zh": "你/你们"
+          },
+          {
+            "text": "She",
+            "zh": "她"
+          },
+          {
+            "text": "We",
+            "zh": "我们"
+          }
+        ]
+      },
+      {
+        "label": "选择状态",
+        "options": [
+          {
+            "text": "happy",
+            "zh": "开心"
+          },
+          {
+            "text": "ready",
+            "zh": "准备好了"
+          },
+          {
+            "text": "from China",
+            "zh": "来自中国"
+          },
+          {
+            "text": "hungry",
+            "zh": "饿了"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am a beginner.",
+        "zh": "我是零基础初学者。"
+      },
+      {
+        "en": "She is very kind.",
+        "zh": "她非常友善。"
+      },
+      {
+        "en": "They are my friends.",
+        "zh": "他们是我的朋友。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I happy today. / You is nice.",
+      "right": "I am happy today. / You are nice.",
+      "reasonZh": "中文可以说“我开心”，但英语形容词前必须加 be 动词；you 永远配 are。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确的 be 动词：",
+        "sentenceWithBlank": "My sister ___ a teacher.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "answer": "is",
+        "explanationZh": "My sister 是单个的“她”，所以用 is。"
+      },
+      {
+        "type": "build",
+        "promptZh": "把积木拼成“我们很开心”：",
+        "wordBank": [
+          "are",
+          "happy.",
+          "We"
+        ],
+        "answer": "We are happy.",
+        "explanationZh": "主语 We 配 are，再接形容词 happy。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "找出并选择正确改法：",
+        "wrongSentence": "I is from Shanghai.",
+        "options": [
+          "I am from Shanghai.",
+          "I are from Shanghai.",
+          "Me is from Shanghai."
+        ],
+        "answer": "I am from Shanghai.",
+        "explanationZh": "第一人称 I 只能搭配 am。"
+      }
+    ]
+  },
+  {
+    "id": "a-an",
+    "title": "不定冠词：a / an",
+    "subtitle": "表示“一个”的小帽子",
+    "oneLineZh": "可数名词单数前面常要戴帽子：辅音音素开头用 a，元音音素 (a/e/i/o/u 读音) 开头用 an。",
+    "formula": "a / an + 单数可数名词",
+    "blocks": [
+      {
+        "label": "冠词",
+        "text": "a / an",
+        "role": "modifier"
+      },
+      {
+        "label": "单数名词",
+        "text": "book / apple",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "点选名词，看看它需要戴 a 还是 an 的小帽子：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择前缀动词",
+        "options": [
+          {
+            "text": "I have",
+            "zh": "我有"
+          },
+          {
+            "text": "I want",
+            "zh": "我想要"
+          },
+          {
+            "text": "This is",
+            "zh": "这是"
+          }
+        ]
+      },
+      {
+        "label": "选择物品",
+        "options": [
+          {
+            "text": "apple",
+            "zh": "苹果"
+          },
+          {
+            "text": "cup",
+            "zh": "杯子"
+          },
+          {
+            "text": "egg",
+            "zh": "鸡蛋"
+          },
+          {
+            "text": "umbrella",
+            "zh": "雨伞"
+          },
+          {
+            "text": "pen",
+            "zh": "钢笔"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I want a coffee, please.",
+        "zh": "请给我一杯咖啡。"
+      },
+      {
+        "en": "She eats an orange.",
+        "zh": "她吃了一个橙子。"
+      },
+      {
+        "en": "He is an English teacher.",
+        "zh": "他是一名英语老师。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I have a apple.",
+      "right": "I have an apple.",
+      "reasonZh": "apple 以元音音素 /æ/ 开头，用 an 读起来更连贯顺口。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确的冠词：",
+        "sentenceWithBlank": "Take ___ umbrella with you.",
+        "options": [
+          "a",
+          "an"
+        ],
+        "answer": "an",
+        "explanationZh": "umbrella 发音 /ʌmˈbrelə/，元音开头用 an。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我需要一个苹果”：",
+        "wordBank": [
+          "an",
+          "need",
+          "apple.",
+          "I"
+        ],
+        "answer": "I need an apple.",
+        "explanationZh": "主语 I + 动词 need + 冠词 an + apple。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "找出并选择正确改法：",
+        "wrongSentence": "She is eating a orange.",
+        "options": [
+          "She is eating an orange.",
+          "She is eating orange.",
+          "She are eating an orange."
+        ],
+        "answer": "She is eating an orange.",
+        "explanationZh": "orange 以元音音素 /ɔː/ 开头，前面要用 an。"
+      }
+    ]
+  },
+  {
+    "id": "plural-nouns",
+    "title": "名词单复数",
+    "subtitle": "一个以上记得加 -s 或 -es",
+    "oneLineZh": "表示两个或更多时，大多数名词词尾加 -s，以 s/x/ch/sh 结尾加 -es。",
+    "formula": "two / many + 名词 + s / es",
+    "blocks": [
+      {
+        "label": "数量词",
+        "text": "two / three / many",
+        "role": "modifier"
+      },
+      {
+        "label": "复数名词",
+        "text": "apples / boxes",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换数量，看看名词尾巴怎么变：",
+    "interactiveDemoSlots": [
+      {
+        "label": "数量",
+        "options": [
+          {
+            "text": "one",
+            "zh": "1 个"
+          },
+          {
+            "text": "two",
+            "zh": "2 个"
+          },
+          {
+            "text": "three",
+            "zh": "3 个"
+          }
+        ]
+      },
+      {
+        "label": "事物",
+        "options": [
+          {
+            "text": "book",
+            "zh": "书"
+          },
+          {
+            "text": "apple",
+            "zh": "苹果"
+          },
+          {
+            "text": "box",
+            "zh": "盒子"
+          },
+          {
+            "text": "bus",
+            "zh": "公交车"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I have two brothers.",
+        "zh": "我有两个兄弟。"
+      },
+      {
+        "en": "There are three boxes here.",
+        "zh": "这里有三个盒子。"
+      },
+      {
+        "en": "I like red apples.",
+        "zh": "我喜欢红苹果。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I have two friend.",
+      "right": "I have two friends.",
+      "reasonZh": "中文“两个朋友”词不变，英语超过 1 个时名词必须加复数 -s。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确复数形式：",
+        "sentenceWithBlank": "I bought three ___ yesterday.",
+        "options": [
+          "book",
+          "books",
+          "bookes"
+        ],
+        "answer": "books",
+        "explanationZh": "book 直接在词尾加 -s。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "选出正确改法：",
+        "wrongSentence": "There are two bus at the stop.",
+        "options": [
+          "There are two buses at the stop.",
+          "There is two bus at the stop."
+        ],
+        "answer": "There are two buses at the stop.",
+        "explanationZh": "bus 以 s 结尾，复数要加 -es 变成 buses。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我有两个姐妹”：",
+        "wordBank": [
+          "sisters.",
+          "have",
+          "I",
+          "two"
+        ],
+        "answer": "I have two sisters.",
+        "explanationZh": "two 后面表示两个以上，sister 要加 -s。"
+      }
+    ]
+  },
+  {
+    "id": "pronouns",
+    "title": "人称代词",
+    "subtitle": "我你他她它，主格与宾格不混淆",
+    "oneLineZh": "动作发出者放句首用主格 (I, he, she)，放在动词/介词后用宾格 (me, him, her)。",
+    "formula": "主格 (I/He/She) + 动词 + 宾格 (me/him/her)",
+    "blocks": [
+      {
+        "label": "主格",
+        "text": "I / She / They",
+        "role": "subject"
+      },
+      {
+        "label": "动词",
+        "text": "help / know / like",
+        "role": "verb"
+      },
+      {
+        "label": "宾格",
+        "text": "me / him / them",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "选择“谁”帮助“谁”，体会主格与宾格位置：",
+    "interactiveDemoSlots": [
+      {
+        "label": "主语(发出者)",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我"
+          },
+          {
+            "text": "He",
+            "zh": "他"
+          },
+          {
+            "text": "She",
+            "zh": "她"
+          },
+          {
+            "text": "They",
+            "zh": "他们"
+          }
+        ]
+      },
+      {
+        "label": "宾语(接收者)",
+        "options": [
+          {
+            "text": "me",
+            "zh": "我"
+          },
+          {
+            "text": "you",
+            "zh": "你"
+          },
+          {
+            "text": "him",
+            "zh": "他"
+          },
+          {
+            "text": "her",
+            "zh": "她"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Can you help me?",
+        "zh": "你能帮我吗？"
+      },
+      {
+        "en": "He knows her very well.",
+        "zh": "他很了解她。"
+      },
+      {
+        "en": "We often call them.",
+        "zh": "我们经常给他们打电话。"
+      }
+    ],
+    "mistake": {
+      "wrong": "Please call I tomorrow.",
+      "right": "Please call me tomorrow.",
+      "reasonZh": "call 是动词，动词后面必须用宾格 me，不能用 I。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确的代词：",
+        "sentenceWithBlank": "My friend likes ___ very much.",
+        "options": [
+          "she",
+          "her"
+        ],
+        "answer": "her",
+        "explanationZh": "放在动词 likes 后面作宾语，要用宾格 her。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“他经常帮我”：",
+        "wordBank": [
+          "helps",
+          "often",
+          "He",
+          "me."
+        ],
+        "answer": "He often helps me.",
+        "explanationZh": "主格 He 在句首，宾格 me 在动词 helps 后。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "找出并改正错误句子：",
+        "wrongSentence": "Please send the email to he.",
+        "options": [
+          "Please send the email to him.",
+          "Please send the email to his.",
+          "Please send the email to she."
+        ],
+        "answer": "Please send the email to him.",
+        "explanationZh": "介词 to 后面要接宾格 him，不能用主格 he。"
+      }
+    ]
+  },
+  {
+    "id": "demonstratives",
+    "title": "指示代词：this / that / these / those",
+    "subtitle": "手指一指，远近单复全说清",
+    "oneLineZh": "近处用 this(单) / these(复)，远处用 that(单) / those(复)。",
+    "formula": "This/That is + 单数 | These/Those are + 复数",
+    "blocks": [
+      {
+        "label": "指示词",
+        "text": "This / These",
+        "role": "subject"
+      },
+      {
+        "label": "be动词",
+        "text": "is / are",
+        "role": "verb"
+      },
+      {
+        "label": "物品",
+        "text": "my bag / apples",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "选择距离与数量，生成指代句子：",
+    "interactiveDemoSlots": [
+      {
+        "label": "距离与单复",
+        "options": [
+          {
+            "text": "This",
+            "zh": "这(近·单个)"
+          },
+          {
+            "text": "That",
+            "zh": "那(远·单个)"
+          },
+          {
+            "text": "These",
+            "zh": "这些(近·多个)"
+          },
+          {
+            "text": "Those",
+            "zh": "那些(远·多个)"
+          }
+        ]
+      },
+      {
+        "label": "名词",
+        "options": [
+          {
+            "text": "apple",
+            "zh": "苹果"
+          },
+          {
+            "text": "cup",
+            "zh": "杯子"
+          },
+          {
+            "text": "shoe",
+            "zh": "鞋子"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "This is my phone.",
+        "zh": "这是我的手机。"
+      },
+      {
+        "en": "How much are those shoes?",
+        "zh": "那些鞋子多少钱？"
+      },
+      {
+        "en": "Look at that tall building!",
+        "zh": "看那边那栋高楼！"
+      }
+    ],
+    "mistake": {
+      "wrong": "These apple is sweet.",
+      "right": "These apples are sweet.",
+      "reasonZh": "these 是复数“这些”，名词和 be 动词都要跟着变成复数。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "指着远处的两只猫，应该说：",
+        "sentenceWithBlank": "___ are cute cats.",
+        "options": [
+          "This",
+          "That",
+          "These",
+          "Those"
+        ],
+        "answer": "Those",
+        "explanationZh": "远处 + 复数 cats，使用 Those。"
+      },
+      {
+        "type": "build",
+        "promptZh": "指着手里拿着的苹果拼出“这些苹果很甜”：",
+        "wordBank": [
+          "sweet.",
+          "apples",
+          "These",
+          "are"
+        ],
+        "answer": "These apples are sweet.",
+        "explanationZh": "近处复数用 These，搭配复数名词 apples 和 are。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "选出正确改法：",
+        "wrongSentence": "How much is these shoes?",
+        "options": [
+          "How much are these shoes?",
+          "How much is this shoes?",
+          "How much are that shoes?"
+        ],
+        "answer": "How much are these shoes?",
+        "explanationZh": "shoes 是复数，前面用 these 时动词也要用 are。"
+      }
+    ]
+  },
+  {
+    "id": "present-simple",
+    "title": "一般现在时",
+    "subtitle": "表达日常习惯、喜好和事实",
+    "oneLineZh": "说每天的习惯或客观事实；注意主语是 he/she/it 时，动词末尾要加 -s！",
+    "formula": "主语 + 动词原形（第三人称单数加 -s）",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / She",
+        "role": "subject"
+      },
+      {
+        "label": "习惯动词",
+        "text": "drink / drinks",
+        "role": "verb"
+      },
+      {
+        "label": "内容与时间",
+        "text": "tea every day",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换主语，看看动词尾部的变化：",
+    "interactiveDemoSlots": [
+      {
+        "label": "主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我"
+          },
+          {
+            "text": "We",
+            "zh": "我们"
+          },
+          {
+            "text": "He",
+            "zh": "他"
+          },
+          {
+            "text": "She",
+            "zh": "她"
+          }
+        ]
+      },
+      {
+        "label": "日常动作",
+        "options": [
+          {
+            "text": "work here",
+            "zh": "在这里工作"
+          },
+          {
+            "text": "drink coffee",
+            "zh": "喝咖啡"
+          },
+          {
+            "text": "study English",
+            "zh": "学英语"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I walk to work every morning.",
+        "zh": "我每天早上走路去上班。"
+      },
+      {
+        "en": "She speaks English well.",
+        "zh": "她英语说得很好。"
+      },
+      {
+        "en": "The shop opens at nine.",
+        "zh": "商店九点开门。"
+      }
+    ],
+    "mistake": {
+      "wrong": "He like music.",
+      "right": "He likes music.",
+      "reasonZh": "he/she/it 作主语的一般现在时，动词一定要加 -s。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选出正确动词形式：",
+        "sentenceWithBlank": "Tom ___ coffee every morning.",
+        "options": [
+          "drink",
+          "drinks",
+          "drinking"
+        ],
+        "answer": "drinks",
+        "explanationZh": "Tom 是第三人称单数“他”，习惯动作加 -s。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我每天学英语”：",
+        "wordBank": [
+          "English",
+          "every",
+          "study",
+          "day.",
+          "I"
+        ],
+        "answer": "I study English every day.",
+        "explanationZh": "主语 I + 动词 study + 宾语 English + 时间 every day。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "找出第三人称单数的正确改法：",
+        "wrongSentence": "She live in Beijing.",
+        "options": [
+          "She lives in Beijing.",
+          "She living in Beijing.",
+          "Her lives in Beijing."
+        ],
+        "answer": "She lives in Beijing.",
+        "explanationZh": "一般现在时中，主语 She 是单数第三人称，live 要加 -s。"
+      }
+    ]
+  },
+  {
+    "id": "present-continuous",
+    "title": "现在进行时",
+    "subtitle": "表达“此刻正在做某事”",
+    "oneLineZh": "描述此时此刻正在发生的动作，结构就是 be 动词 + 动词-ing！",
+    "formula": "主语 + am/is/are + 动词-ing",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / He",
+        "role": "subject"
+      },
+      {
+        "label": "be动词",
+        "text": "am / is",
+        "role": "verb"
+      },
+      {
+        "label": "正在做",
+        "text": "eating / waiting",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "组合谁正在做什么：",
+    "interactiveDemoSlots": [
+      {
+        "label": "主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我"
+          },
+          {
+            "text": "She",
+            "zh": "她"
+          },
+          {
+            "text": "They",
+            "zh": "他们"
+          }
+        ]
+      },
+      {
+        "label": "正在进行",
+        "options": [
+          {
+            "text": "learning English",
+            "zh": "学英语"
+          },
+          {
+            "text": "waiting for the bus",
+            "zh": "等公交车"
+          },
+          {
+            "text": "eating lunch",
+            "zh": "吃午饭"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I am listening to you.",
+        "zh": "我正在听你说话。"
+      },
+      {
+        "en": "He is working right now.",
+        "zh": "他现在正在工作。"
+      },
+      {
+        "en": "We are having dinner.",
+        "zh": "我们正在吃晚饭。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I learning English now.",
+      "right": "I am learning English now.",
+      "reasonZh": "千万别漏掉动词-ing 前面的 be 动词 (am/is/are)！"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确表达：",
+        "sentenceWithBlank": "Look! She ___ a book.",
+        "options": [
+          "reading",
+          "is reading",
+          "reads"
+        ],
+        "answer": "is reading",
+        "explanationZh": "Look! 提示此刻正在发生，用 is reading。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我正在等公交车”：",
+        "wordBank": [
+          "for",
+          "am",
+          "waiting",
+          "the",
+          "bus.",
+          "I"
+        ],
+        "answer": "I am waiting for the bus.",
+        "acceptedAnswers": [
+          "I'm waiting for the bus."
+        ],
+        "explanationZh": "I + am + waiting for + 交通工具，表示此时此刻正在等车。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "找出漏掉 be 动词的错误并改正：",
+        "wrongSentence": "They eating lunch now.",
+        "options": [
+          "They are eating lunch now.",
+          "They is eating lunch now.",
+          "They eat lunching now."
+        ],
+        "answer": "They are eating lunch now.",
+        "explanationZh": "现在进行时必须有 be 动词，主语 They 配 are。"
+      }
+    ]
+  },
+  {
+    "id": "modal-can",
+    "title": "情态动词：can（能 / 可以）",
+    "subtitle": "礼貌请求、表达能力的最万能动词",
+    "oneLineZh": "can 超级友好！不管主语是谁都不变形，后面永远接动词原形！",
+    "formula": "主语 + can + 动词原形 | Can you + 动词原形?",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / You / He",
+        "role": "subject"
+      },
+      {
+        "label": "情态词",
+        "text": "can",
+        "role": "verb"
+      },
+      {
+        "label": "原形动词",
+        "text": "help / speak",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "搭配主语和能力，体验 can 的零变形特性：",
+    "interactiveDemoSlots": [
+      {
+        "label": "主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我"
+          },
+          {
+            "text": "She",
+            "zh": "她"
+          },
+          {
+            "text": "We",
+            "zh": "我们"
+          }
+        ]
+      },
+      {
+        "label": "能力动作",
+        "options": [
+          {
+            "text": "speak a little English",
+            "zh": "说一点英语"
+          },
+          {
+            "text": "swim",
+            "zh": "游泳"
+          },
+          {
+            "text": "help you",
+            "zh": "帮助你"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Can you help me?",
+        "zh": "你能帮帮我吗？"
+      },
+      {
+        "en": "I can speak Chinese and a little English.",
+        "zh": "我会说中文和一点英语。"
+      },
+      {
+        "en": "You can sit here.",
+        "zh": "你可以坐在这里。"
+      }
+    ],
+    "mistake": {
+      "wrong": "She cans swim. / Can you to help me?",
+      "right": "She can swim. / Can you help me?",
+      "reasonZh": "can 后不加 s 也不加 to，直接接动词原形。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确句型：",
+        "sentenceWithBlank": "Can you ___ slowly, please?",
+        "options": [
+          "speak",
+          "speaks",
+          "to speak"
+        ],
+        "answer": "speak",
+        "explanationZh": "Can 后面永远接动词原形 speak。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我可以刷卡付款吗？”：",
+        "wordBank": [
+          "by",
+          "pay",
+          "card?",
+          "I",
+          "Can"
+        ],
+        "answer": "Can I pay by card?",
+        "explanationZh": "提问时将 Can 放句首，后面主语 I 加动词原形 pay。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正情态动词搭配错误：",
+        "wrongSentence": "He cans speak English.",
+        "options": [
+          "He can speak English.",
+          "He can speaks English.",
+          "He can to speak English."
+        ],
+        "answer": "He can speak English.",
+        "explanationZh": "can 永远不加 -s，后面的动词也保持原形 speak。"
+      }
+    ]
+  },
+  {
+    "id": "like-want-need",
+    "title": "高频动词：like / love / want / need",
+    "subtitle": "表达喜好、愿望与需求",
+    "oneLineZh": "表达想做某事，用 want to / need to / like to + 动词原形；接物品直接放名词。",
+    "formula": "主语 + like/want/need + 名词 (或 to + 动词)",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I",
+        "role": "subject"
+      },
+      {
+        "label": "核心动词",
+        "text": "like / want / need",
+        "role": "verb"
+      },
+      {
+        "label": "事物或动作",
+        "text": "tea / to rest",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "选择想表达的态度和目标：",
+    "interactiveDemoSlots": [
+      {
+        "label": "表达",
+        "options": [
+          {
+            "text": "like",
+            "zh": "喜欢"
+          },
+          {
+            "text": "love",
+            "zh": "非常喜欢"
+          },
+          {
+            "text": "want",
+            "zh": "想要"
+          },
+          {
+            "text": "need",
+            "zh": "需要"
+          }
+        ]
+      },
+      {
+        "label": "搭配",
+        "options": [
+          {
+            "text": "water",
+            "zh": "水"
+          },
+          {
+            "text": "to practice speaking",
+            "zh": "练习口语"
+          },
+          {
+            "text": "some help",
+            "zh": "一些帮助"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I want to buy this shirt.",
+        "zh": "我想买这件衬衫。"
+      },
+      {
+        "en": "We need some water.",
+        "zh": "我们需要一些水。"
+      },
+      {
+        "en": "I love traveling!",
+        "zh": "我非常喜欢旅行！"
+      }
+    ],
+    "mistake": {
+      "wrong": "I want drink water.",
+      "right": "I want to drink water.",
+      "reasonZh": "want 和动词之间必须加连接小桥 to！"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确句子：",
+        "sentenceWithBlank": "I need ___ a break now.",
+        "options": [
+          "take",
+          "to take",
+          "taking"
+        ],
+        "answer": "to take",
+        "explanationZh": "need 接动作时用 need to + 动词原形。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我想买这件衬衫”：",
+        "wordBank": [
+          "buy",
+          "want",
+          "this",
+          "to",
+          "shirt.",
+          "I"
+        ],
+        "answer": "I want to buy this shirt.",
+        "explanationZh": "表达“想做某事”要用 want to + 动词原形。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "补全中间的连接词 to：",
+        "wrongSentence": "Do you want drink tea?",
+        "options": [
+          "Do you want to drink tea?",
+          "Do you want drinking tea?",
+          "Do you to want drink tea?"
+        ],
+        "answer": "Do you want to drink tea?",
+        "explanationZh": "want 和动词 drink 之间必须加 to。"
+      }
+    ]
+  },
+  {
+    "id": "questions",
+    "title": "疑问句（提问魔法）",
+    "subtitle": "一秒把陈述句变成提问句",
+    "oneLineZh": "有 be 动词或 can 时直接把它移到主语前面；普通实义动词前面请出 Do / Does！",
+    "formula": "(疑问词) + Are/Is/Do/Can + 主语 + ...?",
+    "blocks": [
+      {
+        "label": "提问词",
+        "text": "Where / What / Do / Are",
+        "role": "modifier"
+      },
+      {
+        "label": "主语",
+        "text": "you / it",
+        "role": "subject"
+      },
+      {
+        "label": "其余部分",
+        "text": "live? / ready?",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "点选你想问的问题模块：",
+    "interactiveDemoSlots": [
+      {
+        "label": "疑问句开头",
+        "options": [
+          {
+            "text": "Where is",
+            "zh": "……在哪里？"
+          },
+          {
+            "text": "Do you",
+            "zh": "你……吗？"
+          },
+          {
+            "text": "Can I",
+            "zh": "我可以……吗？"
+          }
+        ]
+      },
+      {
+        "label": "内容",
+        "options": [
+          {
+            "text": "the subway station",
+            "zh": "地铁站"
+          },
+          {
+            "text": "like Chinese food",
+            "zh": "喜欢中餐"
+          },
+          {
+            "text": "pay by card",
+            "zh": "刷卡付款"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Are you hungry?",
+        "zh": "你饿了吗？"
+      },
+      {
+        "en": "Do you live near here?",
+        "zh": "你住在附近吗？"
+      },
+      {
+        "en": "What is your phone number?",
+        "zh": "你的电话号码是多少？"
+      }
+    ],
+    "mistake": {
+      "wrong": "You are ready? / Where the bank is?",
+      "right": "Are you ready? / Where is the bank?",
+      "reasonZh": "正式疑问句要把 be 动词放到主语前面！"
+    },
+    "exercises": [
+      {
+        "type": "build",
+        "promptZh": "把单词拼成“你住在这里吗？”：",
+        "wordBank": [
+          "live",
+          "Do",
+          "here?",
+          "you"
+        ],
+        "answer": "Do you live here?",
+        "explanationZh": "实义动词 live 变疑问句，在句首加助动词 Do。"
+      },
+      {
+        "type": "choice",
+        "promptZh": "问别人“地铁站在哪里”，选出正确开头：",
+        "sentenceWithBlank": "___ the subway station?",
+        "options": [
+          "Where is",
+          "Where are",
+          "What is"
+        ],
+        "answer": "Where is",
+        "explanationZh": "询问单个地点在哪里，用 Where is + 地点？。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "调整语序，选出正确的疑问句：",
+        "wrongSentence": "Where the restroom is?",
+        "options": [
+          "Where is the restroom?",
+          "Where does the restroom is?",
+          "Is where the restroom?"
+        ],
+        "answer": "Where is the restroom?",
+        "explanationZh": "疑问词 Where 后面要把 be 动词 is 提前到主语前面。"
+      }
+    ]
+  },
+  {
+    "id": "negatives",
+    "title": "否定句（说“不”）",
+    "subtitle": "加 not / don’t / doesn’t 礼貌拒绝与澄清",
+    "oneLineZh": "在 am/is/are/can 后面加 not；在普通动词前面加 don’t（单数他她它用 doesn’t）。",
+    "formula": "主语 + am/is/are not | 主语 + don’t/doesn’t + 动词原形",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / She",
+        "role": "subject"
+      },
+      {
+        "label": "否定词",
+        "text": "am not / don’t",
+        "role": "modifier"
+      },
+      {
+        "label": "动作或状态",
+        "text": "understand / tired",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "组合常见否定表达：",
+    "interactiveDemoSlots": [
+      {
+        "label": "主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我"
+          },
+          {
+            "text": "He",
+            "zh": "他"
+          },
+          {
+            "text": "We",
+            "zh": "我们"
+          }
+        ]
+      },
+      {
+        "label": "内容",
+        "options": [
+          {
+            "text": "understand",
+            "zh": "明白"
+          },
+          {
+            "text": "know",
+            "zh": "知道"
+          },
+          {
+            "text": "like spicy food",
+            "zh": "喜欢辣的食物"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I don't understand.",
+        "zh": "我没听懂。"
+      },
+      {
+        "en": "I'm not sure.",
+        "zh": "我不太确定。"
+      },
+      {
+        "en": "She doesn't drink coffee.",
+        "zh": "她不喝咖啡。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I no know. / She don’t like it.",
+      "right": "I don't know. / She doesn't like it.",
+      "reasonZh": "动词前表示“不”要用 don’t / doesn’t，不能直接写 no！"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确否定形式：",
+        "sentenceWithBlank": "Sorry, I ___ understand.",
+        "options": [
+          "no",
+          "don't",
+          "am not"
+        ],
+        "answer": "don't",
+        "acceptedAnswers": [
+          "do not"
+        ],
+        "explanationZh": "understand 是实义动词，主语为 I 时用 don’t（完整形式 do not）。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我不太确定”：",
+        "wordBank": [
+          "not",
+          "am",
+          "sure.",
+          "I"
+        ],
+        "answer": "I am not sure.",
+        "acceptedAnswers": [
+          "I'm not sure."
+        ],
+        "explanationZh": "形容词 sure 前面的否定在 be 动词 am 后直接加 not。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正第三人称单数的否定错误：",
+        "wrongSentence": "He don't drink coffee.",
+        "options": [
+          "He doesn't drink coffee.",
+          "He don't drinks coffee.",
+          "He not drink coffee."
+        ],
+        "answer": "He doesn't drink coffee.",
+        "acceptedAnswers": [
+          "He does not drink coffee."
+        ],
+        "explanationZh": "主语 He 是单数第三人称，普通动词否定要用 doesn’t。"
+      }
+    ]
+  },
+  {
+    "id": "prepositions",
+    "title": "常用空间介词：in / on / at / under / behind",
+    "subtitle": "用画面记住物品在哪里",
+    "oneLineZh": "in 在里面，on 在表面，at 在具体地点，under 在下面，behind 在后面。",
+    "formula": "物品 + is/are + 介词 + the 地点",
+    "blocks": [
+      {
+        "label": "物品",
+        "text": "The cat / The key",
+        "role": "subject"
+      },
+      {
+        "label": "be动词",
+        "text": "is",
+        "role": "verb"
+      },
+      {
+        "label": "位置介词",
+        "text": "in / on / under",
+        "role": "prep"
+      },
+      {
+        "label": "参照物",
+        "text": "the box / the table",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "点选小猫的位置，观察介词对应的画面意思：",
+    "interactiveDemoSlots": [
+      {
+        "label": "介词位置",
+        "options": [
+          {
+            "text": "in",
+            "zh": "📦 在……里面"
+          },
+          {
+            "text": "on",
+            "zh": "🛋️ 在……上面"
+          },
+          {
+            "text": "under",
+            "zh": "⬇️ 在……下面"
+          },
+          {
+            "text": "behind",
+            "zh": "🙈 在……后面"
+          }
+        ]
+      },
+      {
+        "label": "物体",
+        "options": [
+          {
+            "text": "the box",
+            "zh": "盒子"
+          },
+          {
+            "text": "the table",
+            "zh": "桌子"
+          },
+          {
+            "text": "the chair",
+            "zh": "椅子"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "My phone is on the table.",
+        "zh": "我的手机在桌子上。"
+      },
+      {
+        "en": "The keys are in my bag.",
+        "zh": "钥匙在我的包里。"
+      },
+      {
+        "en": "Meet me at the cafe.",
+        "zh": "在咖啡店和我见面。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I am in home.",
+      "right": "I am at home.",
+      "reasonZh": "表示“在家”固定使用 at home。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "苹果放在箱子里面，应该用：",
+        "sentenceWithBlank": "The apple is ___ the box.",
+        "options": [
+          "in",
+          "on",
+          "under"
+        ],
+        "answer": "in",
+        "explanationZh": "在容器内部使用 in。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我的手机在桌子上”：",
+        "wordBank": [
+          "on",
+          "My",
+          "the",
+          "is",
+          "table.",
+          "phone"
+        ],
+        "answer": "My phone is on the table.",
+        "explanationZh": "在物体表面上方接触时用介词 on。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“我在家”的固定搭配错误：",
+        "wrongSentence": "I am in home right now.",
+        "options": [
+          "I am at home right now.",
+          "I am on home right now.",
+          "I am under home right now."
+        ],
+        "answer": "I am at home right now.",
+        "explanationZh": "表示“在家”的英文固定介词搭配是 at home。"
+      }
+    ]
+  },
+  {
+    "id": "there-is-are",
+    "title": "There is / There are：某处有……",
+    "subtitle": "描述房间、城市或桌上有什么东西",
+    "oneLineZh": "表达“某个地方存在……”用 There is（单数/不可数）或 There are（复数），不要说 have。",
+    "formula": "There is / are + 物品 + 地点",
+    "blocks": [
+      {
+        "label": "存在句头",
+        "text": "There is / There are",
+        "role": "verb"
+      },
+      {
+        "label": "物品/人",
+        "text": "a cafe / two parks",
+        "role": "subject"
+      },
+      {
+        "label": "地点",
+        "text": "near here / on the desk",
+        "role": "prep"
+      }
+    ],
+    "interactiveDemoPromptZh": "选择物品单复数与地点，看看 There is / are 怎么变化：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择物品",
+        "options": [
+          {
+            "text": "a subway station",
+            "zh": "一个地铁站（单数）"
+          },
+          {
+            "text": "some water",
+            "zh": "一些水（不可数）"
+          },
+          {
+            "text": "two chairs",
+            "zh": "两把椅子（复数）"
+          },
+          {
+            "text": "many cafes",
+            "zh": "很多咖啡馆（复数）"
+          }
+        ]
+      },
+      {
+        "label": "选择地点",
+        "options": [
+          {
+            "text": "near here",
+            "zh": "在附近"
+          },
+          {
+            "text": "in the room",
+            "zh": "在房间里"
+          },
+          {
+            "text": "on this street",
+            "zh": "在这条街上"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "There is a pharmacy next to the bank.",
+        "zh": "银行旁边有一家药店。"
+      },
+      {
+        "en": "There are three books on my desk.",
+        "zh": "我桌上有三本书。"
+      },
+      {
+        "en": "Is there free Wi-Fi in this hotel?",
+        "zh": "这家酒店有免费 Wi-Fi 吗？"
+      }
+    ],
+    "mistake": {
+      "wrong": "Here have a good restaurant.",
+      "right": "There is a good restaurant near here.",
+      "reasonZh": "英文不用 have 表示“某个地方存在某物”；某地有……必须用 There is / There are。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确形式表达“包里有两把钥匙”：",
+        "sentenceWithBlank": "There ___ two keys in my bag.",
+        "options": [
+          "is",
+          "are",
+          "have"
+        ],
+        "answer": "are",
+        "explanationZh": "two keys 是复数名词，所以搭配 There are。"
+      },
+      {
+        "type": "build",
+        "promptZh": "把积木拼成“附近有一家咖啡馆”：",
+        "wordBank": [
+          "a",
+          "is",
+          "There",
+          "here.",
+          "cafe",
+          "near"
+        ],
+        "answer": "There is a cafe near here.",
+        "explanationZh": "单数地点名词 a cafe 配 There is，地点放句尾。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正中式表达“这里有一个银行”：",
+        "wrongSentence": "Here have a bank.",
+        "options": [
+          "There is a bank here.",
+          "There have a bank here.",
+          "Here is have a bank."
+        ],
+        "answer": "There is a bank here.",
+        "explanationZh": "表达存在必须使用 There is + 单数名词。"
+      }
+    ]
+  },
+  {
+    "id": "possessives",
+    "title": "所有格与物主代词：my / mine / ’s",
+    "subtitle": "说清“这是谁的东西”不混用",
+    "oneLineZh": "名词前面用 my / your / her；后面不接名词时用 mine / yours / hers；人名后加 ’s 表“……的”。",
+    "formula": "my + 名词 = mine  |  Lisa’s + 名词",
+    "blocks": [
+      {
+        "label": "物主限定词",
+        "text": "my / your / Lisa’s",
+        "role": "modifier"
+      },
+      {
+        "label": "名词",
+        "text": "phone / keys",
+        "role": "subject"
+      },
+      {
+        "label": "独立代词",
+        "text": "mine / yours / hers",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换物品归属与名词，看“形容词性 vs 名词性”的区别：",
+    "interactiveDemoSlots": [
+      {
+        "label": "物品主人",
+        "options": [
+          {
+            "text": "my",
+            "zh": "我的"
+          },
+          {
+            "text": "your",
+            "zh": "你的"
+          },
+          {
+            "text": "her",
+            "zh": "她的"
+          },
+          {
+            "text": "Lisa’s",
+            "zh": "Lisa 的"
+          }
+        ]
+      },
+      {
+        "label": "物品",
+        "options": [
+          {
+            "text": "umbrella",
+            "zh": "雨伞"
+          },
+          {
+            "text": "passport",
+            "zh": "护照"
+          },
+          {
+            "text": "charger",
+            "zh": "充电器"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Is this seat yours?",
+        "zh": "这个座位是你的吗？"
+      },
+      {
+        "en": "My bag is black, and hers is blue.",
+        "zh": "我的包是黑色的，她的是蓝色的。"
+      },
+      {
+        "en": "Tom’s office is on the third floor.",
+        "zh": "汤姆的办公室在三楼。"
+      }
+    ],
+    "mistake": {
+      "wrong": "This book is my.",
+      "right": "This book is mine.",
+      "reasonZh": "my 后面必须跟一个名词（my book）；后面没有名词时要用 mine。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确词完成“这把钥匙是我的”：",
+        "sentenceWithBlank": "This key is ___.",
+        "options": [
+          "my",
+          "mine",
+          "me"
+        ],
+        "answer": "mine",
+        "explanationZh": "句尾没有接名词，需要用名词性物主代词 mine。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“那是你的手机吗？”：",
+        "wordBank": [
+          "phone?",
+          "Is",
+          "your",
+          "that"
+        ],
+        "answer": "Is that your phone?",
+        "explanationZh": "phone 前面用形容词性物主代词 your。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正下面句子中的归属错误：",
+        "wrongSentence": "Her bag is bigger than my.",
+        "options": [
+          "Her bag is bigger than mine.",
+          "Her bag is bigger than me.",
+          "Hers bag is bigger than mine."
+        ],
+        "answer": "Her bag is bigger than mine.",
+        "explanationZh": "比较的同样是“包”，省略 bag 后用 mine 代表 my bag。"
+      }
+    ]
+  },
+  {
+    "id": "adverbs-frequency",
+    "title": "频率副词：always / usually / sometimes / never",
+    "subtitle": "轻松谈论生活习惯与日常节奏",
+    "oneLineZh": "频率词一般放在“实义动词前面、be 动词后面”，用来说明一件事多久发生一次。",
+    "formula": "主语 + 频率词 + 动词  |  主语 + am/is/are + 频率词",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / She",
+        "role": "subject"
+      },
+      {
+        "label": "频率副词",
+        "text": "always / usually / never",
+        "role": "modifier"
+      },
+      {
+        "label": "动作",
+        "text": "drink tea / walk to work",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "点选频率与日常活动，生成你的习惯句子：",
+    "interactiveDemoSlots": [
+      {
+        "label": "频率程度",
+        "options": [
+          {
+            "text": "always",
+            "zh": "总是 (100%)"
+          },
+          {
+            "text": "usually",
+            "zh": "通常 (80%)"
+          },
+          {
+            "text": "sometimes",
+            "zh": "有时 (40%)"
+          },
+          {
+            "text": "never",
+            "zh": "从不 (0%)"
+          }
+        ]
+      },
+      {
+        "label": "日常活动",
+        "options": [
+          {
+            "text": "drink warm water",
+            "zh": "喝温水"
+          },
+          {
+            "text": "cook at home",
+            "zh": "在家做饭"
+          },
+          {
+            "text": "take the subway",
+            "zh": "坐地铁"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I usually wake up at seven.",
+        "zh": "我通常七点起床。"
+      },
+      {
+        "en": "He is never late for work.",
+        "zh": "他上班从不迟到。"
+      },
+      {
+        "en": "We sometimes watch movies on Friday.",
+        "zh": "我们有时周五看电影。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I drink usually coffee in the morning.",
+      "right": "I usually drink coffee in the morning.",
+      "reasonZh": "频率副词 usually 应该放在实义动词 drink 之前，而不是后面。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择语序正确的句子：",
+        "sentenceWithBlank": "哪一句表示“她从不迟到”？",
+        "options": [
+          "She is never late.",
+          "She never is late.",
+          "She late is never."
+        ],
+        "answer": "She is never late.",
+        "explanationZh": "频率副词位于 be 动词（is）之后、形容词（late）之前。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我通常走路去上班”：",
+        "wordBank": [
+          "walk",
+          "I",
+          "work.",
+          "to",
+          "usually"
+        ],
+        "answer": "I usually walk to work.",
+        "explanationZh": "usually 放在实义动词 walk 前面。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正频率词位置错误：",
+        "wrongSentence": "They go always to that park.",
+        "options": [
+          "They always go to that park.",
+          "They go to always that park.",
+          "Always they are go to that park."
+        ],
+        "answer": "They always go to that park.",
+        "explanationZh": "always 需要位于动词 go 之前。"
+      }
+    ]
+  },
+  {
+    "id": "past-simple",
+    "title": "一般过去时：worked / went / did",
+    "subtitle": "聊昨天、上周、上一次的经历",
+    "oneLineZh": "讲已经过去的事，动词变过去式（规则加 -ed，不规则单独记）；否定和提问请出 did，动词恢复原形！",
+    "formula": "主语 + 动词过去式  |  主语 + did not + 动词原形",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / We / She",
+        "role": "subject"
+      },
+      {
+        "label": "过去式动词",
+        "text": "visited / went / ate",
+        "role": "verb"
+      },
+      {
+        "label": "过去时间",
+        "text": "yesterday / last week",
+        "role": "modifier"
+      }
+    ],
+    "interactiveDemoPromptZh": "组合昨天做的事，感受规则与不规则动词过去式：",
+    "interactiveDemoSlots": [
+      {
+        "label": "过去的动作",
+        "options": [
+          {
+            "text": "watched a movie",
+            "zh": "看了电影（规则 -ed）"
+          },
+          {
+            "text": "went to the beach",
+            "zh": "去了海边（go→went）"
+          },
+          {
+            "text": "bought fresh fruit",
+            "zh": "买了新鲜水果（buy→bought）"
+          },
+          {
+            "text": "had a good rest",
+            "zh": "好好休息了（have→had）"
+          }
+        ]
+      },
+      {
+        "label": "过去时间",
+        "options": [
+          {
+            "text": "yesterday",
+            "zh": "昨天"
+          },
+          {
+            "text": "last weekend",
+            "zh": "上周末"
+          },
+          {
+            "text": "two days ago",
+            "zh": "两天前"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I walked home yesterday evening.",
+        "zh": "我昨天晚上走回家的。"
+      },
+      {
+        "en": "We did not catch the early bus.",
+        "zh": "我们没有赶上早班公交车。"
+      },
+      {
+        "en": "Did you enjoy your trip?",
+        "zh": "你的旅行愉快吗？"
+      }
+    ],
+    "mistake": {
+      "wrong": "I did not went to work yesterday.",
+      "right": "I did not go to work yesterday.",
+      "reasonZh": "did 已经承担了“过去时”的信号，后面的动词必须回到原形 go！"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "填入正确形式完成“我们昨天去了超市”：",
+        "sentenceWithBlank": "We ___ to the supermarket yesterday.",
+        "options": [
+          "go",
+          "went",
+          "going"
+        ],
+        "answer": "went",
+        "explanationZh": "yesterday 提示过去时间，go 的不规则过去式是 went。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“你昨晚睡得好吗？”：",
+        "wordBank": [
+          "sleep",
+          "last",
+          "Did",
+          "well",
+          "night?",
+          "you"
+        ],
+        "answer": "Did you sleep well last night?",
+        "explanationZh": "过去时疑问句用 Did 开头，动词 sleep 保持原形。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正下面否定句的动词形式错误：",
+        "wrongSentence": "She did not called me yesterday.",
+        "options": [
+          "She did not call me yesterday.",
+          "She not called me yesterday.",
+          "She does not called me yesterday."
+        ],
+        "answer": "She did not call me yesterday.",
+        "explanationZh": "did not 后面必须接动词原形 call。"
+      }
+    ]
+  },
+  {
+    "id": "future-plans",
+    "title": "一般将来时：be going to / will",
+    "subtitle": "表达接下来的计划与临时决定",
+    "oneLineZh": "提前打算好的计划用 be going to；说话当下做的决定或预测用 will，两者后面都接动词原形。",
+    "formula": "主语 + am/is/are going to / will + 动词原形",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / We / It",
+        "role": "subject"
+      },
+      {
+        "label": "将来助词",
+        "text": "am going to / will",
+        "role": "verb"
+      },
+      {
+        "label": "原形动作",
+        "text": "visit / call / rain",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换“计划”与“临时决定”，观察两种将来表达：",
+    "interactiveDemoSlots": [
+      {
+        "label": "表达方式",
+        "options": [
+          {
+            "text": "am going to",
+            "zh": "打算（已计划）"
+          },
+          {
+            "text": "will",
+            "zh": "将会（临时决定/承诺）"
+          }
+        ]
+      },
+      {
+        "label": "接下来的事",
+        "options": [
+          {
+            "text": "learn ten new words tomorrow",
+            "zh": "明天学十个新词"
+          },
+          {
+            "text": "send you the message soon",
+            "zh": "很快把消息发给你"
+          },
+          {
+            "text": "cook simple noodles tonight",
+            "zh": "今晚做简单的面条"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "We are going to visit Tokyo next month.",
+        "zh": "我们打算下个月去东京玩。"
+      },
+      {
+        "en": "Hold on, I will check the address for you.",
+        "zh": "等一下，我这就帮你查地址。"
+      },
+      {
+        "en": "It will probably rain tonight.",
+        "zh": "今晚很可能会下雨。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I will to call you later.",
+      "right": "I will call you later.",
+      "reasonZh": "情态助动词 will 后面直接加动词原形，中间不要多加 to。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确形式表达“我等下帮你开门”：",
+        "sentenceWithBlank": "Wait a second, I ___ open the door for you.",
+        "options": [
+          "will",
+          "am going",
+          "went"
+        ],
+        "answer": "will",
+        "explanationZh": "说话当下主动提出帮忙，用 will + 动词原形。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“她打算今晚学习英语”：",
+        "wordBank": [
+          "going",
+          "is",
+          "tonight.",
+          "to",
+          "study",
+          "She",
+          "English"
+        ],
+        "answer": "She is going to study English tonight.",
+        "explanationZh": "be going to 后面接动词原形 study。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正下面句子中多余的介词：",
+        "wrongSentence": "He will to arrive at five.",
+        "options": [
+          "He will arrive at five.",
+          "He is will arrive at five.",
+          "He will arrives at five."
+        ],
+        "answer": "He will arrive at five.",
+        "explanationZh": "will 后直接接动词原形 arrive，不需要 to 或加 -s。"
+      }
+    ]
+  },
+  {
+    "id": "comparatives",
+    "title": "比较级与最高级：bigger / more useful / the best",
+    "subtitle": "购物挑选、比价格、选餐厅天天要用",
+    "oneLineZh": "短词加 -er/-est，长词前加 more/the most；两者对比用 than，三者以上最……记得加 the。",
+    "formula": "A + be + 比较级 + than + B  |  the + 最高级",
+    "blocks": [
+      {
+        "label": "对象 A",
+        "text": "This bag / Subway",
+        "role": "subject"
+      },
+      {
+        "label": "比较级",
+        "text": "cheaper / more comfortable",
+        "role": "modifier"
+      },
+      {
+        "label": "对比对象",
+        "text": "than that one",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "组合事物与形容词，直观感受短词 -er 与长词 more：",
+    "interactiveDemoSlots": [
+      {
+        "label": "形容词变化",
+        "options": [
+          {
+            "text": "cheaper",
+            "zh": "更便宜（短词 +er）"
+          },
+          {
+            "text": "faster",
+            "zh": "更快（短词 +er）"
+          },
+          {
+            "text": "more convenient",
+            "zh": "更方便（长词 +more）"
+          },
+          {
+            "text": "more comfortable",
+            "zh": "更舒服（长词 +more）"
+          }
+        ]
+      },
+      {
+        "label": "对比方式",
+        "options": [
+          {
+            "text": "than a taxi",
+            "zh": "比打车"
+          },
+          {
+            "text": "than the bus",
+            "zh": "比公交车"
+          },
+          {
+            "text": "than walking",
+            "zh": "比走路"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "This jacket is warmer than the blue one.",
+        "zh": "这件外套比蓝色那件更暖和。"
+      },
+      {
+        "en": "Online shopping is more convenient for me.",
+        "zh": "对我来说网购更方便。"
+      },
+      {
+        "en": "That is the best noodle shop in this area.",
+        "zh": "那是这一带最好吃的面馆。"
+      }
+    ],
+    "mistake": {
+      "wrong": "This room is more bigger than mine.",
+      "right": "This room is bigger than mine.",
+      "reasonZh": "短形容词已经变了 bigger，不能再叠加 more！二选一即可。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确的比较级形式：",
+        "sentenceWithBlank": "Taking the train is ___ than driving in traffic.",
+        "options": [
+          "fast",
+          "faster",
+          "more faster"
+        ],
+        "answer": "faster",
+        "explanationZh": "句中有 than 表比较，短形容词 fast 直接加 -er 变成 faster。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“这个包比那个更贵”：",
+        "wordBank": [
+          "expensive",
+          "more",
+          "is",
+          "This",
+          "that",
+          "than",
+          "bag",
+          "one."
+        ],
+        "answer": "This bag is more expensive than that one.",
+        "explanationZh": "多音节长词 expensive 用 more expensive 构成比较级。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正重复比较的错误：",
+        "wrongSentence": "My new phone is more better than the old one.",
+        "options": [
+          "My new phone is better than the old one.",
+          "My new phone is gooder than the old one.",
+          "My new phone is more good than the old one."
+        ],
+        "answer": "My new phone is better than the old one.",
+        "explanationZh": "good 的不规则比较级是 better，前面绝不能加 more。"
+      }
+    ]
+  },
+  {
+    "id": "modal-should-must",
+    "title": "建议与必须：should / must / have to",
+    "subtitle": "区分“温和提建议”和“客观必须做”",
+    "oneLineZh": "should 提温和建议（应该）；must/have to 表示强烈要求或客观规定（必须/不得不）。",
+    "formula": "主语 + should / must / have to + 动词原形",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "You / We",
+        "role": "subject"
+      },
+      {
+        "label": "语气强弱",
+        "text": "should / have to / must",
+        "role": "verb"
+      },
+      {
+        "label": "动作原形",
+        "text": "get some rest / wear a seatbelt",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换建议或必须，感受语气轻重的差别：",
+    "interactiveDemoSlots": [
+      {
+        "label": "语气词",
+        "options": [
+          {
+            "text": "should",
+            "zh": "应该（温和建议）"
+          },
+          {
+            "text": "have to",
+            "zh": "不得不（客观规则）"
+          },
+          {
+            "text": "must",
+            "zh": "必须（强烈强调）"
+          }
+        ]
+      },
+      {
+        "label": "动作内容",
+        "options": [
+          {
+            "text": "drink more warm water",
+            "zh": "多喝点温水"
+          },
+          {
+            "text": "show your passport",
+            "zh": "出示你的护照"
+          },
+          {
+            "text": "wear a seatbelt",
+            "zh": "系好安全带"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "You should try this local tea.",
+        "zh": "你应该尝尝这种当地的茶。"
+      },
+      {
+        "en": "We have to check in two hours early.",
+        "zh": "我们需要提前两小时办理登机。"
+      },
+      {
+        "en": "You should not skip breakfast.",
+        "zh": "你不应该不吃早饭。"
+      }
+    ],
+    "mistake": {
+      "wrong": "You must to leave now.",
+      "right": "You must leave now.",
+      "reasonZh": "should 和 must 后面直接接动词原形，只有 have to 自带 to。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "朋友感冒了，你想温和建议他多休息，选哪一个最合适？",
+        "sentenceWithBlank": "You ___ get some rest tonight.",
+        "options": [
+          "should",
+          "have",
+          "must to"
+        ],
+        "answer": "should",
+        "explanationZh": "表达关心与温和建议用 should + 动词原形。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我们现在必须出发了”：",
+        "wordBank": [
+          "to",
+          "leave",
+          "We",
+          "now.",
+          "have"
+        ],
+        "answer": "We have to leave now.",
+        "explanationZh": "have to 表示客观条件要求“不得不”，后接原形 leave。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正情态动词后的多余单词：",
+        "wrongSentence": "You should to drink more water.",
+        "options": [
+          "You should drink more water.",
+          "You should drinking more water.",
+          "You should drinks more water."
+        ],
+        "answer": "You should drink more water.",
+        "explanationZh": "should 后面永远直接接动词原形，不能加 to。"
+      }
+    ]
+  },
+  {
+    "id": "present-perfect",
+    "title": "现在完成时入门：have done / have been to",
+    "subtitle": "聊人生经历与“已经完成了没”",
+    "oneLineZh": "用 have/has + 过去分词表示“至今已经……”或“曾经去过/做过……”，不绑定具体过去时间点。",
+    "formula": "主语 + have / has + 动词过去分词",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / She / We",
+        "role": "subject"
+      },
+      {
+        "label": "助动词",
+        "text": "have / has",
+        "role": "verb"
+      },
+      {
+        "label": "过去分词",
+        "text": "finished / been to / tried",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换主语与经历，观察 have 和 has 的配合：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我（用 have）"
+          },
+          {
+            "text": "We",
+            "zh": "我们（用 have）"
+          },
+          {
+            "text": "She",
+            "zh": "她（用 has）"
+          }
+        ]
+      },
+      {
+        "label": "经历/结果",
+        "options": [
+          {
+            "text": "already finished the work",
+            "zh": "已经完成了工作"
+          },
+          {
+            "text": "been to Japan twice",
+            "zh": "去过日本两次"
+          },
+          {
+            "text": "never tried spicy food",
+            "zh": "从未试过辣菜"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Have you ever been to London?",
+        "zh": "你曾经去过伦敦吗？"
+      },
+      {
+        "en": "I have already sent the email.",
+        "zh": "我已经把邮件发过去了。"
+      },
+      {
+        "en": "She has not arrived yet.",
+        "zh": "她还没到。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I have seen him yesterday.",
+      "right": "I saw him yesterday.",
+      "reasonZh": "句尾一旦有 yesterday、last week 等明确过去时间，就必须改用一般过去时，不能用 have seen。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "完成“她已经吃过午饭了”：",
+        "sentenceWithBlank": "She ___ already finished lunch.",
+        "options": [
+          "have",
+          "has",
+          "did"
+        ],
+        "answer": "has",
+        "explanationZh": "第三人称单数主语 She 在现在完成时中搭配 has。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“你曾经去过北京吗？”：",
+        "wordBank": [
+          "ever",
+          "Beijing?",
+          "Have",
+          "to",
+          "been",
+          "you"
+        ],
+        "answer": "Have you ever been to Beijing?",
+        "explanationZh": "询问人生经历用 Have you ever been to...?。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正下面句子中时态与时间的冲突：",
+        "wrongSentence": "I have bought this bag last week.",
+        "options": [
+          "I bought this bag last week.",
+          "I have buy this bag last week.",
+          "I buy this bag last week."
+        ],
+        "answer": "I bought this bag last week.",
+        "explanationZh": "last week 是明确的过去时间点，应使用一般过去时 bought。"
+      }
+    ]
+  },
+  {
+    "id": "countable-uncountable",
+    "title": "可数与不可数：much / many / some / any",
+    "subtitle": "轻松分清 water、advice、luggage 与 apples",
+    "oneLineZh": "可数复数用 many / a few；不可数名词（water、advice、time、money）永远不加 -s，用 much / a little。",
+    "formula": "many + 可数复数  |  much + 不可数名词",
+    "blocks": [
+      {
+        "label": "数量词",
+        "text": "many / much / some",
+        "role": "modifier"
+      },
+      {
+        "label": "名词",
+        "text": "apples / water / advice",
+        "role": "subject"
+      }
+    ],
+    "interactiveDemoPromptZh": "选择数量词与名词搭配，查看正确表达：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择搭配",
+        "options": [
+          {
+            "text": "How many",
+            "zh": "多少（可数）"
+          },
+          {
+            "text": "How much",
+            "zh": "多少（不可数/价格）"
+          }
+        ]
+      },
+      {
+        "label": "选择名词",
+        "options": [
+          {
+            "text": "tickets",
+            "zh": "票（可数复数）"
+          },
+          {
+            "text": "luggage",
+            "zh": "行李（不可数）"
+          },
+          {
+            "text": "stops",
+            "zh": "站（可数复数）"
+          },
+          {
+            "text": "time",
+            "zh": "时间（不可数）"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "How much luggage do you have?",
+        "zh": "你有多少行李？"
+      },
+      {
+        "en": "She gave me some helpful advice.",
+        "zh": "她给了我一些很有帮助的建议。"
+      },
+      {
+        "en": "Do you have any questions?",
+        "zh": "你还有什么问题吗？"
+      }
+    ],
+    "mistake": {
+      "wrong": "He gave me many good advices.",
+      "right": "He gave me a lot of good advice.",
+      "reasonZh": "advice、information、luggage、feedback 都是不可数名词，不能加 -s，也不能配 many。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确表达“你有多少时间？”：",
+        "sentenceWithBlank": "How ___ time do we have left?",
+        "options": [
+          "many",
+          "much",
+          "a few"
+        ],
+        "answer": "much",
+        "explanationZh": "time 表示“时间”时不可数，用 How much。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“你有什么问题吗？”：",
+        "wordBank": [
+          "Do",
+          "any",
+          "you",
+          "questions?",
+          "have"
+        ],
+        "answer": "Do you have any questions?",
+        "explanationZh": "疑问句中通常用 any 代替 some。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正中式表达“我有两个行李”：",
+        "wrongSentence": "I have two luggages.",
+        "options": [
+          "I have two pieces of luggage.",
+          "I have two luggage.",
+          "I have many luggages."
+        ],
+        "answer": "I have two pieces of luggage.",
+        "explanationZh": "luggage 不可数，计数要说 two pieces of luggage 或 two bags。"
+      }
+    ]
+  },
+  {
+    "id": "prepositions-time",
+    "title": "时间介词：in / on / at",
+    "subtitle": "口诀记牢年、月、星期与几点钟",
+    "oneLineZh": "大时间（年/月/季节/早中晚）用 in；具体某一天/星期用 on；精准时刻点（7:30 / noon）用 at。",
+    "formula": "in 年月季  |  on 星期日期  |  at 几点钟",
+    "blocks": [
+      {
+        "label": "时间介词",
+        "text": "in / on / at",
+        "role": "prep"
+      },
+      {
+        "label": "时间",
+        "text": "May / Monday / 9 AM",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "点击事件与时间，看介词如何自动切换：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择事件",
+        "options": [
+          {
+            "text": "The class starts",
+            "zh": "课程开始"
+          },
+          {
+            "text": "We will meet",
+            "zh": "我们会见面"
+          }
+        ]
+      },
+      {
+        "label": "选择时间",
+        "options": [
+          {
+            "text": "9:00 AM",
+            "zh": "具体时刻 → at"
+          },
+          {
+            "text": "Friday",
+            "zh": "星期几 → on"
+          },
+          {
+            "text": "October",
+            "zh": "月份 → in"
+          },
+          {
+            "text": "the morning",
+            "zh": "早上 → in"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "My birthday is in August.",
+        "zh": "我的生日在八月。"
+      },
+      {
+        "en": "Let us meet on Saturday afternoon.",
+        "zh": "我们周六下午见吧。"
+      },
+      {
+        "en": "The train leaves at 6:30 PM.",
+        "zh": "列车晚上六点半出发。"
+      }
+    ],
+    "mistake": {
+      "wrong": "See you in Monday at the morning.",
+      "right": "See you on Monday in the morning.",
+      "reasonZh": "具体星期几永远用 on；“在早上”固定用 in the morning。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确介词“我们周五见”：",
+        "sentenceWithBlank": "Let us have lunch ___ Friday.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "answer": "on",
+        "explanationZh": "具体某一天或星期几前面用 on。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“飞机晚上八点起飞”：",
+        "wordBank": [
+          "at",
+          "leaves",
+          "8 PM.",
+          "plane",
+          "The"
+        ],
+        "answer": "The plane leaves at 8 PM.",
+        "explanationZh": "精准时刻点前面用 at。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“我冬天喜欢喝热茶”：",
+        "wrongSentence": "I like hot tea at winter.",
+        "options": [
+          "I like hot tea in winter.",
+          "I like hot tea on winter.",
+          "I like hot tea to winter."
+        ],
+        "answer": "I like hot tea in winter.",
+        "explanationZh": "季节属于较长时间段，介词用 in。"
+      }
+    ]
+  },
+  {
+    "id": "past-continuous",
+    "title": "过去进行时：was / were + doing",
+    "subtitle": "描述“昨天那时我正在做某事”的背景画面",
+    "oneLineZh": "讲故事或解释为什么没接电话时超好用：主语 + was / were + 动词-ing。",
+    "formula": "主语 + was / were + 动词-ing (+ when ...)",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / They",
+        "role": "subject"
+      },
+      {
+        "label": "过去进行",
+        "text": "was / were + doing",
+        "role": "verb"
+      },
+      {
+        "label": "时间背景",
+        "text": "at 8 PM / when you called",
+        "role": "prep"
+      }
+    ],
+    "interactiveDemoPromptZh": "组合人物与正在做的动作，描述过去的瞬间：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我 → was"
+          },
+          {
+            "text": "She",
+            "zh": "她 → was"
+          },
+          {
+            "text": "We",
+            "zh": "我们 → were"
+          }
+        ]
+      },
+      {
+        "label": "选择动作",
+        "options": [
+          {
+            "text": "cooking dinner",
+            "zh": "在做晚饭"
+          },
+          {
+            "text": "taking a shower",
+            "zh": "在洗澡"
+          },
+          {
+            "text": "driving home",
+            "zh": "在开车回家"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Sorry I missed your call—I was driving.",
+        "zh": "抱歉没接到电话——我当时在开车。"
+      },
+      {
+        "en": "It was raining when we left the hotel.",
+        "zh": "我们离开酒店时天正在下雨。"
+      },
+      {
+        "en": "They were watching a movie at nine.",
+        "zh": "他们九点钟时正在看电影。"
+      }
+    ],
+    "mistake": {
+      "wrong": "When you called, I cooked dinner.",
+      "right": "When you called, I was cooking dinner.",
+      "reasonZh": "强调电话响起的那一刻“正在持续进行”的动作，需要用 was cooking。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确形式“昨晚八点我们在吃晚餐”：",
+        "sentenceWithBlank": "We ___ having dinner at 8 PM last night.",
+        "options": [
+          "was",
+          "were",
+          "are"
+        ],
+        "answer": "were",
+        "explanationZh": "主语 we 是复数，过去进行时用 were + doing。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“她当时正在读书”：",
+        "wordBank": [
+          "reading",
+          "She",
+          "book.",
+          "a",
+          "was"
+        ],
+        "answer": "She was reading a book.",
+        "explanationZh": "单数第三人称主语 she 搭配 was reading。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“昨天出门时正在下雪”：",
+        "wrongSentence": "It is snowing when I went out yesterday.",
+        "options": [
+          "It was snowing when I went out yesterday.",
+          "It were snowing when I went out yesterday.",
+          "It snow when I went out yesterday."
+        ],
+        "answer": "It was snowing when I went out yesterday.",
+        "explanationZh": "描述过去时间点的背景动作，be 动词要用过去式 was。"
+      }
+    ]
+  },
+  {
+    "id": "present-perfect-vs-past",
+    "title": "现在完成时 vs 一般过去时",
+    "subtitle": "分清“有过经历/影响现在”与“具体过去某天”",
+    "oneLineZh": "只要出现 yesterday / last week / in 2022 等明确过去时间，必须用一般过去时（did）；强调经历或到现在的结果用 have done。",
+    "formula": "have done（不提具体过去时间） |  did（yesterday/last year）",
+    "blocks": [
+      {
+        "label": "表达重点",
+        "text": "经历 / 影响",
+        "role": "modifier"
+      },
+      {
+        "label": "动词结构",
+        "text": "have been / went",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换时间线索，观察句子时态自动变化：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择时间感",
+        "options": [
+          {
+            "text": "already",
+            "zh": "已经（不指具体时间）"
+          },
+          {
+            "text": "yesterday",
+            "zh": "昨天（具体过去）"
+          }
+        ]
+      },
+      {
+        "label": "选择事件",
+        "options": [
+          {
+            "text": "buy the tickets",
+            "zh": "买票"
+          },
+          {
+            "text": "finish the report",
+            "zh": "完成报告"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I have visited Tokyo twice.",
+        "zh": "我去过东京两次（谈人生经历）。"
+      },
+      {
+        "en": "I visited Tokyo last autumn.",
+        "zh": "我去年秋天去了东京（具体时间）。"
+      },
+      {
+        "en": "She has lived here for three years.",
+        "zh": "她在这里住了三年（现在仍住这儿）。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I have seen him yesterday.",
+      "right": "I saw him yesterday.",
+      "reasonZh": "句子里只要有 yesterday，就不能用现在完成时 have seen，必须用过去式 saw。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确动词“我上周买了这双鞋”：",
+        "sentenceWithBlank": "I ___ these shoes last week.",
+        "options": [
+          "have bought",
+          "bought",
+          "buy"
+        ],
+        "answer": "bought",
+        "explanationZh": "last week 是明确过去时间点，用一般过去时 bought。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我已经吃过午饭了”：",
+        "wordBank": [
+          "already",
+          "lunch.",
+          "have",
+          "I",
+          "eaten"
+        ],
+        "answer": "I have already eaten lunch.",
+        "explanationZh": "不指明具体时间而强调现在“吃饱了”，用 have already eaten。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“我昨天看过那部电影”：",
+        "wrongSentence": "I have watched that movie yesterday.",
+        "options": [
+          "I watched that movie yesterday.",
+          "I watch that movie yesterday.",
+          "I has watched that movie yesterday."
+        ],
+        "answer": "I watched that movie yesterday.",
+        "explanationZh": "yesterday 必须搭配过去式 watched。"
+      }
+    ]
+  },
+  {
+    "id": "passive-voice",
+    "title": "被动语态入门：be + 过去分词",
+    "subtitle": "轻松看懂标志牌、快递状态与通知",
+    "oneLineZh": "不想强调“谁做的”，只关心“什么东西被怎么处理了”，就用 be + done。",
+    "formula": "物品/主语 + am / is / are / was + 过去分词 (done)",
+    "blocks": [
+      {
+        "label": "承受者",
+        "text": "Breakfast / Pets / It",
+        "role": "subject"
+      },
+      {
+        "label": "被动结构",
+        "text": "is included / are allowed",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "组合常见英文公告或状态提示：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择主语",
+        "options": [
+          {
+            "text": "Breakfast",
+            "zh": "早餐"
+          },
+          {
+            "text": "Your order",
+            "zh": "你的订单"
+          },
+          {
+            "text": "Credit cards",
+            "zh": "信用卡（复数）"
+          }
+        ]
+      },
+      {
+        "label": "选择状态",
+        "options": [
+          {
+            "text": "included",
+            "zh": "包含在内"
+          },
+          {
+            "text": "delivered",
+            "zh": "已送达"
+          },
+          {
+            "text": "accepted",
+            "zh": "被接受"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Is breakfast included in the price?",
+        "zh": "价格里包含早餐吗？"
+      },
+      {
+        "en": "My flight was delayed by fog.",
+        "zh": "我的航班因为大雾延误了。"
+      },
+      {
+        "en": "English is spoken in many countries.",
+        "zh": "很多国家都说英语。"
+      }
+    ],
+    "mistake": {
+      "wrong": "Pets are not allow here.",
+      "right": "Pets are not allowed here.",
+      "reasonZh": "被动语态里 be 动词后面必须是过去分词 allowed，不能用动词原形 allow。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确形式“这间房间每天都会被打扫”：",
+        "sentenceWithBlank": "This room is ___ every day.",
+        "options": [
+          "clean",
+          "cleaned",
+          "cleaning"
+        ],
+        "answer": "cleaned",
+        "explanationZh": "房间是“被”打扫，用 is + 过去分词 cleaned。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“这里不收现金”：",
+        "wordBank": [
+          "not",
+          "is",
+          "Cash",
+          "accepted.",
+          "here"
+        ],
+        "answer": "Cash is not accepted here.",
+        "explanationZh": "常用公告句型：Cash is not accepted here.。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“我的包在机场被找到了”：",
+        "wrongSentence": "My bag was find at the airport.",
+        "options": [
+          "My bag was found at the airport.",
+          "My bag found at the airport.",
+          "My bag is find at the airport."
+        ],
+        "answer": "My bag was found at the airport.",
+        "explanationZh": "find 的过去分词是 found，过去被动用 was found。"
+      }
+    ]
+  },
+  {
+    "id": "first-conditional",
+    "title": "第一条件句：If + 现在时, will + 动词",
+    "subtitle": "表达真实可能发生的“如果……我就……”",
+    "oneLineZh": "讲未来的真实计划时，口诀“主将从现”：if 后面用一般现在时，主句用 will。",
+    "formula": "If + 主语 + 现在时, 主语 + will + 动词原形",
+    "blocks": [
+      {
+        "label": "条件从句",
+        "text": "If it rains",
+        "role": "modifier"
+      },
+      {
+        "label": "结果主句",
+        "text": "we will take a taxi",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "搭配不同的条件与结果，记住主将从现：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择条件",
+        "options": [
+          {
+            "text": "If it rains",
+            "zh": "如果下雨"
+          },
+          {
+            "text": "If we leave early",
+            "zh": "如果我们早点走"
+          }
+        ]
+      },
+      {
+        "label": "选择结果",
+        "options": [
+          {
+            "text": "we will take the subway",
+            "zh": "我们就坐地铁"
+          },
+          {
+            "text": "we will avoid traffic",
+            "zh": "我们就能避开堵车"
+          },
+          {
+            "text": "I will bring an umbrella",
+            "zh": "我就带一把伞"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "If you practice every day, you will improve fast.",
+        "zh": "如果你每天练习，你会进步很快。"
+      },
+      {
+        "en": "Call me if you need any help.",
+        "zh": "如果你需要任何帮助，就给我打电话。"
+      },
+      {
+        "en": "If she is busy, we will wait for her.",
+        "zh": "如果她现在忙，我们就等她。"
+      }
+    ],
+    "mistake": {
+      "wrong": "If it will rain tomorrow, I stay home.",
+      "right": "If it rains tomorrow, I will stay home.",
+      "reasonZh": "牢记“主将从现”：will 放在结果主句里，不要放在 if 紧跟的从句里！"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确动词“如果明天天气晴朗，我们就去公园”：",
+        "sentenceWithBlank": "If it ___ sunny tomorrow, we will go to the park.",
+        "options": [
+          "will be",
+          "is",
+          "was"
+        ],
+        "answer": "is",
+        "explanationZh": "if 从句用一般现在时表示将来，it 配 is。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“如果你现在出发，你就会赶上公交”：",
+        "wordBank": [
+          "you",
+          "will",
+          "leave now,",
+          "catch the bus.",
+          "If you"
+        ],
+        "answer": "If you leave now, you will catch the bus.",
+        "explanationZh": "主句用 will catch，从句用现在时 leave。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“如果我晚到了，我会给你发消息”：",
+        "wrongSentence": "If I will be late, I text you.",
+        "options": [
+          "If I am late, I will text you.",
+          "If I am late, I texting you.",
+          "If I will late, I will text you."
+        ],
+        "answer": "If I am late, I will text you.",
+        "explanationZh": "主句用 will text，从句用 am。"
+      }
+    ]
+  },
+  {
+    "id": "second-conditional",
+    "title": "第二条件句：If + 过去式, would + 动词",
+    "subtitle": "礼貌假设与表达愿望：“如果我是你……”",
+    "oneLineZh": "表达与现在事实相反的假设或提建议（如果我是你，我会……），if 后用过去式（be 常用 were），主句用 would。",
+    "formula": "If I were you / If I had ..., I would + 动词原形",
+    "blocks": [
+      {
+        "label": "虚拟条件",
+        "text": "If I were you",
+        "role": "modifier"
+      },
+      {
+        "label": "结果主句",
+        "text": "I would ask first",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "点击积木感受虚拟语气提建议：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择假设",
+        "options": [
+          {
+            "text": "If I were you",
+            "zh": "如果我是你"
+          },
+          {
+            "text": "If I had more time",
+            "zh": "如果我有更多时间"
+          }
+        ]
+      },
+      {
+        "label": "选择行动",
+        "options": [
+          {
+            "text": "I would take a short break",
+            "zh": "我会先歇一会儿"
+          },
+          {
+            "text": "I would learn Japanese",
+            "zh": "我会去学日语"
+          },
+          {
+            "text": "I would double-check it",
+            "zh": "我会再核对一遍"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "If I were you, I would bring a jacket.",
+        "zh": "如果我是你，我会带件外套。"
+      },
+      {
+        "en": "What would you do if you won a free trip?",
+        "zh": "如果你赢了一次免费旅行，你会做什么？"
+      },
+      {
+        "en": "We would walk if the weather were nice.",
+        "zh": "如果天气好的话我们就会走路去。"
+      }
+    ],
+    "mistake": {
+      "wrong": "If I am you, I will accept the offer.",
+      "right": "If I were you, I would accept the offer.",
+      "reasonZh": "“如果我是你”在现实中不可能发生，是虚拟假设，固定说 If I were you, I would...。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "补全高频建议句“如果我是你，我会早睡”：",
+        "sentenceWithBlank": "If I ___ you, I would sleep early.",
+        "options": [
+          "am",
+          "were",
+          "will be"
+        ],
+        "answer": "were",
+        "explanationZh": "虚拟语气固定搭配 If I were you。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“如果我有辆车，我就会开车上班”：",
+        "wordBank": [
+          "had",
+          "would",
+          "If I",
+          "drive.",
+          "a car, I"
+        ],
+        "answer": "If I had a car, I would drive.",
+        "explanationZh": "if 从句用过去式 had，主句用 would + 原形。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“如果我有翅膀，我就会飞”：",
+        "wrongSentence": "If I have wings, I would fly.",
+        "options": [
+          "If I had wings, I would fly.",
+          "If I had wings, I will fly.",
+          "If I have wings, I flew."
+        ],
+        "answer": "If I had wings, I would fly.",
+        "explanationZh": "虚构假设两半要呼应：had 配 would。"
+      }
+    ]
+  },
+  {
+    "id": "relative-clauses",
+    "title": "定语从句：who / which / that",
+    "subtitle": "把两个短句连成一个自然长句（卡壳描述神器）",
+    "oneLineZh": "修饰“人”用 who / that；修饰“物”用 which / that——忘记某个英语单词时用 the thing that... 描述超好用！",
+    "formula": "人 + who ...  |  物 + which / that ...",
+    "blocks": [
+      {
+        "label": "被修饰名词",
+        "text": "the cafe / the friend",
+        "role": "subject"
+      },
+      {
+        "label": "关系代词",
+        "text": "that / who / which",
+        "role": "modifier"
+      },
+      {
+        "label": "补充说明",
+        "text": "sells great tea",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "组合人和物的描述句子：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择对象",
+        "options": [
+          {
+            "text": "the colleague",
+            "zh": "那位同事（人 → who）"
+          },
+          {
+            "text": "the app",
+            "zh": "那个软件（物 → that/which）"
+          }
+        ]
+      },
+      {
+        "label": "选择特征",
+        "options": [
+          {
+            "text": "helped me yesterday",
+            "zh": "昨天帮过我的"
+          },
+          {
+            "text": "translates menus fast",
+            "zh": "快速翻译菜单的"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "The woman who sits next to me is from Spain.",
+        "zh": "坐在我旁边的那位女士来自西班牙。"
+      },
+      {
+        "en": "It is the thing that you use to open a bottle.",
+        "zh": "就是你用来开瓶子的那个东西（描述开瓶器）。"
+      },
+      {
+        "en": "This is the cafe that serves oat milk.",
+        "zh": "这就是那家提供燕麦奶的咖啡馆。"
+      }
+    ],
+    "mistake": {
+      "wrong": "The phone who I bought is light.",
+      "right": "The phone that I bought is light.",
+      "reasonZh": "who 只用来指“人”；指“东西/物体”要用 that 或 which。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确词指代“刚才教我英语的老师”：",
+        "sentenceWithBlank": "She is the teacher ___ helped me a lot.",
+        "options": [
+          "which",
+          "who",
+          "where"
+        ],
+        "answer": "who",
+        "explanationZh": "先行词 teacher 是“人”，用 who（或 that）。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“这是我最喜欢的那个公园”：",
+        "wordBank": [
+          "park",
+          "the",
+          "that",
+          "I love.",
+          "This is"
+        ],
+        "answer": "This is the park that I love.",
+        "explanationZh": "that 引导定语从句紧跟在名词 the park 后面。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“我丢了昨天买的伞”：",
+        "wrongSentence": "I lost the umbrella who I bought yesterday.",
+        "options": [
+          "I lost the umbrella that I bought yesterday.",
+          "I lost the umbrella whose I bought yesterday.",
+          "I lost the umbrella what I bought yesterday."
+        ],
+        "answer": "I lost the umbrella that I bought yesterday.",
+        "explanationZh": "umbrella 是物品，不能用 who，要用 that 或 which。"
+      }
+    ]
+  },
+  {
+    "id": "gerund-vs-infinitive",
+    "title": "动名词 doing vs 不定式 to do",
+    "subtitle": "分清 enjoy doing 与 want to do",
+    "oneLineZh": "enjoy / avoid / finish / mind / keep 后面跟动词-ing；want / need / decide / promise / hope 后面跟 to do。",
+    "formula": "enjoy / finish + doing  |  want / decide + to do",
+    "blocks": [
+      {
+        "label": "核心动词",
+        "text": "enjoy / want / avoid",
+        "role": "verb"
+      },
+      {
+        "label": "搭档形式",
+        "text": "reading / to read",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换核心动词，看看后面该加 -ing 还是 to：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择动词",
+        "options": [
+          {
+            "text": "I enjoy",
+            "zh": "我享受 → -ing"
+          },
+          {
+            "text": "I avoid",
+            "zh": "我避免 → -ing"
+          },
+          {
+            "text": "I want",
+            "zh": "我想要 → to"
+          },
+          {
+            "text": "I plan",
+            "zh": "我计划 → to"
+          }
+        ]
+      },
+      {
+        "label": "选择动作",
+        "options": [
+          {
+            "text": "walk",
+            "zh": "散步"
+          },
+          {
+            "text": "cook",
+            "zh": "做饭"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I enjoy listening to English podcasts.",
+        "zh": "我喜欢听英语播客。"
+      },
+      {
+        "en": "We decided to leave a little earlier.",
+        "zh": "我们决定早点出发。"
+      },
+      {
+        "en": "Have you finished packing your bag?",
+        "zh": "你打包完行李了吗？"
+      }
+    ],
+    "mistake": {
+      "wrong": "I enjoy to swim in summer.",
+      "right": "I enjoy swimming in summer.",
+      "reasonZh": "enjoy 后面绝对不能加 to do，固定用 enjoy + doing。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确形式“他避免熬夜太晚”：",
+        "sentenceWithBlank": "He avoids ___ up too late.",
+        "options": [
+          "stay",
+          "to stay",
+          "staying"
+        ],
+        "answer": "staying",
+        "explanationZh": "avoid 固定搭配动名词 -ing 形式。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我决定去游泳”：",
+        "wordBank": [
+          "decided",
+          "I",
+          "swim.",
+          "to"
+        ],
+        "answer": "I decided to swim.",
+        "explanationZh": "decide 后面固定接 to do：decided to swim。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“你介意打开窗户吗？”：",
+        "wrongSentence": "Do you mind to open the window?",
+        "options": [
+          "Do you mind opening the window?",
+          "Do you mind open the window?",
+          "Do you mind opened the window?"
+        ],
+        "answer": "Do you mind opening the window?",
+        "explanationZh": "mind 后面接动词必须用 -ing 形式：Do you mind doing...? "
+      }
+    ]
+  },
+  {
+    "id": "used-to",
+    "title": "过去习惯：used to + 动词原形",
+    "subtitle": "轻松说“我以前常常……（但现在不这样了）”",
+    "oneLineZh": "讲过去和现在的对比超有画面感：used to + 动词原形；注意 be used to doing 则是“习惯于做某事”。",
+    "formula": "used to + 动词原形（过去常做）  |  didn’t use to + 原形",
+    "blocks": [
+      {
+        "label": "主语",
+        "text": "I / She / We",
+        "role": "subject"
+      },
+      {
+        "label": "过去习惯",
+        "text": "used to",
+        "role": "verb"
+      },
+      {
+        "label": "动词原形",
+        "text": "live / drink",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "点击积木表达“过去和现在不一样”的经历：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择主语",
+        "options": [
+          {
+            "text": "I",
+            "zh": "我"
+          },
+          {
+            "text": "We",
+            "zh": "我们"
+          }
+        ]
+      },
+      {
+        "label": "选择昔日习惯",
+        "options": [
+          {
+            "text": "be very shy",
+            "zh": "非常害羞"
+          },
+          {
+            "text": "live near the sea",
+            "zh": "住在海边"
+          },
+          {
+            "text": "drink a lot of soda",
+            "zh": "喝很多汽水"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I used to be afraid of speaking English.",
+        "zh": "我以前很怕说英语。"
+      },
+      {
+        "en": "There used to be a bookstore here.",
+        "zh": "这里以前曾有一家书店。"
+      },
+      {
+        "en": "I did not use to like black coffee.",
+        "zh": "我以前不太喜欢喝美式黑咖啡。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I used to drinking tea every morning.",
+      "right": "I used to drink tea every morning.",
+      "reasonZh": "表示“过去常常”用 used to + 动词原形（drink）；说“现在习惯了”才是 am used to drinking。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选择正确动词“她以前住在北京”：",
+        "sentenceWithBlank": "She used to ___ in Beijing.",
+        "options": [
+          "live",
+          "living",
+          "lived"
+        ],
+        "answer": "live",
+        "explanationZh": "used to 后面接动词原形 live。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“我以前常早起”：",
+        "wordBank": [
+          "up",
+          "to",
+          "early.",
+          "I",
+          "used",
+          "wake"
+        ],
+        "answer": "I used to wake up early.",
+        "explanationZh": "固定结构：主语 + used to + 动词原形。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“我以前不喜欢吃辣”：",
+        "wrongSentence": "I used not like spicy food.",
+        "options": [
+          "I did not use to like spicy food.",
+          "I did not used liking spicy food.",
+          "I do not used to like spicy food."
+        ],
+        "answer": "I did not use to like spicy food.",
+        "explanationZh": "否定句借助 did not，后面的 used 还原为 use to。"
+      }
+    ]
+  },
+  {
+    "id": "imperatives-instructions",
+    "title": "祈使句与操作指令：Always / Never + 动词原形",
+    "subtitle": "设备培训、安全提醒与写 SOP 的黄金句型",
+    "oneLineZh": "省去主语 you，直接用动词原形开头就能发出清晰指令；否定禁止用 Don’t / Never + 动词原形。",
+    "formula": "(Please / Always / Never) + 动词原形 + 对象",
+    "blocks": [
+      {
+        "label": "语气/频度",
+        "text": "Always / Never / Please",
+        "role": "modifier"
+      },
+      {
+        "label": "动词原形",
+        "text": "wear / unplug / check",
+        "role": "verb"
+      },
+      {
+        "label": "对象",
+        "text": "gloves / the cable",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "点击积木组合清晰安全的车间培训指令：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择指令词",
+        "options": [
+          {
+            "text": "Always",
+            "zh": "务必总是"
+          },
+          {
+            "text": "Never",
+            "zh": "绝对不要"
+          },
+          {
+            "text": "Please",
+            "zh": "请"
+          }
+        ]
+      },
+      {
+        "label": "选择动作",
+        "options": [
+          {
+            "text": "wear safety goggles",
+            "zh": "佩戴护目镜"
+          },
+          {
+            "text": "cut power directly",
+            "zh": "直接拔电关机"
+          },
+          {
+            "text": "check ink pressure",
+            "zh": "检查墨水压力"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Always wear gloves when changing ink.",
+        "zh": "换墨盒时务必戴手套。"
+      },
+      {
+        "en": "Never touch a moving conveyor belt.",
+        "zh": "切勿触碰运转中的传送带。"
+      },
+      {
+        "en": "Please press Save before exiting.",
+        "zh": "退出前请点击保存。"
+      }
+    ],
+    "mistake": {
+      "wrong": "Never touches the nozzle! / Not unplug it.",
+      "right": "Never touch the nozzle! / Do not unplug it.",
+      "reasonZh": "祈使句必须使用动词原形；否定用 Do not (Don’t) 或 Never，不能直接加 Not。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选出正确的安全指令“操作前先确认电压”：",
+        "sentenceWithBlank": "___ the voltage before turning it on.",
+        "options": [
+          "Checks",
+          "Check",
+          "Checking"
+        ],
+        "answer": "Check",
+        "explanationZh": "祈使句直接用动词原形 Check 开头。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“千万别直接拔插头”：",
+        "wordBank": [
+          "the",
+          "directly.",
+          "Never",
+          "unplug",
+          "cable"
+        ],
+        "answer": "Never unplug the cable directly.",
+        "explanationZh": "Never + 动词原形 unplug，表达强烈的安全禁止。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“请不要修改这些参数”：",
+        "wrongSentence": "Please not change these settings.",
+        "options": [
+          "Please do not change these settings.",
+          "Please no change these settings.",
+          "Please changes not these settings."
+        ],
+        "answer": "Please do not change these settings.",
+        "explanationZh": "否定祈使句需借助 do not。"
+      }
+    ]
+  },
+  {
+    "id": "reported-speech",
+    "title": "间接引语：He said that ... / She told me to ...",
+    "subtitle": "向领导和团队准确转述客户的话",
+    "oneLineZh": "转述陈述句用 said (that) + 退一级时态；转述要求或指令用 told / asked someone to do。",
+    "formula": "He said (that) ...  |  She told me to + 动词原形",
+    "blocks": [
+      {
+        "label": "转述动词",
+        "text": "said / told me / asked",
+        "role": "verb"
+      },
+      {
+        "label": "内容",
+        "text": "that it worked / to wait",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "选择转述方式与客户反馈：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择转述句头",
+        "options": [
+          {
+            "text": "The manager said",
+            "zh": "经理说（陈述）"
+          },
+          {
+            "text": "The client asked us",
+            "zh": "客户让我们（请求）"
+          }
+        ]
+      },
+      {
+        "label": "选择内容",
+        "options": [
+          {
+            "text": "the print looked sharp",
+            "zh": "喷码很清晰"
+          },
+          {
+            "text": "to double-check the date",
+            "zh": "再核对一下日期"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "He said he was available at two.",
+        "zh": "他说他两点有空。"
+      },
+      {
+        "en": "They asked us to test 100 bottles.",
+        "zh": "他们让我们测试一百个瓶子。"
+      },
+      {
+        "en": "She told me not to change the password.",
+        "zh": "她告诉我不要改密码。"
+      }
+    ],
+    "mistake": {
+      "wrong": "He said me that it works. / She told to wait.",
+      "right": "He told me that it worked. / She told me to wait.",
+      "reasonZh": "said 后不直接接人名（要说 said to me 或 told me）；tell 后面必须接“人”。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选出正确转述动词“她告诉我等五分钟”：",
+        "sentenceWithBlank": "She ___ me to wait five minutes.",
+        "options": [
+          "said",
+          "told",
+          "spoke"
+        ],
+        "answer": "told",
+        "explanationZh": "固定结构：tell someone to do something。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“他让我检查线缆”：",
+        "wordBank": [
+          "check",
+          "me",
+          "the",
+          "He",
+          "to",
+          "asked",
+          "cable."
+        ],
+        "answer": "He asked me to check the cable.",
+        "explanationZh": "ask someone to do：请某人做某事。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“客户说我们需要更多墨水”：",
+        "wrongSentence": "The client said me we need more ink.",
+        "options": [
+          "The client told me we needed more ink.",
+          "The client spoke me we need ink.",
+          "The client told that we need ink."
+        ],
+        "answer": "The client told me we needed more ink.",
+        "explanationZh": "后面接了宾语 me，动词用 told；主句过去时，从句通常退为 needed。"
+      }
+    ]
+  },
+  {
+    "id": "modal-deduction",
+    "title": "推测判断：must be / might be / can’t be",
+    "subtitle": "设备排障与日常猜原因的超地道表达",
+    "oneLineZh": "十有八九确定用 must be；有可能用 might / could be；绝对不可能用 can’t be。",
+    "formula": "It + must / might / can’t + be + 原因",
+    "blocks": [
+      {
+        "label": "把握程度",
+        "text": "must / might / can’t",
+        "role": "verb"
+      },
+      {
+        "label": "判断原因",
+        "text": "a loose cable / clogged",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "根据把握程度判断故障原因：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择把握度",
+        "options": [
+          {
+            "text": "must be",
+            "zh": "肯定是（95%）"
+          },
+          {
+            "text": "might be",
+            "zh": "可能是（50%）"
+          },
+          {
+            "text": "can’t be",
+            "zh": "不可能是（0%）"
+          }
+        ]
+      },
+      {
+        "label": "选择原因",
+        "options": [
+          {
+            "text": "a clogged nozzle",
+            "zh": "喷嘴堵了"
+          },
+          {
+            "text": "a loose sensor wire",
+            "zh": "传感器线松了"
+          },
+          {
+            "text": "a voltage problem",
+            "zh": "电压问题"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "The bottle skipped—it must be the sensor.",
+        "zh": "瓶子漏喷了——肯定是因为传感器。"
+      },
+      {
+        "en": "It might be static noise on the film.",
+        "zh": "可能是薄膜上的静电干扰。"
+      },
+      {
+        "en": "It can’t be empty; we refilled it today.",
+        "zh": "不可能空了；我们今天刚加的墨。"
+      }
+    ],
+    "mistake": {
+      "wrong": "It must not be empty (表“不可能”).",
+      "right": "It can’t be empty.",
+      "reasonZh": "表示“绝对不可能”的推测时，英文用 can’t be，不用 must not be！"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "刚充完电还开不了机，选出“不可能是没电了”：",
+        "sentenceWithBlank": "It ___ be out of battery—I just charged it.",
+        "options": [
+          "must not",
+          "can’t",
+          "might"
+        ],
+        "answer": "can’t",
+        "explanationZh": "否定推测“不可能”固定使用 can’t be。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“可能是个松动的接头”：",
+        "wordBank": [
+          "be",
+          "loose",
+          "It",
+          "connector.",
+          "a",
+          "might"
+        ],
+        "answer": "It might be a loose connector.",
+        "explanationZh": "might be 表示“有可能是……”，留出排查余地。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“你忙了一天肯定累坏了”：",
+        "wrongSentence": "You must tired after working all day.",
+        "options": [
+          "You must be tired after working all day.",
+          "You must being tired after working all day.",
+          "You must to be tired after working all day."
+        ],
+        "answer": "You must be tired after working all day.",
+        "explanationZh": "情态动词 must 后面接形容词必须补上 be。"
+      }
+    ]
+  },
+  {
+    "id": "connectors-contrast",
+    "title": "转折对比连接：although / despite / however",
+    "subtitle": "说话有层次，不再只会用 but",
+    "oneLineZh": "although 后接完整句子；despite 后接名词/动名词；however 放句首并加逗号。",
+    "formula": "although + 句子  |  despite + 名词  |  However, + 句子",
+    "blocks": [
+      {
+        "label": "连接词",
+        "text": "Although / Despite",
+        "role": "modifier"
+      },
+      {
+        "label": "让步内容",
+        "text": "it rained / the rain",
+        "role": "subject"
+      }
+    ],
+    "interactiveDemoPromptZh": "感受不同连接词后面接“句子”还是“名词”：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择连接词",
+        "options": [
+          {
+            "text": "Although",
+            "zh": "后接完整句子"
+          },
+          {
+            "text": "Despite",
+            "zh": "后接名词/动名词"
+          }
+        ]
+      },
+      {
+        "label": "选择后续结果",
+        "options": [
+          {
+            "text": "we finished on time",
+            "zh": "我们还是按时完成了"
+          },
+          {
+            "text": "the print stayed sharp",
+            "zh": "喷码依然清晰"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "Although the line was fast, every code scanned.",
+        "zh": "虽然产线很快，但每个码都能扫出来。"
+      },
+      {
+        "en": "Despite the delay, we arrived before six.",
+        "zh": "尽管延误了，我们六点前还是到了。"
+      },
+      {
+        "en": "It is small. However, it works reliably.",
+        "zh": "它体积小，不过运行非常稳定。"
+      }
+    ],
+    "mistake": {
+      "wrong": "Although I was tired, but I kept going.",
+      "right": "Although I was tired, I kept going.",
+      "reasonZh": "英文铁律：although 和 but 绝不能出现在同一句话里！选一个即可。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选出可接名词短语 the heavy rain 的词：",
+        "sentenceWithBlank": "___ the heavy rain, we got to the factory.",
+        "options": [
+          "Although",
+          "Despite",
+          "But"
+        ],
+        "answer": "Despite",
+        "explanationZh": "despite 是介词，后面接名词短语 the heavy rain。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“虽然他很忙，他还是帮了我们”：",
+        "wordBank": [
+          "he",
+          "Although",
+          "was busy,",
+          "helped us.",
+          "he"
+        ],
+        "answer": "Although he was busy, he helped us.",
+        "explanationZh": "记住去掉多余的 but，主句直接用 he helped us。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“虽然很贵，但质量很好”：",
+        "wrongSentence": "Although it is expensive, but the quality is great.",
+        "options": [
+          "Although it is expensive, the quality is great.",
+          "Although it expensive, but great quality.",
+          "Despite it is expensive, but quality great."
+        ],
+        "answer": "Although it is expensive, the quality is great.",
+        "explanationZh": "删掉多余的 but 即为地道英文。"
+      }
+    ]
+  },
+  {
+    "id": "so-such-too-enough",
+    "title": "程度表达：so / such / too / enough",
+    "subtitle": "把“太快、够稳、这么简单”说得精确地道",
+    "oneLineZh": "so + 形容词；such + (a) 名词；too + 形容词（太……以致于）；形容词 + enough（足够……）。",
+    "formula": "too fast  |  fast enough  |  so clear  |  such a clear code",
+    "blocks": [
+      {
+        "label": "程度词",
+        "text": "so / too / such",
+        "role": "modifier"
+      },
+      {
+        "label": "被修饰词",
+        "text": "fast / clear / tight",
+        "role": "object"
+      }
+    ],
+    "interactiveDemoPromptZh": "切换程度词，感受语气与语序变化：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择表达",
+        "options": [
+          {
+            "text": "too",
+            "zh": "太……（过了头）"
+          },
+          {
+            "text": "so",
+            "zh": "非常/如此"
+          },
+          {
+            "text": "enough",
+            "zh": "足够（放形容词后）"
+          }
+        ]
+      },
+      {
+        "label": "选择形容词",
+        "options": [
+          {
+            "text": "close",
+            "zh": "近（间隙）"
+          },
+          {
+            "text": "bright",
+            "zh": "亮（灯光）"
+          },
+          {
+            "text": "fast",
+            "zh": "快（线速）"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "The printhead is too close to the bottle.",
+        "zh": "喷头离瓶身太近了。"
+      },
+      {
+        "en": "Is the belt stable enough for barcodes?",
+        "zh": "皮带对于喷条码来说够稳吗？"
+      },
+      {
+        "en": "That was such a smooth training session!",
+        "zh": "刚才那场培训真是太顺畅了！"
+      }
+    ],
+    "mistake": {
+      "wrong": "The gap is enough wide. / That is so great idea.",
+      "right": "The gap is wide enough. / That is such a great idea.",
+      "reasonZh": "enough 修饰形容词要放后面（wide enough）；修饰名词短语用 such a。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选出正确表达“这个照明灯够亮了”：",
+        "sentenceWithBlank": "This lamp is ___ for inspection.",
+        "options": [
+          "enough bright",
+          "bright enough",
+          "such bright"
+        ],
+        "answer": "bright enough",
+        "explanationZh": "enough 修饰形容词时必须放在形容词后面。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“那个字号太小了”：",
+        "wordBank": [
+          "is",
+          "small.",
+          "That",
+          "font",
+          "too"
+        ],
+        "answer": "That font is too small.",
+        "explanationZh": "too + 形容词表示“太……（不合适）”。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“他给了我们这么好的建议”：",
+        "wrongSentence": "He gave us so good advice.",
+        "options": [
+          "He gave us such good advice.",
+          "He gave us such a good advice.",
+          "He gave us too good advices."
+        ],
+        "answer": "He gave us such good advice.",
+        "explanationZh": "advice 是不可数名词，前面用 such good advice（不加 a）。"
+      }
+    ]
+  },
+  {
+    "id": "wish-if-only",
+    "title": "表达愿望与遗憾：I wish + 过去式 / had done",
+    "subtitle": "轻松说“要是……就好了”",
+    "oneLineZh": "希望现在不一样用 I wish + 过去式（be 用 were）；后悔过去没做某事用 I wish + had done。",
+    "formula": "I wish + 主语 + 过去式（现在愿望） | had done（过去遗憾）",
+    "blocks": [
+      {
+        "label": "愿望开头",
+        "text": "I wish",
+        "role": "subject"
+      },
+      {
+        "label": "退时态动作",
+        "text": "I had / we were",
+        "role": "verb"
+      }
+    ],
+    "interactiveDemoPromptZh": "点击积木表达“真希望……”：",
+    "interactiveDemoSlots": [
+      {
+        "label": "选择时间感",
+        "options": [
+          {
+            "text": "now",
+            "zh": "针对现在（过去式）"
+          },
+          {
+            "text": "past",
+            "zh": "针对过去（had done）"
+          }
+        ]
+      },
+      {
+        "label": "选择情境",
+        "options": [
+          {
+            "text": "spare",
+            "zh": "多带个备件"
+          },
+          {
+            "text": "english",
+            "zh": "英语更好点"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "en": "I wish I had more time in this city.",
+        "zh": "真希望我在这个城市有更多时间。"
+      },
+      {
+        "en": "I wish I had taken a photo before leaving.",
+        "zh": "真希望离开前我拍了张照片。"
+      },
+      {
+        "en": "She wishes it were not so humid today.",
+        "zh": "她真希望今天没这么潮湿。"
+      }
+    ],
+    "mistake": {
+      "wrong": "I wish I have a taller bracket now.",
+      "right": "I wish I had a taller bracket now.",
+      "reasonZh": "wish 后面表与现实相反的愿望，动词要退一级用过去式 had。"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "promptZh": "选出正确形式“真希望我知道答案”：",
+        "sentenceWithBlank": "I wish I ___ the answer right now.",
+        "options": [
+          "know",
+          "knew",
+          "will know"
+        ],
+        "answer": "knew",
+        "explanationZh": "针对现在的虚拟愿望，动词用一般过去式 knew。"
+      },
+      {
+        "type": "build",
+        "promptZh": "拼出“真希望我带了手套”：",
+        "wordBank": [
+          "had",
+          "gloves.",
+          "wish",
+          "I",
+          "I",
+          "brought"
+        ],
+        "answer": "I wish I had brought gloves.",
+        "explanationZh": "针对过去的遗憾用 I wish + had + 过去分词。"
+      },
+      {
+        "type": "fix",
+        "promptZh": "改正“我真希望现在天气暖和点”：",
+        "wrongSentence": "I wish the weather is warmer now.",
+        "options": [
+          "I wish the weather were warmer now.",
+          "I wish the weather will be warmer now.",
+          "I wish the weather being warmer now."
+        ],
+        "answer": "I wish the weather were warmer now.",
+        "explanationZh": "wish 从句中 be 动词常用 were 表虚拟。"
+      }
+    ]
+  }
+]

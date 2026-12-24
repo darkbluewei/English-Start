@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-24T04:26:41.135Z",
+  "counts": {
+    "alphabet": 26,
+    "phonics": 15,
+    "vocab": 1000,
+    "phrases": 521,
+    "grammar": 36,
+    "scenarios": 34,
+    "speeches": 10,
+    "slang": 56,
+    "naturalSpeech": 48
+  },
+  "sizesBytes": {
+    "alphabet.json": 11398,
+    "phonics.json": 18009,
+    "vocab.json": 624988,
+    "phrases.json": 1051739,
+    "grammar.json": 119559,
+    "scenarios.json": 107463,
+    "speeches.json": 137158,
+    "slang.json": 71817,
+    "natural_speech.json": 184079
+  }
+}

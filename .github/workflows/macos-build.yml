@@ -1,0 +1,74 @@
+name: macOS Native Build & Package
+
+on:
+  push:
+    branches: ["main", "master"]
+    paths:
+      - "macos/**"
+      - "scripts/export-macos-bundle.ts"
+      - ".github/workflows/macos-build.yml"
+  pull_request:
+    paths:
+      - "macos/**"
+      - "scripts/export-macos-bundle.ts"
+      - ".github/workflows/macos-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    name: Build & Test Swift 6 macOS App
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 16 (Swift 6)
+        run: |
+          if [ -d "/Applications/Xcode_16.2.app" ]; then
+            sudo xcode-select -s "/Applications/Xcode_16.2.app"
+          elif [ -d "/Applications/Xcode_16.app" ]; then
+            sudo xcode-select -s "/Applications/Xcode_16.app"
+          fi
+          xcodebuild -version
+          swift --version
+
+      - name: Run SwiftPM Unit Tests (Swift 6 Strict Concurrency)
+        run: swift test --package-path macos/Packages/EnglishPlanetKit
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        working-directory: macos
+        run: xcodegen generate
+
+      - name: Build Universal macOS .app (arm64 + x86_64)
+        run: |
+          xcodebuild \
+            -project macos/EnglishPlanetMac.xcodeproj \
+            -scheme EnglishPlanetMac \
+            -configuration Release \
+            -derivedDataPath macos/build \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package .app & .dmg Artifacts
+        run: |
+          mkdir -p macos/dist
+          APP_PATH="macos/build/Build/Products/Release/EnglishPlanetMac.app"
+          test -d "$APP_PATH"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "macos/dist/EnglishPlanetMac-Universal.zip"
+          hdiutil create -volname "零基础英语口语星球" -srcfolder "$APP_PATH" -ov -format UDZO "macos/dist/EnglishPlanetMac-Universal.dmg"
+
+      - name: Upload macOS Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnglishPlanetMac-Universal
+          path: |
+            macos/dist/EnglishPlanetMac-Universal.zip
+            macos/dist/EnglishPlanetMac-Universal.dmg
+          retention-days: 30
