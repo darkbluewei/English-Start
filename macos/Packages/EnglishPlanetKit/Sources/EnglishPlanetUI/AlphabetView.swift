@@ -8,7 +8,7 @@ final class LetterTracingNSView: NSView {
     private let guideLayer = CAShapeLayer()
     private let replayLayer = CAShapeLayer()
     private let userLayer = CAShapeLayer()
-    private let userPath = CGMutablePath()
+    private var userPath = CGMutablePath()
 
     private var guideSVG: String = ""
     private var guideSamples: [NormalizedPoint] = []
@@ -149,7 +149,7 @@ final class LetterTracingNSView: NSView {
 
     private func clearDrawing(notify: Bool = true) {
         userSamples.removeAll(keepingCapacity: true)
-        userPath.removeAll()
+        userPath = CGMutablePath()
         userLayer.path = nil
         replayLayer.removeAllAnimations()
         replayLayer.strokeEnd = 0

@@ -12,6 +12,14 @@ private func seededSlice<T>(_ items: [T], count: Int, seed: Int) -> [T] {
     return out
 }
 
+private func deterministicSortKey(_ text: String, salt: Int, modulus: Int) -> Int {
+    var sum = 0
+    for byte in text.utf8 {
+        sum = sum &+ Int(byte)
+    }
+    return abs(sum &+ salt) % max(1, modulus)
+}
+
 // MARK: 1. 单词记忆翻牌
 struct MemoryFlipGameView: View {
     @Bindable var vm: AppViewModel
@@ -68,8 +76,9 @@ struct MemoryFlipGameView: View {
             deck.append(Card(id: "\(w.id)_en", pairId: w.id, text: w.word, isEnglish: true))
             deck.append(Card(id: "\(w.id)_zh", pairId: w.id, text: "\(w.emoji) \(w.meaning)", isEnglish: false))
         }
+        let salt = seed * 19
         cards = deck.sorted { a, b in
-            ((a.id.utf8.reduce(0) { $0 &+ Int($1) }) &+ seed * 19) % 41 < ((b.id.utf8.reduce(0) { $0 &+ Int($1) }) &+ seed * 19) % 41
+            deterministicSortKey(a.id, salt: salt, modulus: 41) < deterministicSortKey(b.id, salt: salt, modulus: 41)
         }
     }
 
@@ -196,9 +205,14 @@ struct SentenceFactoryGameView: View {
                 ContentUnavailableView("暂无短语数据", systemImage: "hammer")
             } else {
                 let target = list[min(round, list.count - 1)]
-                let tokens = target.en.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: "!", with: "").replacingOccurrences(of: "?", with: "").split(separator: " ").map(String.init)
-                let bank = tokens.sorted { a, b in
-                    ((a.utf8.reduce(0) { $0 &+ Int($1) }) &+ round * 13 + seed) % 29 < ((b.utf8.reduce(0) { $0 &+ Int($1) }) &+ round * 13 + seed) % 29
+                let cleaned = target.en
+                    .replacingOccurrences(of: ".", with: "")
+                    .replacingOccurrences(of: "!", with: "")
+                    .replacingOccurrences(of: "?", with: "")
+                let tokens: [String] = cleaned.split(separator: " ").map(String.init)
+                let salt = round * 13 + seed
+                let bank: [String] = tokens.sorted { a, b in
+                    deterministicSortKey(a, salt: salt, modulus: 29) < deterministicSortKey(b, salt: salt, modulus: 29)
                 }
 
                 VStack(spacing: 16) {
@@ -415,8 +429,9 @@ struct WordMatchGameView: View {
     @State private var eliminated: Set<String> = []
 
     var body: some View {
-        let shuffledZh = words.sorted { a, b in
-            ((a.id.utf8.reduce(0) { $0 &+ Int($1) }) &+ seed * 11) % 31 < ((b.id.utf8.reduce(0) { $0 &+ Int($1) }) &+ seed * 11) % 31
+        let salt = seed * 11
+        let shuffledZh: [VocabItem] = words.sorted { a, b in
+            deterministicSortKey(a.id, salt: salt, modulus: 31) < deterministicSortKey(b.id, salt: salt, modulus: 31)
         }
         VStack(spacing: 16) {
             Text("先点左侧英文，再点右侧中文快速消除（\(eliminated.count) / \(words.count)）")
@@ -617,7 +632,15 @@ struct GrammarRocketGameView: View {
     @State private var feedback: String?
 
     private var exercises: [GrammarTopicItem.Exercise] {
-        let all = (vm.bundle?.grammar ?? []).flatMap { $0.exercises ?? [] }.filter { $0.type == "choice" && ($0.options?.count ?? 0) >= 2 }
+        let topics: [GrammarTopicItem] = vm.bundle?.grammar ?? []
+        var all: [GrammarTopicItem.Exercise] = []
+        for topic in topics {
+            for ex in topic.exercises ?? [] {
+                if ex.type == "choice", let opts = ex.options, opts.count >= 2 {
+                    all.append(ex)
+                }
+            }
+        }
         return seededSlice(all, count: 6, seed: seed)
     }
 
