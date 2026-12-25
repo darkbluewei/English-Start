@@ -145,7 +145,7 @@ struct DomainCoreTests {
 
         let s4 = try await store.markPackCompleted("自我介绍")
         #expect(s4.completedPacks == ["自我介绍"])
-        #expect(s4.xp == 5 + 6 + 10 + 25)
+        #expect(s4.xp == 46)
     }
 
     @Test("Phase 3 curriculum datasets load completely: scenarios, natural speech, slang, and 11 games")
