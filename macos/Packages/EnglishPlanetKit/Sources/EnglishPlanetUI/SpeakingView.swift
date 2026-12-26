@@ -110,12 +110,30 @@ public struct SpeakingWorkspaceView: View {
                                         HStack(spacing: 12) {
                                             Text("匹配得分：\(score.scorePercent) 分")
                                                 .font(.headline.monospacedDigit())
-                                                .foregroundStyle(score.scorePercent >= 70 ? .green : .orange)
-                                            if !score.missedWords.isEmpty {
-                                                Text("待加强词：\(score.missedWords.joined(separator: ", "))")
-                                                    .font(.caption)
-                                                    .foregroundStyle(.secondary)
+                                                .foregroundStyle(score.scorePercent >= 70 ? Color.green : Color.orange)
+                                            Text(score.ratingLabel)
+                                                .font(.callout)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                        if !score.missedWords.isEmpty {
+                                            Text("待加强词：\(score.missedWords.joined(separator: ", "))")
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                        if !score.chinlishPronunciationTips.isEmpty {
+                                            VStack(alignment: .leading, spacing: 4) {
+                                                Label("外教口型纠音提示", systemImage: "mouth.fill")
+                                                    .font(.caption.bold())
+                                                    .foregroundStyle(Color.orange)
+                                                ForEach(score.chinlishPronunciationTips, id: \.self) { tip in
+                                                    Text("• \(tip)")
+                                                        .font(.caption)
+                                                        .foregroundStyle(.primary)
+                                                }
                                             }
+                                            .padding(8)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                                         }
                                     }
                                 }
@@ -207,6 +225,14 @@ public struct SpeakingWorkspaceView: View {
                                 Button("慢速") { vm.speak(line.en, slowOverride: true) }
                                     .buttonStyle(.bordered)
                                     .controlSize(.small)
+                                Button {
+                                    vm.speakShadowing(line.en)
+                                } label: {
+                                    Label("影子跟读", systemImage: "waveform")
+                                }
+                                .buttonStyle(.bordered)
+                                .tint(.purple)
+                                .controlSize(.small)
                                 Button {
                                     vm.recognizer.toggleRecording(
                                         targetID: line.id,

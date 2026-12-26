@@ -175,6 +175,37 @@ struct DomainCoreTests {
         let empty = SpeechScorer.evaluate(expected: "Hello world", spoken: "")
         #expect(empty.scorePercent == 0)
         #expect(empty.missedWords.count == 2)
+
+        let reduction = SpeechScorer.evaluate(expected: "I am going to want to do it", spoken: "I'm gonna wanna do it")
+        #expect(reduction.scorePercent >= 95)
+
+        let negAndWill = SpeechScorer.evaluate(expected: "I did not know we will go and let us start", spoken: "I didn't know we'll go and let's start")
+        #expect(negAndWill.scorePercent == 100)
+    }
+
+    @Test("SpeechScorer generates targeted pronunciation tips for Mandarin speakers")
+    func speechScorerPronunciationTips() {
+        let tips = SpeechScorer.generatePronunciationTips(for: ["three", "very", "world", "friends"])
+        #expect(tips.count == 3)
+        #expect(tips.contains(where: { $0.contains("th") }))
+        #expect(tips.contains(where: { $0.contains("v") }))
+        #expect(tips.contains(where: { $0.contains("r") }))
+
+        let endTips = SpeechScorer.generatePronunciationTips(for: ["asked", "friends"])
+        #expect(endTips.contains(where: { $0.contains("词尾辅音") }))
+    }
+
+    @Test("SRS 3-tier rating skips introductory period for easy words")
+    func srsEasyRatingSkipsIntro() {
+        let easyNew = SRSEngine.updatedRecord(existing: nil, itemId: "v_easy", type: "vocab", rating: .easy)
+        #expect(easyNew.intervalIndex >= 3)
+        #expect(easyNew.mastery >= 3)
+        let preview = SRSEngine.previewNextInterval(record: nil, rating: .easy)
+        #expect(preview.days >= 7)
+
+        let again = SRSEngine.updatedRecord(existing: easyNew, itemId: "v_easy", type: "vocab", rating: .again)
+        #expect(again.status == .relearn)
+        #expect(again.intervalIndex == 0)
     }
 
     @Test("SwiftData PersistenceStore tracks Phase 3 mastery and keeps highest game scores")

@@ -154,9 +154,21 @@ public final class AppViewModel {
         )
     }
 
+    public func speakShadowing(_ text: String) {
+        speech.speakShadowing(
+            text,
+            accent: profile.voiceAccent,
+            voiceIdentifier: profile.voiceIdentifier
+        )
+    }
+
     public func rateItem(id: String, type: String, isCorrect: Bool) async {
+        await rateItem(id: id, type: type, rating: isCorrect ? .good : .again)
+    }
+
+    public func rateItem(id: String, type: String, rating: SRSRating) async {
         do {
-            profile = try await store.recordSRSRating(itemId: id, type: type, isCorrect: isCorrect)
+            profile = try await store.recordSRSRating(itemId: id, type: type, rating: rating)
             if selectedSection != .review {
                 refreshDueReviewItems(resetIndex: false)
             }

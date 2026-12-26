@@ -68,6 +68,10 @@ public actor PersistenceStore {
     }
 
     public func recordSRSRating(itemId: String, type: String, isCorrect: Bool) throws -> UserProfileSnapshot {
+        try recordSRSRating(itemId: itemId, type: type, rating: isCorrect ? .good : .again)
+    }
+
+    public func recordSRSRating(itemId: String, type: String, rating: SRSRating) throws -> UserProfileSnapshot {
         let key = "\(type):\(itemId)"
         let predicate = #Predicate<SRSRecordEntity> { $0.itemKey == key }
         let existingEntity = try modelContext.fetch(FetchDescriptor(predicate: predicate)).first
@@ -75,7 +79,7 @@ public actor PersistenceStore {
             existing: existingEntity?.toDTO(),
             itemId: itemId,
             type: type,
-            isCorrect: isCorrect
+            rating: rating
         )
 
         if let existingEntity {
@@ -91,7 +95,11 @@ public actor PersistenceStore {
         }
 
         let profile = try ensureProfileEntity()
-        profile.xp += isCorrect ? 6 : 2
+        switch rating {
+        case .again: profile.xp += 2
+        case .good: profile.xp += 6
+        case .easy: profile.xp += 8
+        }
         try modelContext.save()
         return try loadSnapshot()
     }

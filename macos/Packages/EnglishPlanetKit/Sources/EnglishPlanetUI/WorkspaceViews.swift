@@ -5,6 +5,24 @@ import UniformTypeIdentifiers
 
 public struct HomeOverviewView: View {
     @Bindable var vm: AppViewModel
+    @State private var tipOffset: Int = 0
+
+    private var pitfallPhrases: [PhraseItem] {
+        let candidates = vm.allPhrases.filter {
+            let err = ($0.chinglishError ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let corr = ($0.correctExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            return !err.isEmpty && !corr.isEmpty
+        }
+        return candidates.isEmpty ? vm.allPhrases : candidates
+    }
+
+    private var activePitfall: PhraseItem? {
+        let list = pitfallPhrases
+        guard !list.isEmpty else { return nil }
+        let daySeed = Calendar.current.ordinality(of: .day, in: .year, for: .now) ?? 1
+        let idx = (daySeed + tipOffset) % list.count
+        return list[idx]
+    }
 
     public var body: some View {
         ScrollView {
@@ -13,7 +31,7 @@ public struct HomeOverviewView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("你好，\(vm.profile.nickname)")
                             .font(.largeTitle.bold())
-                        Text("零基础英语口语星球 macOS 原生客户端 · 本地离线题库已就绪")
+                        Text("每天开口 10 分钟，比死背两小时管用得多 · 本地离线题库已就绪")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -27,11 +45,112 @@ public struct HomeOverviewView: View {
                     .controlSize(.large)
                 }
 
+                GroupBox("今日 10 分钟外教通关计划（按顺序点完即可收工）") {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 12)], spacing: 12) {
+                        DailyPlanStepCard(
+                            step: "第 1 步 · 3 分钟",
+                            title: "科学复习清零",
+                            subtitle: vm.dueReviewItems.isEmpty ? "今日无积压卡片，热身 8 词即可" : "先消化 \(vm.dueReviewItems.count) 条到期卡片，支持盲听与看中说英",
+                            systemImage: "arrow.clockwise.heart.fill",
+                            tint: .green
+                        ) {
+                            vm.selectedSection = .review
+                        }
+                        DailyPlanStepCard(
+                            step: "第 2 步 · 2 分钟",
+                            title: "自然口语解码",
+                            subtitle: "练 1 组缩约/连读（已掌握 \(vm.profile.masteredNaturalSpeech.count)/\(vm.bundle?.naturalSpeech.count ?? 48)）",
+                            systemImage: "ear.and.waveform",
+                            tint: .blue
+                        ) {
+                            vm.selectedSection = .naturalSpeech
+                        }
+                        DailyPlanStepCard(
+                            step: "第 3 步 · 3 分钟",
+                            title: "情景对话实战",
+                            subtitle: "选 1 个场景点「影子跟读」开口（已通 \(vm.profile.completedScenarios.count)/\(vm.bundle?.scenarios.count ?? 34)）",
+                            systemImage: "mic.fill",
+                            tint: .orange
+                        ) {
+                            vm.selectedSection = .speaking
+                        }
+                        DailyPlanStepCard(
+                            step: "第 4 步 · 2 分钟",
+                            title: "俚语与中式避坑",
+                            subtitle: "刷 1 条老外真说法，避免生硬直译（已掌握 \(vm.profile.masteredSlang.count)/\(vm.bundle?.slang.count ?? 56)）",
+                            systemImage: "exclamationmark.bubble.fill",
+                            tint: .purple
+                        ) {
+                            vm.selectedSection = .slang
+                        }
+                    }
+                    .padding(6)
+                }
+
+                if let tip = activePitfall {
+                    GroupBox {
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack {
+                                Label("外教提醒：中国人最爱说错的 1 句话", systemImage: "lightbulb.max.fill")
+                                    .font(.headline)
+                                    .foregroundStyle(.orange)
+                                Spacer()
+                                Button {
+                                    tipOffset += 1
+                                } label: {
+                                    Label("换一条", systemImage: "arrow.triangle.2.circlepath")
+                                }
+                                .buttonStyle(.bordered)
+                                .controlSize(.small)
+                            }
+
+                            if let chErr = tip.chinglishError, !chErr.isEmpty {
+                                Text("× 常见误区：\(chErr)")
+                                    .font(.callout)
+                                    .foregroundStyle(.red)
+                            }
+                            let nativeLine = (tip.correctExpression ?? "").isEmpty ? tip.en : (tip.correctExpression ?? tip.en)
+                            HStack(spacing: 10) {
+                                Text("✓ 地道表达：\(nativeLine)")
+                                    .font(.title3.weight(.semibold))
+                                    .foregroundStyle(.green)
+                                    .speakable(nativeLine, vm: vm)
+                                Spacer()
+                                Button {
+                                    vm.speakShadowing(nativeLine)
+                                } label: {
+                                    Label("影子跟读", systemImage: "waveform")
+                                }
+                                .buttonStyle(.bordered)
+                                .controlSize(.small)
+                            }
+                            Text("中文意思：\(tip.zh) · 场景：\(tip.scene)")
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                            if !tip.mistakeTip.isEmpty {
+                                Text("外教拆解：\(tip.mistakeTip)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(6)
+                    }
+                }
+
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 14)], spacing: 14) {
-                    StatCardView(title: "高频词汇库", value: "\(vm.allVocabWords.count)", subtitle: "含自定义 \(vm.profile.customVocabWords.count) 词", systemImage: "books.vertical.fill", tint: .blue)
-                    StatCardView(title: "日常口语库", value: "\(vm.allPhrases.count)", subtitle: "含自定义 \(vm.profile.customPhrases.count) 句", systemImage: "bubble.left.and.bubble.right.fill", tint: .orange)
-                    StatCardView(title: "待复习队列", value: "\(vm.dueReviewItems.count)", subtitle: "艾宾浩斯智能调度", systemImage: "arrow.clockwise.heart.fill", tint: .green)
-                    StatCardView(title: "累计经验值", value: "\(vm.profile.xp) XP", subtitle: "连续学习 \(vm.profile.streakDays) 天", systemImage: "flame.fill", tint: .purple)
+                    StatCardView(title: "高频词汇库", value: "\(vm.allVocabWords.count)", subtitle: "点击进入 · 含自定义 \(vm.profile.customVocabWords.count) 词", systemImage: "books.vertical.fill", tint: .blue) {
+                        vm.selectedSection = .vocab
+                    }
+                    StatCardView(title: "日常口语库", value: "\(vm.allPhrases.count)", subtitle: "点击进入 · 含自定义 \(vm.profile.customPhrases.count) 句", systemImage: "bubble.left.and.bubble.right.fill", tint: .orange) {
+                        vm.selectedSection = .phrases
+                    }
+                    StatCardView(title: "待复习队列", value: "\(vm.dueReviewItems.count)", subtitle: "点击开练 · 三档艾宾浩斯", systemImage: "arrow.clockwise.heart.fill", tint: .green) {
+                        vm.selectedSection = .review
+                    }
+                    StatCardView(title: "累计经验值", value: "\(vm.profile.xp) XP", subtitle: "点击查看 · 连续学习 \(vm.profile.streakDays) 天", systemImage: "flame.fill", tint: .purple) {
+                        vm.selectedSection = .progress
+                    }
                 }
 
                 GroupBox("每日励志金句（支持联网 AI 生成与本地降级）") {
@@ -46,7 +165,7 @@ public struct HomeOverviewView: View {
                             HStack {
                                 Text("— \(quote.author)")
                                     .font(.caption)
-                                    .foregroundStyle(.tertiary)
+                                    .foregroundStyle(.secondary)
                                 Spacer()
                                 Button {
                                     vm.speak(quote.quoteEn)
@@ -80,30 +199,83 @@ public struct HomeOverviewView: View {
     }
 }
 
+private struct DailyPlanStepCard: View {
+    let step: String
+    let title: String
+    let subtitle: String
+    let systemImage: String
+    let tint: Color
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Image(systemName: systemImage)
+                        .foregroundStyle(tint)
+                    Text(step)
+                        .font(.caption.bold())
+                        .foregroundStyle(tint)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+            }
+            .frame(maxWidth: .infinity, minHeight: 88, alignment: .leading)
+            .padding(12)
+            .background(tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .strokeBorder(tint.opacity(0.22), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 private struct StatCardView: View {
     let title: String
     let value: String
     let subtitle: String
     let systemImage: String
     let tint: Color
+    let action: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Image(systemName: systemImage)
-                    .foregroundStyle(tint)
-                Text(title)
-                    .font(.headline)
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Image(systemName: systemImage)
+                        .foregroundStyle(tint)
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Image(systemName: "arrow.up.right")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Text(value)
+                    .font(.title.bold().monospacedDigit())
+                    .foregroundStyle(.primary)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
-            Text(value)
-                .font(.title.bold().monospacedDigit())
-            Text(subtitle)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+        .buttonStyle(.plain)
     }
 }
 
@@ -626,14 +798,21 @@ public struct PhrasesBrowserView: View {
     }
 }
 
+private enum ReviewMode: String, CaseIterable {
+    case enToZh = "看英想中"
+    case zhToEn = "看中说英"
+    case blindListen = "盲听挑战"
+}
+
 public struct ReviewSessionView: View {
     @Bindable var vm: AppViewModel
     @State private var showAnswer: Bool = false
+    @State private var reviewMode: ReviewMode = .enToZh
 
     public var body: some View {
         let queue = vm.dueReviewItems
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(spacing: 22) {
                 if queue.isEmpty {
                     ContentUnavailableView(
                         "今日复习已清零",
@@ -658,16 +837,23 @@ public struct ReviewSessionView: View {
                         .buttonStyle(.borderedProminent)
                     }
                     .padding(36)
-                    .frame(maxWidth: 520)
+                    .frame(maxWidth: 600)
                     .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
                     .padding(.top, 36)
                 } else {
                     let current = queue[vm.currentReviewIndex]
-                    HStack {
-                        Text("科学复习进度：\(vm.currentReviewIndex + 1) / \(queue.count)")
+                    HStack(spacing: 12) {
+                        Text("复习进度：\(vm.currentReviewIndex + 1) / \(queue.count)")
                             .font(.callout.monospacedDigit())
                             .foregroundStyle(.secondary)
                         Spacer()
+                        Picker("回忆模式", selection: $reviewMode) {
+                            ForEach(ReviewMode.allCases, id: \.self) { m in
+                                Text(m.rawValue).tag(m)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .frame(maxWidth: 270)
                         Button("刷新队列") {
                             showAnswer = false
                             vm.refreshDueReviewItems(resetIndex: true)
@@ -675,124 +861,258 @@ public struct ReviewSessionView: View {
                         .buttonStyle(.bordered)
                         .controlSize(.small)
                     }
-                    .frame(maxWidth: 560)
+                    .frame(maxWidth: 600)
 
                     ProgressView(value: Double(vm.currentReviewIndex), total: Double(max(1, queue.count)))
-                        .frame(maxWidth: 560)
+                        .frame(maxWidth: 600)
 
                     VStack(spacing: 16) {
-                        Text(current.type == "phrase" ? "短语表达" : "核心单词")
-                            .font(.caption.bold())
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 3)
-                            .background(.quaternary, in: Capsule())
-
-                        Text(current.title)
-                            .font(.largeTitle.bold())
-                            .multilineTextAlignment(.center)
-                            .speakable(current.title, vm: vm)
-
-                        if !current.ipa.isEmpty {
-                            Text(current.ipa)
-                                .font(.callout)
+                        HStack(spacing: 8) {
+                            Text(current.type == "phrase" ? "短语表达" : "核心单词")
+                                .font(.caption.bold())
                                 .foregroundStyle(.secondary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 3)
+                                .background(.quaternary, in: Capsule())
+                            Text(reviewMode.rawValue)
+                                .font(.caption.bold())
+                                .foregroundStyle(Color.blue)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 3)
+                                .background(Color.blue.opacity(0.12), in: Capsule())
                         }
 
-                        Button {
-                            vm.speak(current.title)
-                        } label: {
-                            Label("朗读发音 (Space)", systemImage: "speaker.wave.2.fill")
-                        }
-                        .keyboardShortcut(.space, modifiers: [])
-
-                        Divider()
-                            .padding(.horizontal, 12)
-
-                        VStack(spacing: 8) {
-                            if showAnswer {
-                                Text(current.subtitle)
-                                    .font(.title2.weight(.semibold))
-                                    .foregroundStyle(.blue)
-                                    .multilineTextAlignment(.center)
-                                if !current.contextHint.isEmpty {
-                                    Text(current.contextHint)
-                                        .font(.callout)
-                                        .foregroundStyle(.secondary)
-                                        .multilineTextAlignment(.center)
-                                }
-                            } else {
-                                Button("显示中文释义与提示") {
-                                    showAnswer = true
-                                }
-                                .buttonStyle(.borderedProminent)
+                        if reviewMode == .enToZh {
+                            Text(current.title)
+                                .font(.largeTitle.bold())
+                                .multilineTextAlignment(.center)
+                                .speakable(current.title, vm: vm)
+                            if !current.ipa.isEmpty {
+                                Text(current.ipa)
+                                    .font(.callout)
+                                    .foregroundStyle(.secondary)
                             }
+                            Button {
+                                vm.speak(current.title)
+                            } label: {
+                                Label("朗读发音 (Space)", systemImage: "speaker.wave.2.fill")
+                            }
+                            .keyboardShortcut(.space, modifiers: [])
+
+                            Divider().padding(.horizontal, 12)
+
+                            VStack(spacing: 8) {
+                                if showAnswer {
+                                    Text(current.subtitle)
+                                        .font(.title2.weight(.semibold))
+                                        .foregroundStyle(Color.blue)
+                                        .multilineTextAlignment(.center)
+                                    if !current.contextHint.isEmpty {
+                                        Text(current.contextHint)
+                                            .font(.callout)
+                                            .foregroundStyle(.secondary)
+                                            .multilineTextAlignment(.center)
+                                    }
+                                } else {
+                                    Button("显示中文释义与提示") {
+                                        showAnswer = true
+                                    }
+                                    .buttonStyle(.borderedProminent)
+                                }
+                            }
+                            .frame(minHeight: 74, alignment: .center)
+                        } else if reviewMode == .zhToEn {
+                            Text(current.subtitle)
+                                .font(.largeTitle.bold())
+                                .multilineTextAlignment(.center)
+                            if !current.contextHint.isEmpty {
+                                Text("语境提示：\(current.contextHint)")
+                                    .font(.callout)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.center)
+                            }
+                            Text("先尝试大声说出英文，再揭晓核对")
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+
+                            Divider().padding(.horizontal, 12)
+
+                            VStack(spacing: 8) {
+                                if showAnswer {
+                                    Text(current.title)
+                                        .font(.title.bold())
+                                        .foregroundStyle(Color.blue)
+                                        .multilineTextAlignment(.center)
+                                        .speakable(current.title, vm: vm)
+                                    if !current.ipa.isEmpty {
+                                        Text(current.ipa)
+                                            .font(.callout)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    HStack(spacing: 10) {
+                                        Button {
+                                            vm.speak(current.title)
+                                        } label: {
+                                            Label("朗读核对 (Space)", systemImage: "speaker.wave.2.fill")
+                                        }
+                                        .keyboardShortcut(.space, modifiers: [])
+                                        Button {
+                                            vm.speakShadowing(current.title)
+                                        } label: {
+                                            Label("影子跟读", systemImage: "waveform")
+                                        }
+                                        .buttonStyle(.bordered)
+                                    }
+                                } else {
+                                    Button("我已开口尝试 · 显示地道英文") {
+                                        showAnswer = true
+                                        vm.speak(current.title)
+                                    }
+                                    .buttonStyle(.borderedProminent)
+                                    .keyboardShortcut(.space, modifiers: [])
+                                }
+                            }
+                            .frame(minHeight: 86, alignment: .center)
+                        } else {
+                            Button {
+                                vm.speak(current.title, slowOverride: false)
+                            } label: {
+                                Label("播放原声盲听 (Space)", systemImage: "ear.and.waveform")
+                                    .font(.title3.weight(.semibold))
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
+                            .keyboardShortcut(.space, modifiers: [])
+
+                            Button {
+                                vm.speak(current.title, slowOverride: true)
+                            } label: {
+                                Label("慢速听一遍 (0.65x)", systemImage: "tortoise.fill")
+                            }
+                            .buttonStyle(.bordered)
+
+                            Divider().padding(.horizontal, 12)
+
+                            VStack(spacing: 8) {
+                                if showAnswer {
+                                    Text(current.title)
+                                        .font(.title.bold())
+                                        .foregroundStyle(Color.primary)
+                                        .multilineTextAlignment(.center)
+                                        .speakable(current.title, vm: vm)
+                                    if !current.ipa.isEmpty {
+                                        Text(current.ipa)
+                                            .font(.callout)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Text(current.subtitle)
+                                        .font(.title3.weight(.semibold))
+                                        .foregroundStyle(Color.blue)
+                                        .multilineTextAlignment(.center)
+                                    if !current.contextHint.isEmpty {
+                                        Text(current.contextHint)
+                                            .font(.callout)
+                                            .foregroundStyle(.secondary)
+                                            .multilineTextAlignment(.center)
+                                    }
+                                } else {
+                                    Text("只用耳朵听意思，不看字！")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                    Button("揭晓原文与释义") {
+                                        showAnswer = true
+                                    }
+                                    .buttonStyle(.bordered)
+                                }
+                            }
+                            .frame(minHeight: 90, alignment: .center)
                         }
-                        .frame(minHeight: 74, alignment: .center)
                     }
                     .padding(32)
-                    .frame(maxWidth: 560)
+                    .frame(maxWidth: 600)
                     .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
 
-                    HStack(spacing: 16) {
-                        Button("1 · 需要重学") {
+                    HStack(spacing: 12) {
+                        Button("1 · 忘了重学") {
                             let target = current
                             showAnswer = false
                             vm.currentReviewIndex += 1
                             Task {
-                                await vm.rateItem(id: target.id, type: target.type, isCorrect: false)
+                                await vm.rateItem(id: target.id, type: target.type, rating: .again)
                             }
                         }
                         .keyboardShortcut("1", modifiers: [])
                         .buttonStyle(.bordered)
                         .controlSize(.large)
 
-                        Button("2 · 记得牢 (巩固)") {
+                        Button("2 · 记得巩固") {
                             let target = current
                             showAnswer = false
                             vm.currentReviewIndex += 1
                             Task {
-                                await vm.rateItem(id: target.id, type: target.type, isCorrect: true)
+                                await vm.rateItem(id: target.id, type: target.type, rating: .good)
                             }
                         }
                         .keyboardShortcut("2", modifiers: [])
                         .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+
+                        Button("3 · 太熟了 (7天+)") {
+                            let target = current
+                            showAnswer = false
+                            vm.currentReviewIndex += 1
+                            Task {
+                                await vm.rateItem(id: target.id, type: target.type, rating: .easy)
+                            }
+                        }
+                        .keyboardShortcut("3", modifiers: [])
+                        .buttonStyle(.bordered)
+                        .tint(.green)
                         .controlSize(.large)
                     }
 
                     let rec = vm.profile.srsRecords[current.id]
                     let status = SRSEngine.status(for: rec)
                     let acc = SRSEngine.accuracyPercent(for: rec)
-                    let nextRight = SRSEngine.previewNextInterval(record: rec, isCorrect: true)
-                    let nextWrong = SRSEngine.previewNextInterval(record: rec, isCorrect: false)
-                    GroupBox("艾宾浩斯记忆状态与下次间隔预览") {
-                        HStack(spacing: 24) {
+                    let nextAgain = SRSEngine.previewNextInterval(record: rec, rating: .again)
+                    let nextGood = SRSEngine.previewNextInterval(record: rec, rating: .good)
+                    let nextEasy = SRSEngine.previewNextInterval(record: rec, rating: .easy)
+                    GroupBox("艾宾浩斯记忆状态与三档下次间隔预览") {
+                        HStack(spacing: 20) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("阶段：\(status.label)").font(.callout.weight(.semibold))
                                 Text("掌握度：\(rec?.mastery ?? 0) / 5 · 正确率 \(acc)%")
                                     .font(.caption.monospacedDigit())
                                     .foregroundStyle(.secondary)
                             }
-                            Divider().frame(height: 30)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("按 1（重学）：\(nextWrong.label)")
+                            Divider().frame(height: 44)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("按 1（重学）：\(nextAgain.label)")
                                     .font(.caption)
-                                    .foregroundStyle(.orange)
-                                Text("按 2（记得牢）：\(nextRight.label)")
+                                    .foregroundStyle(Color.orange)
+                                Text("按 2（巩固）：\(nextGood.label)")
                                     .font(.caption)
-                                    .foregroundStyle(.green)
+                                    .foregroundStyle(Color.blue)
+                                Text("按 3（太熟）：\(nextEasy.label)")
+                                    .font(.caption)
+                                    .foregroundStyle(Color.green)
                             }
                             Spacer()
                         }
                         .padding(6)
                     }
-                    .frame(maxWidth: 560)
+                    .frame(maxWidth: 600)
                 }
             }
             .padding(32)
             .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onChange(of: reviewMode) { _, _ in
+            showAnswer = false
+        }
     }
 }
 

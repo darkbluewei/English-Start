@@ -113,6 +113,47 @@ public final class SpeechCoordinator {
         synthesizer.speak(utterance)
     }
 
+    /// Plays a coaching shadowing sequence: natural pace -> breathing pause to repeat aloud -> slow breakdown.
+    public func speakShadowing(
+        _ text: String,
+        accent: VoiceAccent = .us,
+        voiceIdentifier: String = ""
+    ) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+
+        stop()
+
+        let resolvedVoice: AVSpeechSynthesisVoice?
+        if !voiceIdentifier.isEmpty, let exact = AVSpeechSynthesisVoice(identifier: voiceIdentifier) {
+            resolvedVoice = exact
+        } else if let best = AVSpeechSynthesisVoice.speechVoices()
+            .filter({ $0.language.lowercased().hasPrefix(accent.rawValue.lowercased()) })
+            .sorted(by: { $0.quality.rawValue > $1.quality.rawValue })
+            .first {
+            resolvedVoice = best
+        } else {
+            resolvedVoice = AVSpeechSynthesisVoice(language: accent.rawValue)
+        }
+
+        let natural = AVSpeechUtterance(string: trimmed)
+        natural.voice = resolvedVoice
+        natural.rate = AVSpeechUtteranceDefaultSpeechRate * 0.96
+        natural.pitchMultiplier = 1.02
+        natural.postUtteranceDelay = 1.35
+
+        let slowRepeat = AVSpeechUtterance(string: trimmed)
+        slowRepeat.voice = resolvedVoice
+        slowRepeat.rate = AVSpeechUtteranceMinimumSpeechRate + 0.15
+        slowRepeat.pitchMultiplier = 1.01
+
+        activeText = trimmed
+        highlightedRange = nil
+        isSpeaking = true
+        synthesizer.speak(natural)
+        synthesizer.speak(slowRepeat)
+    }
+
     public func stop() {
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)

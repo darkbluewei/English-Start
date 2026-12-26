@@ -1,5 +1,11 @@
 import Foundation
 
+public enum SRSRating: String, Sendable, CaseIterable {
+    case again
+    case good
+    case easy
+}
+
 public enum SRSEngine {
     /// Matches web SRS_INTERVAL_DAYS = [0, 1, 3, 7, 14, 30]
     public static let intervalDays: [Int] = [0, 1, 3, 7, 14, 30]
@@ -23,24 +29,35 @@ public enum SRSEngine {
     }
 
     public static func previewNextInterval(record: SRSRecordDTO?, isCorrect: Bool) -> (days: Int, label: String) {
-        if !isCorrect {
+        previewNextInterval(record: record, rating: isCorrect ? .good : .again)
+    }
+
+    public static func previewNextInterval(record: SRSRecordDTO?, rating: SRSRating) -> (days: Int, label: String) {
+        switch rating {
+        case .again:
             return (0, "2分钟后优先重学")
-        }
-        let existingIdx = record?.intervalIndex ?? 0
-        let existingMastery = record?.mastery ?? 0
-        let total = (record?.correctCount ?? 0) + (record?.wrongCount ?? 0) + 1
-        let acc = Double((record?.correctCount ?? 0) + 1) / Double(total)
+        case .easy:
+            let existingIdx = record?.intervalIndex ?? 0
+            let nextIdx = max(3, min(intervalDays.count - 1, existingIdx + 2))
+            let days = intervalDays[nextIdx]
+            return (days, "\(days) 天后再见（已跳过入门）")
+        case .good:
+            let existingIdx = record?.intervalIndex ?? 0
+            let existingMastery = record?.mastery ?? 0
+            let total = (record?.correctCount ?? 0) + (record?.wrongCount ?? 0) + 1
+            let acc = Double((record?.correctCount ?? 0) + 1) / Double(total)
 
-        var nextIdx = min(intervalDays.count - 1, existingIdx + 1)
-        if acc >= 0.9 && existingMastery >= 2 && nextIdx < intervalDays.count - 1 && existingIdx >= 1 {
-            nextIdx = min(intervalDays.count - 1, nextIdx + 1)
-        } else if acc < 0.6 && existingIdx >= 2 {
-            nextIdx = max(1, existingIdx)
-        }
+            var nextIdx = min(intervalDays.count - 1, existingIdx + 1)
+            if acc >= 0.9 && existingMastery >= 2 && nextIdx < intervalDays.count - 1 && existingIdx >= 1 {
+                nextIdx = min(intervalDays.count - 1, nextIdx + 1)
+            } else if acc < 0.6 && existingIdx >= 2 {
+                nextIdx = max(1, existingIdx)
+            }
 
-        let days = intervalDays[nextIdx]
-        let label = days == 0 ? "4小时后当天巩固" : "\(days) 天后复习"
-        return (days, label)
+            let days = intervalDays[nextIdx]
+            let label = days == 0 ? "4小时后当天巩固" : "\(days) 天后复习"
+            return (days, label)
+        }
     }
 
     public static func updatedRecord(
@@ -50,8 +67,25 @@ public enum SRSEngine {
         isCorrect: Bool,
         now: Date = .now
     ) -> SRSRecordDTO {
+        updatedRecord(
+            existing: existing,
+            itemId: itemId,
+            type: type,
+            rating: isCorrect ? .good : .again,
+            now: now
+        )
+    }
+
+    public static func updatedRecord(
+        existing: SRSRecordDTO?,
+        itemId: String,
+        type: String,
+        rating: SRSRating,
+        now: Date = .now
+    ) -> SRSRecordDTO {
         let nowMs = Int64(now.timeIntervalSince1970 * 1000)
-        let preview = previewNextInterval(existing: existing, isCorrect: isCorrect)
+        let preview = previewNextInterval(record: existing, rating: rating)
+        let isCorrect = rating != .again
         let nextReviewMs: Int64
         if !isCorrect {
             nextReviewMs = nowMs + 120_000 // 2 minutes
@@ -66,7 +100,13 @@ public enum SRSEngine {
         let prevMastery = existing?.mastery ?? 0
         let prevIntervalIdx = existing?.intervalIndex ?? 0
 
-        let nextMastery = isCorrect ? min(5, prevMastery + 1) : max(0, prevMastery - 1)
+        let nextMastery: Int
+        switch rating {
+        case .again: nextMastery = max(0, prevMastery - 1)
+        case .good: nextMastery = min(5, prevMastery + 1)
+        case .easy: nextMastery = min(5, max(3, prevMastery + 2))
+        }
+
         let nextIntervalIdx: Int
         if !isCorrect {
             nextIntervalIdx = 0
@@ -87,9 +127,5 @@ public enum SRSEngine {
         )
         draft.status = status(for: draft)
         return draft
-    }
-
-    private static func previewNextInterval(existing: SRSRecordDTO?, isCorrect: Bool) -> (days: Int, label: String) {
-        previewNextInterval(record: existing, isCorrect: isCorrect)
     }
 }
