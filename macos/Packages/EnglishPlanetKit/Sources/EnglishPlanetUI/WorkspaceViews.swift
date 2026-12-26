@@ -142,7 +142,14 @@ public struct VocabBrowserView: View {
             .padding(.vertical, 10)
             .background(.bar)
 
-            List(filtered, selection: $vm.selectedVocab) { word in
+            List(filtered, id: \.id, selection: Binding<String?>(
+                get: { vm.selectedVocab?.id },
+                set: { nextID in
+                    if let nextID, let found = filtered.first(where: { $0.id == nextID }) {
+                        vm.selectVocab(found, openInspector: true)
+                    }
+                }
+            )) { word in
                 HStack(spacing: 12) {
                     Text(word.emoji)
                         .font(.title2)
@@ -158,7 +165,7 @@ public struct VocabBrowserView: View {
                                     .font(.caption2.bold())
                                     .padding(.horizontal, 6)
                                     .padding(.vertical, 1)
-                                    .background(.green.opacity(0.16), in: Capsule())
+                                    .background(Color.green.opacity(0.16), in: Capsule())
                             }
                         }
                         Text("\(word.pos) \(word.meaning)")
@@ -173,16 +180,22 @@ public struct VocabBrowserView: View {
                     }
                     .buttonStyle(.borderless)
                 }
-                .tag(Optional(word))
                 .padding(.vertical, 4)
             }
         }
     }
 }
 
+private enum PhraseStudyMode: String, CaseIterable {
+    case list = "口语列表"
+    case card = "卡片精学"
+}
+
 public struct PhrasesBrowserView: View {
     @Bindable var vm: AppViewModel
     @State private var selectedCategory: String = "全部"
+    @State private var mode: PhraseStudyMode = .list
+    @State private var cardIndex: Int = 0
 
     private var categories: [String] {
         let base = Array(Set(vm.allPhrases.map(\.category))).sorted()
@@ -197,16 +210,35 @@ public struct PhrasesBrowserView: View {
         }
     }
 
+    private func syncInspectorToCurrentCard() {
+        let list = filtered
+        guard !list.isEmpty else { return }
+        let safeIdx = ((cardIndex % list.count) + list.count) % list.count
+        let item = list[safeIdx]
+        if vm.selectedPhrase?.id != item.id {
+            vm.selectPhrase(item, openInspector: false)
+        }
+    }
+
     public var body: some View {
         VStack(spacing: 0) {
-            HStack {
+            HStack(spacing: 12) {
+                Picker("模式", selection: $mode) {
+                    ForEach(PhraseStudyMode.allCases, id: \.self) { m in
+                        Text(m.rawValue).tag(m)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 220)
+
                 Picker("场景分类", selection: $selectedCategory) {
                     ForEach(categories, id: \.self) { c in
                         Text(c).tag(c)
                     }
                 }
                 .pickerStyle(.menu)
-                .frame(maxWidth: 240)
+                .frame(maxWidth: 200)
+
                 Spacer()
                 Text("共 \(filtered.count) 句")
                     .font(.callout.monospacedDigit())
@@ -216,29 +248,343 @@ public struct PhrasesBrowserView: View {
             .padding(.vertical, 10)
             .background(.bar)
 
-            List(filtered, selection: $vm.selectedPhrase) { item in
-                HStack(alignment: .top, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 4) {
+            Divider()
+
+            if mode == .list {
+                phraseListView
+            } else {
+                phraseCardView
+            }
+        }
+        .onChange(of: selectedCategory) { _, _ in
+            cardIndex = 0
+            if mode == .card { syncInspectorToCurrentCard() }
+        }
+        .onChange(of: mode) { _, nextMode in
+            if nextMode == .card { syncInspectorToCurrentCard() }
+        }
+        .onChange(of: cardIndex) { _, _ in
+            if mode == .card { syncInspectorToCurrentCard() }
+        }
+    }
+
+    private var phraseListView: some View {
+        let rows = Array(filtered.enumerated())
+        return List(rows, id: \.element.id, selection: Binding<String?>(
+            get: { vm.selectedPhrase?.id },
+            set: { nextID in
+                if let nextID, let found = filtered.first(where: { $0.id == nextID }) {
+                    vm.selectPhrase(found, openInspector: true)
+                }
+            }
+        )) { idx, item in
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
                         Text(item.en)
                             .font(.headline)
-                        Text(item.zh)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                        Text("\(item.category) · \(item.scene)")
-                            .font(.caption)
-                            .foregroundStyle(.tertiary)
+                        Text(item.register)
+                            .font(.caption2.bold())
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 1)
+                            .background(Color.orange.opacity(0.14), in: Capsule())
+                            .foregroundStyle(Color.orange)
+                        if item.isCustomImported == true {
+                            Text("已导入")
+                                .font(.caption2.bold())
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 1)
+                                .background(Color.green.opacity(0.16), in: Capsule())
+                        }
                     }
-                    Spacer()
-                    Button {
-                        vm.speak(item.en)
-                    } label: {
-                        Image(systemName: "speaker.wave.2")
-                    }
-                    .buttonStyle(.borderless)
+                    Text(item.zh)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text("\(item.ipa) · \(item.category) · \(item.scene)")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
                 }
-                .tag(Optional(item))
-                .padding(.vertical, 4)
+                Spacer()
+                Button {
+                    vm.selectPhrase(item, openInspector: true)
+                    cardIndex = idx
+                    mode = .card
+                } label: {
+                    Label("卡片", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                        .font(.caption)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+
+                Button {
+                    vm.speak(item.en)
+                } label: {
+                    Image(systemName: "speaker.wave.2")
+                }
+                .buttonStyle(.borderless)
             }
+            .contentShape(Rectangle())
+            .onTapGesture(count: 2) {
+                vm.selectPhrase(item, openInspector: true)
+                cardIndex = idx
+                mode = .card
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
+    private var phraseCardView: some View {
+        ScrollView {
+            let list = filtered
+            if list.isEmpty {
+                ContentUnavailableView("当前分类暂无短语", systemImage: "bubble.left.and.bubble.right")
+                    .padding(40)
+            } else {
+                let safeIdx = ((cardIndex % list.count) + list.count) % list.count
+                let item = list[safeIdx]
+                let record = vm.profile.srsRecords[item.id]
+                let status = SRSEngine.status(for: record)
+
+                VStack(spacing: 18) {
+                    HStack {
+                        Text("卡片进度：\(safeIdx + 1) / \(list.count)")
+                            .font(.callout.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button {
+                            mode = .list
+                        } label: {
+                            Label("返回列表", systemImage: "list.bullet")
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                    }
+                    .frame(maxWidth: 700)
+
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack(spacing: 8) {
+                            Text(item.category)
+                                .font(.caption.bold())
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Color.blue.opacity(0.12), in: Capsule())
+                                .foregroundStyle(Color.blue)
+                            Text("语体：\(item.register)")
+                                .font(.caption.bold())
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Color.orange.opacity(0.14), in: Capsule())
+                                .foregroundStyle(Color.orange)
+                            Text(status.label)
+                                .font(.caption)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Color.green.opacity(0.12), in: Capsule())
+                                .foregroundStyle(Color.green)
+                            Spacer()
+                            Button {
+                                Task { await vm.toggleBookmarkPhrase(item.id) }
+                            } label: {
+                                Label(
+                                    vm.profile.bookmarkedPhrases.contains(item.id) ? "已收藏" : "收藏",
+                                    systemImage: vm.profile.bookmarkedPhrases.contains(item.id) ? "star.fill" : "star"
+                                )
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                        }
+
+                        Text(item.en).font(.title.bold())
+                        if !item.ipa.isEmpty {
+                            Text(item.ipa).font(.callout).foregroundStyle(.secondary)
+                        }
+                        Text(item.zh).font(.title3.weight(.semibold)).foregroundStyle(.blue)
+                        Text("场景：\(item.scene)").font(.callout).foregroundStyle(.secondary)
+
+                        HStack(spacing: 10) {
+                            Button { vm.speak(item.en, slowOverride: false) } label: {
+                                Label("标准朗读", systemImage: "speaker.wave.2.fill")
+                            }
+                            .buttonStyle(.borderedProminent)
+                            Button { vm.speak(item.en, slowOverride: true) } label: {
+                                Label("慢速 0.65x", systemImage: "tortoise.fill")
+                            }
+                            .buttonStyle(.bordered)
+                        }
+
+                        if item.formalVersion != nil || item.neutralVersion != nil || item.casualVersion != nil {
+                            GroupBox("三档正式度对比（正式 / 中性 / 随意）") {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    if let v = item.formalVersion, !v.isEmpty {
+                                        registerRow(label: "正式", text: v, tint: .indigo)
+                                    }
+                                    if let v = item.neutralVersion, !v.isEmpty {
+                                        registerRow(label: "中性", text: v, tint: .blue)
+                                    }
+                                    if let v = item.casualVersion, !v.isEmpty {
+                                        registerRow(label: "随意", text: v, tint: .orange)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(4)
+                            }
+                        }
+
+                        if let reply = item.toneReply, !reply.isEmpty {
+                            GroupBox("怎么自然回应") {
+                                Text(reply).font(.callout)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(4)
+                            }
+                        }
+
+                        if !item.alternatives.isEmpty {
+                            GroupBox("地道替代表达") {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    ForEach(item.alternatives, id: \.self) { alt in
+                                        HStack {
+                                            Text("• \(alt)").font(.callout)
+                                            Spacer()
+                                            Button { vm.speak(alt) } label: {
+                                                Image(systemName: "speaker.wave.2")
+                                            }
+                                            .buttonStyle(.borderless)
+                                        }
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(4)
+                            }
+                        }
+
+                        if let chErr = item.chinglishError, !chErr.isEmpty {
+                            GroupBox("中式英语避坑") {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text("⚠ \(chErr)").font(.callout).foregroundStyle(.orange)
+                                    if let corr = item.correctExpression, !corr.isEmpty {
+                                        Text("✓ 地道说法：\(corr)").font(.callout.weight(.semibold)).foregroundStyle(.green)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(4)
+                            }
+                        }
+
+                        if let wnt = item.whenNotToUse, !wnt.isEmpty {
+                            GroupBox("何时不要使用") {
+                                Text(wnt).font(.callout).foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(4)
+                            }
+                        }
+
+                        if let rounds = item.dialogueRounds, !rounds.isEmpty {
+                            GroupBox("多角色实战对话（\(rounds.count) 轮）") {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    ForEach(Array(rounds.enumerated()), id: \.offset) { _, round in
+                                        HStack(alignment: .top, spacing: 10) {
+                                            Text(round.name)
+                                                .font(.caption.bold())
+                                                .foregroundStyle(round.speaker == "A" ? Color.blue : Color.orange)
+                                                .frame(width: 44, alignment: .leading)
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(round.en).font(.callout.weight(.medium))
+                                                Text(round.zh).font(.caption).foregroundStyle(.secondary)
+                                            }
+                                            Spacer()
+                                            Button { vm.speak(round.en) } label: {
+                                                Image(systemName: "speaker.wave.2")
+                                            }
+                                            .buttonStyle(.borderless)
+                                        }
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(4)
+                            }
+                        } else {
+                            GroupBox("情景小对话") {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text("A: \(item.dialogue.speakerA)")
+                                    Text(item.dialogue.speakerAZh).font(.caption).foregroundStyle(.secondary)
+                                    Divider()
+                                    Text("B: \(item.dialogue.speakerB)")
+                                    Text(item.dialogue.speakerBZh).font(.caption).foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(4)
+                            }
+                        }
+
+                        if !item.mistakeTip.isEmpty {
+                            GroupBox("易错与记忆提示") {
+                                Text(item.mistakeTip).font(.callout)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(4)
+                            }
+                        }
+                    }
+                    .padding(28)
+                    .frame(maxWidth: 700, alignment: .leading)
+                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
+
+                    HStack(spacing: 12) {
+                        Button {
+                            cardIndex = (safeIdx - 1 + list.count) % list.count
+                        } label: {
+                            Label("上一句", systemImage: "chevron.left")
+                        }
+                        .buttonStyle(.bordered)
+
+                        Button("不熟 · 稍后重学") {
+                            Task {
+                                await vm.rateItem(id: item.id, type: "phrase", isCorrect: false)
+                                cardIndex = (safeIdx + 1) % list.count
+                            }
+                        }
+                        .buttonStyle(.bordered)
+
+                        Button("认识 · 加入巩固") {
+                            Task {
+                                await vm.rateItem(id: item.id, type: "phrase", isCorrect: true)
+                                cardIndex = (safeIdx + 1) % list.count
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+
+                        Button {
+                            cardIndex = (safeIdx + 1) % list.count
+                        } label: {
+                            Label("下一句", systemImage: "chevron.right")
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .onAppear { syncInspectorToCurrentCard() }
+    }
+
+    private func registerRow(label: String, text: String, tint: Color) -> some View {
+        HStack(alignment: .center, spacing: 8) {
+            Text(label)
+                .font(.caption2.bold())
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(tint.opacity(0.14), in: Capsule())
+                .foregroundStyle(tint)
+                .frame(width: 40)
+            Text(text).font(.callout)
+            Spacer()
+            Button { vm.speak(text) } label: {
+                Image(systemName: "speaker.wave.2")
+            }
+            .buttonStyle(.borderless)
         }
     }
 }
@@ -480,7 +826,7 @@ public struct SearchWorkspaceView: View {
             Section("单词匹配 (\(matchedVocab.count))") {
                 ForEach(matchedVocab.prefix(80)) { w in
                     Button {
-                        vm.selectedVocab = w
+                        vm.selectVocab(w, openInspector: true)
                         vm.speak(w.word)
                     } label: {
                         HStack {
@@ -492,6 +838,9 @@ public struct SearchWorkspaceView: View {
                             Text(w.theme)
                                 .font(.caption)
                                 .foregroundStyle(.tertiary)
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                         }
                     }
                     .buttonStyle(.plain)
@@ -501,12 +850,21 @@ public struct SearchWorkspaceView: View {
             Section("短语匹配 (\(matchedPhrases.count))") {
                 ForEach(matchedPhrases.prefix(80)) { p in
                     Button {
-                        vm.selectedPhrase = p
+                        vm.selectPhrase(p, openInspector: true)
                         vm.speak(p.en)
                     } label: {
-                        VStack(alignment: .leading) {
-                            Text(p.en).font(.headline)
-                            Text(p.zh).font(.subheadline).foregroundStyle(.secondary)
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(p.en).font(.headline)
+                                Text(p.zh).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(p.category)
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                         }
                     }
                     .buttonStyle(.plain)
@@ -524,6 +882,57 @@ public struct ProgressWorkspaceView: View {
 
     public var body: some View {
         Form {
+            Section("电脑语音、音色与朗读设置") {
+                Picker("默认口音", selection: Binding(
+                    get: { vm.profile.voiceAccent },
+                    set: { accent in Task { await vm.updatePreferences(voiceAccent: accent) } }
+                )) {
+                    ForEach(VoiceAccent.allCases, id: \.self) { accent in
+                        Text(accent.label).tag(accent)
+                    }
+                }
+
+                Picker("系统英文朗读音色", selection: Binding(
+                    get: { vm.profile.voiceIdentifier },
+                    set: { id in Task { await vm.updatePreferences(voiceIdentifier: id) } }
+                )) {
+                    Text("自动选择最佳音色").tag("")
+                    ForEach(vm.speech.availableEnglishVoices) { voice in
+                        Text("\(voice.name) (\(voice.language))\(voice.isEnhancedOrPremium ? " ★" : "")").tag(voice.id)
+                    }
+                }
+
+                HStack(spacing: 12) {
+                    Button {
+                        vm.speak("Hello! Welcome to English Planet. Let's practice speaking naturally together.")
+                    } label: {
+                        Label("试听当前音色", systemImage: "play.circle.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+
+                    Button {
+                        vm.speech.refreshVoices()
+                    } label: {
+                        Label("刷新音色列表（\(vm.speech.availableEnglishVoices.count)）", systemImage: "arrow.clockwise")
+                    }
+                    .buttonStyle(.bordered)
+                }
+
+                Text("提示：可在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音」下载更多带 ★ 的增强型或 Siri 英文音色，完成后点击刷新。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                Toggle("默认慢速朗读（0.65x）", isOn: Binding(
+                    get: { vm.profile.speechRateSlow },
+                    set: { slow in Task { await vm.updatePreferences(speechRateSlow: slow) } }
+                ))
+
+                Toggle("开启答对/答错提示音效", isOn: Binding(
+                    get: { vm.sfx.isEnabled },
+                    set: { enabled in vm.sfx.isEnabled = enabled }
+                ))
+            }
+
             Section("学习概览") {
                 LabeledContent("学习者昵称", value: vm.profile.nickname)
                 LabeledContent("累计 XP", value: "\(vm.profile.xp)")
@@ -639,76 +1048,337 @@ public struct DetailInspectorView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if vm.selectedSection == .review {
+                if vm.selectedSection == .review || vm.inspectorFocus == .review {
                     reviewInspectorContent
-                } else if let word = vm.selectedVocab, vm.selectedSection == .vocab || vm.selectedSection == .search {
-                    HStack {
-                        Text("\(word.emoji) \(word.word)")
-                            .font(.title2.bold())
-                        Spacer()
-                        Button {
-                            Task { await vm.toggleBookmarkVocab(word.id) }
-                        } label: {
-                            Image(systemName: vm.profile.bookmarkedVocab.contains(word.id) ? "star.fill" : "star")
-                                .foregroundStyle(.orange)
-                        }
-                        .buttonStyle(.borderless)
-                    }
-                    Text("\(word.ipa) · \(word.pos)")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                    Text(word.meaning)
-                        .font(.title3.weight(.medium))
-
-                    HStack {
-                        Button("标准朗读") { vm.speak(word.word, slowOverride: false) }
-                        Button("慢速朗读") { vm.speak(word.word, slowOverride: true) }
-                    }
-
-                    if !word.example.isEmpty {
-                        GroupBox("例句与搭配") {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(word.example)
-                                Text(word.exampleZh).font(.callout).foregroundStyle(.secondary)
-                                if !word.collocation.isEmpty {
-                                    Text("常见搭配：\(word.collocation)").font(.caption).foregroundStyle(.blue)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                    }
-
-                    if !word.confusableTip.isEmpty {
-                        GroupBox("记忆提示") {
-                            Text(word.confusableTip).font(.callout)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                    }
+                } else if vm.inspectorFocus == .vocab, let word = vm.selectedVocab {
+                    vocabInspectorContent(word)
+                } else if vm.inspectorFocus == .phrase, let phrase = vm.selectedPhrase {
+                    phraseInspectorContent(phrase)
+                } else if let word = vm.selectedVocab {
+                    vocabInspectorContent(word)
                 } else if let phrase = vm.selectedPhrase {
-                    Text(phrase.en)
-                        .font(.title3.bold())
-                    Text(phrase.zh)
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
-                    Button("朗读整句") { vm.speak(phrase.en) }
-                    GroupBox("情景小对话") {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("A: \(phrase.dialogue.speakerA)")
-                            Text(phrase.dialogue.speakerAZh).font(.caption).foregroundStyle(.secondary)
-                            Divider()
-                            Text("B: \(phrase.dialogue.speakerB)")
-                            Text(phrase.dialogue.speakerBZh).font(.caption).foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+                    phraseInspectorContent(phrase)
                 } else {
-                    ContentUnavailableView("选择一个词条", systemImage: "sidebar.right", description: Text("在列表中选中单词或短语后，此处将固定展示音标、例句与记忆曲线。"))
+                    ContentUnavailableView("选择一个词条", systemImage: "sidebar.right", description: Text("在列表中选中单词或短语后，此处将展示音标、双例句、搭配、用法与记忆曲线。"))
                 }
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private func vocabInspectorContent(_ word: VocabItem) -> some View {
+        let record = vm.profile.srsRecords[word.id]
+        let status = SRSEngine.status(for: record)
+        let acc = SRSEngine.accuracyPercent(for: record)
+        let nextRight = SRSEngine.previewNextInterval(record: record, isCorrect: true)
+
+        HStack(alignment: .top) {
+            Text("\(word.emoji) \(word.word)")
+                .font(.title2.bold())
+            Spacer()
+            Button {
+                Task { await vm.toggleBookmarkVocab(word.id) }
+            } label: {
+                Image(systemName: vm.profile.bookmarkedVocab.contains(word.id) ? "star.fill" : "star")
+                    .foregroundStyle(.orange)
+            }
+            .buttonStyle(.borderless)
+            .help("收藏或取消收藏")
+        }
+
+        Text("\(word.ipa) · \(word.pos)")
+            .font(.callout)
+            .foregroundStyle(.secondary)
+
+        HStack(spacing: 6) {
+            if let cefr = word.cefr, !cefr.isEmpty {
+                Text(cefr)
+                    .font(.caption2.bold())
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.indigo.opacity(0.14), in: Capsule())
+                    .foregroundStyle(Color.indigo)
+            }
+            if let tier = word.freqTier, !tier.isEmpty {
+                Text(tier)
+                    .font(.caption2)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color.secondary.opacity(0.14), in: Capsule())
+            }
+            Text(word.theme)
+                .font(.caption2)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Color.blue.opacity(0.12), in: Capsule())
+                .foregroundStyle(Color.blue)
+        }
+
+        Text(word.meaning)
+            .font(.title3.weight(.semibold))
+
+        HStack(spacing: 8) {
+            Button("标准朗读") { vm.speak(word.word, slowOverride: false) }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+            Button("慢速 0.65x") { vm.speak(word.word, slowOverride: true) }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+        }
+
+        if !word.example.isEmpty {
+            GroupBox("例句 1") {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(word.example).font(.callout.weight(.medium))
+                    Text(word.exampleZh).font(.caption).foregroundStyle(.secondary)
+                    Button { vm.speak(word.example) } label: {
+                        Label("朗读例句", systemImage: "speaker.wave.2")
+                            .font(.caption2)
+                    }
+                    .buttonStyle(.borderless)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if let ex2 = word.example2, !ex2.isEmpty {
+            GroupBox("例句 2") {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(ex2).font(.callout.weight(.medium))
+                    if let ex2Zh = word.example2Zh, !ex2Zh.isEmpty {
+                        Text(ex2Zh).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Button { vm.speak(ex2) } label: {
+                        Label("朗读例句", systemImage: "speaker.wave.2")
+                            .font(.caption2)
+                    }
+                    .buttonStyle(.borderless)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if !word.collocation.isEmpty {
+            GroupBox("常见搭配") {
+                HStack {
+                    Text(word.collocation)
+                        .font(.callout)
+                        .foregroundStyle(.blue)
+                    Spacer()
+                    Button {
+                        vm.speak(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "))
+                    } label: {
+                        Image(systemName: "speaker.wave.2")
+                    }
+                    .buttonStyle(.borderless)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        let syns = word.synonyms ?? []
+        let ants = word.antonyms ?? []
+        if !syns.isEmpty || !ants.isEmpty {
+            GroupBox("近义 / 反义词") {
+                VStack(alignment: .leading, spacing: 6) {
+                    if !syns.isEmpty {
+                        Text("近义：\(syns.joined(separator: "、"))").font(.caption)
+                    }
+                    if !ants.isEmpty {
+                        Text("反义：\(ants.joined(separator: "、"))").font(.caption)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if !word.confusableTip.isEmpty {
+            GroupBox("易混辨析与记忆提示") {
+                Text(word.confusableTip)
+                    .font(.callout)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if let extra = word.themes, !extra.isEmpty {
+            GroupBox("关联主题") {
+                Text(extra.joined(separator: " · "))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        GroupBox("艾宾浩斯记忆状态") {
+            VStack(alignment: .leading, spacing: 6) {
+                LabeledContent("状态", value: status.label)
+                LabeledContent("掌握度", value: "\(record?.mastery ?? 0) / 5")
+                ProgressView(value: Double(record?.mastery ?? 0), total: 5.0)
+                LabeledContent("正确率", value: "\(acc)%")
+                LabeledContent("下次巩固", value: nextRight.label)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder
+    private func phraseInspectorContent(_ phrase: PhraseItem) -> some View {
+        let record = vm.profile.srsRecords[phrase.id]
+        let status = SRSEngine.status(for: record)
+
+        HStack(alignment: .top) {
+            Text(phrase.en)
+                .font(.title3.bold())
+            Spacer()
+            Button {
+                Task { await vm.toggleBookmarkPhrase(phrase.id) }
+            } label: {
+                Image(systemName: vm.profile.bookmarkedPhrases.contains(phrase.id) ? "star.fill" : "star")
+                    .foregroundStyle(.orange)
+            }
+            .buttonStyle(.borderless)
+        }
+
+        if !phrase.ipa.isEmpty {
+            Text(phrase.ipa).font(.caption).foregroundStyle(.secondary)
+        }
+        Text(phrase.zh).font(.headline).foregroundStyle(.blue)
+
+        HStack(spacing: 6) {
+            Text(phrase.category)
+                .font(.caption2.bold())
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Color.blue.opacity(0.12), in: Capsule())
+                .foregroundStyle(Color.blue)
+            Text(phrase.register)
+                .font(.caption2.bold())
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Color.orange.opacity(0.14), in: Capsule())
+                .foregroundStyle(Color.orange)
+            Text(status.label)
+                .font(.caption2)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Color.green.opacity(0.12), in: Capsule())
+                .foregroundStyle(Color.green)
+        }
+
+        Text("场景：\(phrase.scene)").font(.caption).foregroundStyle(.secondary)
+
+        HStack(spacing: 8) {
+            Button("标准朗读") { vm.speak(phrase.en, slowOverride: false) }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+            Button("慢速 0.65x") { vm.speak(phrase.en, slowOverride: true) }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+        }
+
+        if phrase.formalVersion != nil || phrase.neutralVersion != nil || phrase.casualVersion != nil {
+            GroupBox("正式度对比") {
+                VStack(alignment: .leading, spacing: 6) {
+                    if let v = phrase.formalVersion, !v.isEmpty {
+                        Text("正式：\(v)").font(.caption)
+                    }
+                    if let v = phrase.neutralVersion, !v.isEmpty {
+                        Text("中性：\(v)").font(.caption)
+                    }
+                    if let v = phrase.casualVersion, !v.isEmpty {
+                        Text("随意：\(v)").font(.caption)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if let reply = phrase.toneReply, !reply.isEmpty {
+            GroupBox("怎么自然回应") {
+                Text(reply).font(.caption)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if !phrase.alternatives.isEmpty {
+            GroupBox("地道替代表达") {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(phrase.alternatives, id: \.self) { alt in
+                        HStack {
+                            Text("• \(alt)").font(.caption)
+                            Spacer()
+                            Button { vm.speak(alt) } label: {
+                                Image(systemName: "speaker.wave.2")
+                                    .font(.caption2)
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if let chErr = phrase.chinglishError, !chErr.isEmpty {
+            GroupBox("中式英语避坑") {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("⚠ \(chErr)").font(.caption).foregroundStyle(.orange)
+                    if let corr = phrase.correctExpression, !corr.isEmpty {
+                        Text("✓ \(corr)").font(.caption.weight(.semibold)).foregroundStyle(.green)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if let wnt = phrase.whenNotToUse, !wnt.isEmpty {
+            GroupBox("何时不要使用") {
+                Text(wnt).font(.caption).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if let rounds = phrase.dialogueRounds, !rounds.isEmpty {
+            GroupBox("情景对话（\(rounds.count) 轮）") {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(Array(rounds.enumerated()), id: \.offset) { _, round in
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack {
+                                Text("\(round.name): \(round.en)").font(.caption.weight(.medium))
+                                Spacer()
+                                Button { vm.speak(round.en) } label: {
+                                    Image(systemName: "speaker.wave.2").font(.caption2)
+                                }
+                                .buttonStyle(.borderless)
+                            }
+                            Text(round.zh).font(.caption2).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } else {
+            GroupBox("情景小对话") {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("A: \(phrase.dialogue.speakerA)")
+                    Text(phrase.dialogue.speakerAZh).font(.caption).foregroundStyle(.secondary)
+                    Divider()
+                    Text("B: \(phrase.dialogue.speakerB)")
+                    Text(phrase.dialogue.speakerBZh).font(.caption).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+
+        if !phrase.mistakeTip.isEmpty {
+            GroupBox("易错提示") {
+                Text(phrase.mistakeTip).font(.caption)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
     }
 
     @ViewBuilder

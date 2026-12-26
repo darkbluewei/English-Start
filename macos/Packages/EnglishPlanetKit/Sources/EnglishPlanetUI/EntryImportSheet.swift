@@ -151,6 +151,26 @@ public struct PreferencesSettingsView: View {
                     }
                 }
 
+                HStack(spacing: 10) {
+                    Button {
+                        vm.speak("Hello! Welcome to English Planet. Let's practice speaking naturally together.")
+                    } label: {
+                        Label("试听当前音色", systemImage: "play.circle.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+
+                    Button {
+                        vm.speech.refreshVoices()
+                    } label: {
+                        Label("刷新音色列表（\(vm.speech.availableEnglishVoices.count)）", systemImage: "arrow.clockwise")
+                    }
+                    .buttonStyle(.bordered)
+                }
+
+                Text("提示：如需更自然的发音，可在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音」中下载带 ★ 的增强型/Siri 英文音色，再点击上方刷新。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
                 Toggle("默认慢速朗读（0.65x）", isOn: Binding(
                     get: { vm.profile.speechRateSlow },
                     set: { slow in Task { await vm.updatePreferences(speechRateSlow: slow) } }
@@ -180,10 +200,91 @@ public struct PreferencesSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 500, height: 390)
+        .frame(width: 540, height: 490)
         .padding()
         .onAppear {
             nicknameDraft = vm.profile.nickname
+            vm.speech.refreshVoices()
         }
     }
 }
+
+public struct VoiceSettingsQuickView: View {
+    @Bindable var vm: AppViewModel
+    @Environment(\.dismiss) private var dismiss
+
+    public init(vm: AppViewModel) {
+        self.vm = vm
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Label("电脑语音与音色设置", systemImage: "waveform.circle.fill")
+                    .font(.headline)
+                Spacer()
+                Button("完成") { dismiss() }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+            }
+
+            Divider()
+
+            Picker("默认口音", selection: Binding(
+                get: { vm.profile.voiceAccent },
+                set: { accent in Task { await vm.updatePreferences(voiceAccent: accent) } }
+            )) {
+                ForEach(VoiceAccent.allCases, id: \.self) { accent in
+                    Text(accent.label).tag(accent)
+                }
+            }
+
+            Picker("系统英文音色", selection: Binding(
+                get: { vm.profile.voiceIdentifier },
+                set: { id in Task { await vm.updatePreferences(voiceIdentifier: id) } }
+            )) {
+                Text("自动选择最佳音色").tag("")
+                ForEach(vm.speech.availableEnglishVoices) { voice in
+                    Text("\(voice.name) (\(voice.language))\(voice.isEnhancedOrPremium ? " ★" : "")").tag(voice.id)
+                }
+            }
+
+            Toggle("默认慢速朗读（0.65x）", isOn: Binding(
+                get: { vm.profile.speechRateSlow },
+                set: { slow in Task { await vm.updatePreferences(speechRateSlow: slow) } }
+            ))
+
+            Toggle("开启提示音效", isOn: Binding(
+                get: { vm.sfx.isEnabled },
+                set: { enabled in vm.sfx.isEnabled = enabled }
+            ))
+
+            HStack(spacing: 10) {
+                Button {
+                    vm.speak("Hello! Welcome to English Planet. Let's practice speaking naturally together.")
+                } label: {
+                    Label("试听当前音色", systemImage: "play.circle.fill")
+                }
+                .buttonStyle(.borderedProminent)
+
+                Button {
+                    vm.speech.refreshVoices()
+                } label: {
+                    Label("刷新（\(vm.speech.availableEnglishVoices.count)）", systemImage: "arrow.clockwise")
+                }
+                .buttonStyle(.bordered)
+            }
+
+            Text("可在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音」下载更多高质量英文音色。")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(18)
+        .frame(width: 400)
+        .onAppear {
+            vm.speech.refreshVoices()
+        }
+    }
+}
+

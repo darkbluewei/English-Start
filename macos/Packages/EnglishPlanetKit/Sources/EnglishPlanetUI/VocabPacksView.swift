@@ -95,11 +95,14 @@ public struct VocabWorkspaceView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .onChange(of: mode) { _, _ in
+        .onChange(of: mode) { _, nextMode in
             isFlipped = false
             pickedOption = nil
             spellResult = nil
             spellInput = ""
+            if nextMode == .flashcard {
+                syncInspectorToCurrentCard()
+            }
         }
         .onChange(of: selectedTheme) { _, _ in
             cardIndex = 0
@@ -107,52 +110,121 @@ public struct VocabWorkspaceView: View {
             pickedOption = nil
             spellResult = nil
             spellInput = ""
+            syncInspectorToCurrentCard()
+        }
+        .onChange(of: cardIndex) { _, _ in
+            if mode == .flashcard {
+                syncInspectorToCurrentCard()
+            }
+        }
+        .onChange(of: vm.selectedVocab) { _, newWord in
+            if let newWord {
+                vm.inspectorFocus = .vocab
+                vm.showInspector = true
+                if mode == .flashcard,
+                   let idx = filteredWords.firstIndex(where: { $0.id == newWord.id }),
+                   idx != cardIndex {
+                    cardIndex = idx
+                }
+            }
+        }
+    }
+
+    private func syncInspectorToCurrentCard() {
+        let list = filteredWords
+        guard !list.isEmpty else { return }
+        let safeIndex = ((cardIndex % list.count) + list.count) % list.count
+        let word = list[safeIndex]
+        if vm.selectedVocab?.id != word.id {
+            vm.selectVocab(word, openInspector: false)
         }
     }
 
     private var wordListView: some View {
-        List(filteredWords, selection: $vm.selectedVocab) { word in
+        let rows = Array(filteredWords.enumerated())
+        return List(rows, id: \.element.id, selection: Binding<String?>(
+            get: { vm.selectedVocab?.id },
+            set: { nextID in
+                if let nextID, let found = filteredWords.first(where: { $0.id == nextID }) {
+                    vm.selectVocab(found, openInspector: true)
+                }
+            }
+        )) { idx, word in
             HStack(spacing: 12) {
                 Text(word.emoji).font(.title2)
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
                         Text(word.word).font(.headline)
                         Text(word.ipa).font(.caption).foregroundStyle(.secondary)
+                        if let cefr = word.cefr, !cefr.isEmpty {
+                            Text(cefr)
+                                .font(.caption2.bold())
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 1)
+                                .background(Color.indigo.opacity(0.14), in: Capsule())
+                                .foregroundStyle(Color.indigo)
+                        }
                         if word.isCustomImported == true {
                             Text("已导入")
                                 .font(.caption2.bold())
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 1)
-                                .background(.green.opacity(0.16), in: Capsule())
+                                .background(Color.green.opacity(0.16), in: Capsule())
                         }
                         if let rec = vm.profile.srsRecords[word.id] {
                             Text(SRSEngine.status(for: rec).label)
                                 .font(.caption2)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 1)
-                                .background(.blue.opacity(0.12), in: Capsule())
+                                .background(Color.blue.opacity(0.12), in: Capsule())
                         }
                     }
                     Text("\(word.pos) \(word.meaning)")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                    if !word.collocation.isEmpty || !word.example.isEmpty {
+                        Text(!word.collocation.isEmpty ? "搭配：\(word.collocation)" : word.example)
+                            .font(.caption)
+                            .foregroundStyle(.tertiary)
+                            .lineLimit(1)
+                    }
                 }
                 Spacer()
+                Button {
+                    vm.selectVocab(word, openInspector: true)
+                    cardIndex = idx
+                    isFlipped = false
+                    mode = .flashcard
+                } label: {
+                    Label("翻卡", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                        .font(.caption)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .help("跳转到该单词的完整翻卡详情")
+
                 Button {
                     vm.speak(word.word)
                 } label: {
                     Image(systemName: "speaker.wave.2")
                 }
                 .buttonStyle(.borderless)
+                .help("朗读单词发音")
             }
-            .tag(Optional(word))
+            .contentShape(Rectangle())
+            .onTapGesture(count: 2) {
+                vm.selectVocab(word, openInspector: true)
+                cardIndex = idx
+                isFlipped = false
+                mode = .flashcard
+            }
             .padding(.vertical, 4)
         }
     }
 
     private var twelvePacksView: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 240), spacing: 14)], spacing: 14) {
                 ForEach(VocabPackMeta.twelvePacks) { pack in
                     let matchSet = Set(pack.matchThemes)
                     let words = vm.allVocabWords.filter { w in
@@ -182,9 +254,21 @@ public struct VocabWorkspaceView: View {
                                 selectedTheme = pack.title
                                 cardIndex = 0
                                 isFlipped = false
+                                if let first = words.first {
+                                    vm.selectVocab(first, openInspector: true)
+                                }
                                 mode = .flashcard
                             }
                             .buttonStyle(.borderedProminent)
+                            .controlSize(.small)
+                            Button("词表") {
+                                selectedTheme = pack.title
+                                if let first = words.first {
+                                    vm.selectVocab(first, openInspector: true)
+                                }
+                                mode = .list
+                            }
+                            .buttonStyle(.bordered)
                             .controlSize(.small)
                             Button("测验") {
                                 selectedTheme = pack.title
@@ -212,38 +296,255 @@ public struct VocabWorkspaceView: View {
                 ContentUnavailableView("当前分类暂无单词", systemImage: "books.vertical")
                     .padding(40)
             } else {
-                let word = list[cardIndex % list.count]
-                VStack(spacing: 20) {
-                    Text("翻卡进度：\(cardIndex % list.count + 1) / \(list.count)")
-                        .font(.callout.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                let safeIdx = ((cardIndex % list.count) + list.count) % list.count
+                let word = list[safeIdx]
+                let record = vm.profile.srsRecords[word.id]
+                let status = SRSEngine.status(for: record)
+                let acc = SRSEngine.accuracyPercent(for: record)
+                let activePack = VocabPackMeta.twelvePacks.first(where: { $0.title == selectedTheme })
 
-                    VStack(spacing: 14) {
-                        Text(word.emoji).font(.system(size: 52))
-                        Text(word.word).font(.largeTitle.bold())
-                        Text("\(word.ipa) · \(word.pos)").foregroundStyle(.secondary)
-                        Button { vm.speak(word.word) } label: {
-                            Label("朗读发音", systemImage: "speaker.wave.2.fill")
+                VStack(spacing: 18) {
+                    // Pack context bar
+                    HStack(spacing: 12) {
+                        if let pack = activePack {
+                            Button {
+                                mode = .packs
+                            } label: {
+                                Label("返回主题包", systemImage: "chevron.left")
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                            Text("\(pack.emoji) \(pack.title)")
+                                .font(.headline)
+                        } else {
+                            Text("主题：\(selectedTheme)")
+                                .font(.headline)
                         }
+                        Spacer()
+                        Text("翻卡进度：\(safeIdx + 1) / \(list.count)")
+                            .font(.callout.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: 660)
+
+                    ProgressView(value: Double(safeIdx + 1), total: Double(max(1, list.count)))
+                        .frame(maxWidth: 660)
+
+                    VStack(spacing: 16) {
+                        // Top metadata & bookmark bar
+                        HStack(spacing: 8) {
+                            if let cefr = word.cefr, !cefr.isEmpty {
+                                Text(cefr)
+                                    .font(.caption.bold())
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 3)
+                                    .background(Color.indigo.opacity(0.14), in: Capsule())
+                                    .foregroundStyle(Color.indigo)
+                            }
+                            if let tier = word.freqTier, !tier.isEmpty {
+                                Text(tier)
+                                    .font(.caption.weight(.medium))
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 3)
+                                    .background(Color.secondary.opacity(0.14), in: Capsule())
+                            }
+                            Text(word.theme)
+                                .font(.caption)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Color.blue.opacity(0.1), in: Capsule())
+                                .foregroundStyle(Color.blue)
+                            Text(status.label)
+                                .font(.caption)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Color.green.opacity(0.12), in: Capsule())
+                                .foregroundStyle(Color.green)
+                            Spacer()
+                            Button {
+                                Task { await vm.toggleBookmarkVocab(word.id) }
+                            } label: {
+                                Label(
+                                    vm.profile.bookmarkedVocab.contains(word.id) ? "已收藏" : "收藏",
+                                    systemImage: vm.profile.bookmarkedVocab.contains(word.id) ? "star.fill" : "star"
+                                )
+                                .font(.caption)
+                                .foregroundStyle(.orange)
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                        }
+
+                        Text(word.emoji).font(.system(size: 56))
+                        Text(word.word).font(.system(size: 38, weight: .bold))
+                        Text("\(word.ipa) · \(word.pos)")
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+
+                        HStack(spacing: 10) {
+                            Button { vm.speak(word.word, slowOverride: false) } label: {
+                                Label("标准朗读", systemImage: "speaker.wave.2.fill")
+                            }
+                            .buttonStyle(.bordered)
+                            Button { vm.speak(word.word, slowOverride: true) } label: {
+                                Label("慢速 0.65x", systemImage: "tortoise.fill")
+                            }
+                            .buttonStyle(.bordered)
+                        }
+
                         Divider()
+
                         if isFlipped {
-                            Text(word.meaning).font(.title2.bold()).foregroundStyle(.blue)
-                            if !word.example.isEmpty {
-                                Text(word.example).font(.body).multilineTextAlignment(.center)
-                                Text(word.exampleZh).font(.callout).foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 14) {
+                                Text(word.meaning)
+                                    .font(.title2.bold())
+                                    .foregroundStyle(.blue)
+                                    .frame(maxWidth: .infinity, alignment: .center)
+
+                                if !word.example.isEmpty {
+                                    GroupBox("核心例句 1") {
+                                        HStack(alignment: .top, spacing: 10) {
+                                            VStack(alignment: .leading, spacing: 4) {
+                                                Text(word.example).font(.body.weight(.medium))
+                                                Text(word.exampleZh).font(.callout).foregroundStyle(.secondary)
+                                            }
+                                            Spacer()
+                                            Button { vm.speak(word.example, slowOverride: false) } label: {
+                                                Image(systemName: "speaker.wave.2.fill")
+                                            }
+                                            .buttonStyle(.borderless)
+                                            Button { vm.speak(word.example, slowOverride: true) } label: {
+                                                Image(systemName: "tortoise.fill")
+                                            }
+                                            .buttonStyle(.borderless)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(4)
+                                    }
+                                }
+
+                                if let ex2 = word.example2, !ex2.isEmpty {
+                                    GroupBox("拓展例句 2") {
+                                        HStack(alignment: .top, spacing: 10) {
+                                            VStack(alignment: .leading, spacing: 4) {
+                                                Text(ex2).font(.body.weight(.medium))
+                                                if let ex2Zh = word.example2Zh, !ex2Zh.isEmpty {
+                                                    Text(ex2Zh).font(.callout).foregroundStyle(.secondary)
+                                                }
+                                            }
+                                            Spacer()
+                                            Button { vm.speak(ex2, slowOverride: false) } label: {
+                                                Image(systemName: "speaker.wave.2.fill")
+                                            }
+                                            .buttonStyle(.borderless)
+                                            Button { vm.speak(ex2, slowOverride: true) } label: {
+                                                Image(systemName: "tortoise.fill")
+                                            }
+                                            .buttonStyle(.borderless)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(4)
+                                    }
+                                }
+
+                                if !word.collocation.isEmpty {
+                                    GroupBox("高频常见搭配") {
+                                        HStack {
+                                            Text(word.collocation)
+                                                .font(.callout.weight(.semibold))
+                                                .foregroundStyle(.blue)
+                                            Spacer()
+                                            Button {
+                                                vm.speak(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "))
+                                            } label: {
+                                                Label("朗读", systemImage: "speaker.wave.2")
+                                                    .font(.caption)
+                                            }
+                                            .buttonStyle(.bordered)
+                                            .controlSize(.mini)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(4)
+                                    }
+                                }
+
+                                let syns = word.synonyms ?? []
+                                let ants = word.antonyms ?? []
+                                if !syns.isEmpty || !ants.isEmpty {
+                                    GroupBox("近义词与反义词") {
+                                        VStack(alignment: .leading, spacing: 8) {
+                                            if !syns.isEmpty {
+                                                HStack(spacing: 6) {
+                                                    Text("近义：").font(.caption.bold()).foregroundStyle(.secondary)
+                                                    ForEach(syns, id: \.self) { s in
+                                                        Button(s) { vm.speak(s) }
+                                                            .buttonStyle(.bordered)
+                                                            .controlSize(.mini)
+                                                    }
+                                                }
+                                            }
+                                            if !ants.isEmpty {
+                                                HStack(spacing: 6) {
+                                                    Text("反义：").font(.caption.bold()).foregroundStyle(.secondary)
+                                                    ForEach(ants, id: \.self) { a in
+                                                        Button(a) { vm.speak(a) }
+                                                            .buttonStyle(.bordered)
+                                                            .controlSize(.mini)
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(4)
+                                    }
+                                }
+
+                                if !word.confusableTip.isEmpty {
+                                    GroupBox("易混辨析与记忆提示") {
+                                        Text(word.confusableTip)
+                                            .font(.callout)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .padding(4)
+                                    }
+                                }
+
+                                if let extraThemes = word.themes, !extraThemes.isEmpty {
+                                    Text("关联主题：\(extraThemes.joined(separator: " · "))")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+
+                                HStack {
+                                    Text("SRS 掌握度：\(record?.mastery ?? 0)/5 · 正确率 \(acc)% · 对 \(record?.correctCount ?? 0) / 错 \(record?.wrongCount ?? 0)")
+                                        .font(.caption.monospacedDigit())
+                                        .foregroundStyle(.secondary)
+                                    Spacer()
+                                    Button("收起释义") { isFlipped = false }
+                                        .buttonStyle(.borderless)
+                                        .font(.caption)
+                                }
                             }
                         } else {
-                            Button("显示中文释义与例句") {
+                            Button("显示中文释义、双例句、搭配与用法") {
                                 isFlipped = true
                             }
                             .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
                         }
                     }
-                    .padding(30)
-                    .frame(maxWidth: 520)
+                    .padding(28)
+                    .frame(maxWidth: 660)
                     .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
 
-                    HStack(spacing: 14) {
+                    HStack(spacing: 12) {
+                        Button {
+                            isFlipped = false
+                            cardIndex = (safeIdx - 1 + list.count) % list.count
+                        } label: {
+                            Label("上一张", systemImage: "chevron.left")
+                        }
+                        .buttonStyle(.bordered)
+
                         Button("不熟 · 稍后重学") {
                             Task {
                                 await vm.rateItem(id: word.id, type: "vocab", isCorrect: false)
@@ -251,6 +552,7 @@ public struct VocabWorkspaceView: View {
                             }
                         }
                         .buttonStyle(.bordered)
+
                         Button("认识 · 加入巩固") {
                             Task {
                                 await vm.rateItem(id: word.id, type: "vocab", isCorrect: true)
@@ -258,11 +560,22 @@ public struct VocabWorkspaceView: View {
                             }
                         }
                         .buttonStyle(.borderedProminent)
+
+                        Button {
+                            isFlipped = false
+                            cardIndex = (safeIdx + 1) % list.count
+                        } label: {
+                            Label("下一张", systemImage: "chevron.right")
+                        }
+                        .buttonStyle(.bordered)
                     }
                 }
-                .padding(28)
+                .padding(24)
                 .frame(maxWidth: .infinity)
             }
+        }
+        .onAppear {
+            syncInspectorToCurrentCard()
         }
     }
 

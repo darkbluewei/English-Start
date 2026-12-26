@@ -5,6 +5,12 @@ import NetworkKit
 import Observation
 import PersistenceKit
 
+public enum InspectorFocus: Sendable {
+    case vocab
+    case phrase
+    case review
+}
+
 @MainActor
 @Observable
 public final class AppViewModel {
@@ -17,8 +23,10 @@ public final class AppViewModel {
     public var searchQuery: String = ""
     public var selectedVocab: VocabItem?
     public var selectedPhrase: PhraseItem?
+    public var inspectorFocus: InspectorFocus = .vocab
     public var showInspector: Bool = true
     public var showImportSheet: Bool = false
+    public var showVoiceSettingsSheet: Bool = false
     public var pendingDroppedImportText: String = ""
 
     public var cachedFullSpeeches: [String: [SpeechPassageDTO]] = [:]
@@ -118,6 +126,22 @@ public final class AppViewModel {
             refreshDueReviewItems(resetIndex: true)
         } catch {
             self.loadError = error.localizedDescription
+        }
+    }
+
+    public func selectVocab(_ item: VocabItem, openInspector: Bool = true) {
+        selectedVocab = item
+        inspectorFocus = .vocab
+        if openInspector {
+            showInspector = true
+        }
+    }
+
+    public func selectPhrase(_ item: PhraseItem, openInspector: Bool = true) {
+        selectedPhrase = item
+        inspectorFocus = .phrase
+        if openInspector {
+            showInspector = true
         }
     }
 

@@ -98,6 +98,18 @@ public struct RootSplitView: View {
                 .inspectorColumnWidth(min: 260, ideal: 310, max: 380)
         }
         .searchable(text: $vm.searchQuery, placement: .toolbar, prompt: "全局检索单词、中文释义或短语...")
+        .onChange(of: vm.selectedSection) { _, section in
+            switch section {
+            case .vocab:
+                vm.inspectorFocus = .vocab
+            case .phrases:
+                vm.inspectorFocus = .phrase
+            case .review:
+                vm.inspectorFocus = .review
+            default:
+                break
+            }
+        }
         .onChange(of: vm.searchQuery) { _, newValue in
             if !newValue.trimmingCharacters(in: .whitespaces).isEmpty {
                 vm.selectedSection = .search
@@ -105,6 +117,17 @@ public struct RootSplitView: View {
         }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                Button {
+                    vm.showVoiceSettingsSheet.toggle()
+                } label: {
+                    Label("音色设置", systemImage: "waveform.circle")
+                }
+                .help("选择电脑英文朗读音色、口音与语速")
+                .accessibilityLabel("选择电脑朗读音色")
+                .popover(isPresented: $vm.showVoiceSettingsSheet) {
+                    VoiceSettingsQuickView(vm: vm)
+                }
+
                 Button {
                     openWindow(id: "mini-flashcard")
                 } label: {
