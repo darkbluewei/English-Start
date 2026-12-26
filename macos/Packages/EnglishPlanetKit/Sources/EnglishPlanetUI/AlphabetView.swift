@@ -426,10 +426,10 @@ public struct AlphabetWorkspaceView: View {
         }
     }
 
+    @ViewBuilder
     private var listenQuizSection: some View {
         let count = letters.count
-        return Group {
-            if count >= 4 {
+        if count >= 4 {
                 let target = letters[quizIndex % count]
                 let distractors = letters.filter { $0.letter != target.letter }
                     .sorted { lhs, rhs in
@@ -493,7 +493,6 @@ public struct AlphabetWorkspaceView: View {
                 .frame(maxWidth: .infinity)
                 .padding(28)
                 .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-            }
         }
     }
 

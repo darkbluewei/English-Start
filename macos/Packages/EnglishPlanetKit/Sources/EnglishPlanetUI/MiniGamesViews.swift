@@ -230,7 +230,7 @@ struct SentenceFactoryGameView: View {
             Text(built.isEmpty ? "点击下方词块拼句…" : built.joined(separator: " "))
                 .font(.title3.weight(.semibold))
                 .frame(minHeight: 36)
-                .foregroundStyle(built.isEmpty ? .tertiary : .blue)
+                .foregroundStyle(built.isEmpty ? Color.secondary : Color.blue)
 
             HStack(spacing: 8) {
                 ForEach(Array(data.bank.enumerated()), id: \.offset) { _, word in

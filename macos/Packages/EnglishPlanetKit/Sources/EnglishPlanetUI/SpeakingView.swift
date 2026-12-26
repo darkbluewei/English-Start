@@ -228,11 +228,11 @@ public struct SpeakingWorkspaceView: View {
         }
     }
 
+    @ViewBuilder
     private func roleplaySection(_ scenario: ScenarioItem) -> some View {
         let turns = scenario.interactiveTurns
-        return Group {
-            if turns.isEmpty {
-                ContentUnavailableView("当前场景暂无分支对话", systemImage: "bubble.left.and.bubble.right")
+        if turns.isEmpty {
+            ContentUnavailableView("当前场景暂无分支对话", systemImage: "bubble.left.and.bubble.right")
             } else {
                 let current = turns[min(turnIndex, turns.count - 1)]
                 VStack(alignment: .leading, spacing: 14) {
@@ -307,12 +307,11 @@ public struct SpeakingWorkspaceView: View {
                     }
                 }
             }
-        }
     }
 
+    @ViewBuilder
     private func replacerSection(_ scenario: ScenarioItem) -> some View {
-        Group {
-            if let rep = scenario.patternReplacer, !rep.options.isEmpty {
+        if let rep = scenario.patternReplacer, !rep.options.isEmpty {
                 let chosen = rep.options.first { $0.id == selectedReplacerID } ?? rep.options[0]
                 let fullEn = rep.templateBefore + chosen.en + rep.templateAfter
                 let fullZh = rep.zhBefore + chosen.zh
@@ -343,9 +342,8 @@ public struct SpeakingWorkspaceView: View {
                     }
                     .padding(6)
                 }
-            } else {
-                ContentUnavailableView("当前场景暂无替换模板", systemImage: "square.and.pencil")
-            }
+        } else {
+            ContentUnavailableView("当前场景暂无替换模板", systemImage: "square.and.pencil")
         }
     }
 }
