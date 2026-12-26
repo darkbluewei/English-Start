@@ -98,6 +98,7 @@ public struct SlangLabWorkspaceView: View {
                                         .foregroundStyle(.secondary)
                                 }
                                 Text(item.expression).font(.largeTitle.bold())
+                                    .speakable(item.expression, vm: vm)
                                 Text(item.ipa).font(.callout).foregroundStyle(.secondary)
                             }
                             Spacer()
@@ -113,6 +114,7 @@ public struct SlangLabWorkspaceView: View {
                                 Text("真实含义：\(item.meaningZh)").font(.title3.bold()).foregroundStyle(.blue)
                                 Divider()
                                 Text("礼貌/正式替代：\(item.politeAlternative)（\(item.politeAlternativeZh)）").font(.callout)
+                                    .speakable(item.politeAlternative, vm: vm)
                                 Text("使用场合：\(item.whenToUse)").font(.callout).foregroundStyle(.secondary)
                                 if !item.warningNote.isEmpty {
                                     Text("⚠️ 避坑提示：\(item.warningNote)")
@@ -129,6 +131,7 @@ public struct SlangLabWorkspaceView: View {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text("A: \(item.dialogue.speakerA)").font(.headline)
+                                            .speakable(item.dialogue.speakerA, vm: vm)
                                         Text(item.dialogue.speakerAZh).font(.callout).foregroundStyle(.secondary)
                                     }
                                     Spacer()
@@ -139,6 +142,7 @@ public struct SlangLabWorkspaceView: View {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text("B: \(item.dialogue.speakerB)").font(.headline)
+                                            .speakable(item.dialogue.speakerB, vm: vm)
                                         Text(item.dialogue.speakerBZh).font(.callout).foregroundStyle(.secondary)
                                     }
                                     Spacer()

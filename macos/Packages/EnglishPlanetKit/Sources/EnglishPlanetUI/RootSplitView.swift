@@ -92,11 +92,6 @@ public struct RootSplitView: View {
                 }
             }
         }
-        .inspector(isPresented: $vm.showInspector) {
-            DetailInspectorView(vm: vm)
-                .id(vm.selectedSection)
-                .inspectorColumnWidth(min: 260, ideal: 310, max: 380)
-        }
         .searchable(text: $vm.searchQuery, placement: .toolbar, prompt: "全局检索单词、中文释义或短语...")
         .onChange(of: vm.selectedSection) { _, section in
             switch section {
@@ -156,14 +151,6 @@ public struct RootSplitView: View {
                 }
                 .help("切换默认朗读语速 (Cmd+R)")
                 .accessibilityLabel("切换慢速或常速朗读")
-
-                Button {
-                    vm.showInspector.toggle()
-                } label: {
-                    Label("详情面板", systemImage: "sidebar.right")
-                }
-                .help("显示或隐藏右侧词条详情面板")
-                .accessibilityLabel("切换右侧详情面板")
             }
         }
         .sheet(isPresented: $vm.showImportSheet) {

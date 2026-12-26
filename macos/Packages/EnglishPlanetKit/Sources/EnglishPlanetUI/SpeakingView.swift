@@ -176,6 +176,7 @@ public struct SpeakingWorkspaceView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(p.en).font(.callout.weight(.semibold))
+                                        .speakable(p.en, vm: vm)
                                     Text("\(p.ipa) · \(p.zh)").font(.caption).foregroundStyle(.secondary)
                                 }
                                 Spacer()
@@ -196,6 +197,7 @@ public struct SpeakingWorkspaceView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(line.name).font(.caption.bold()).foregroundStyle(line.speaker == "A" ? .blue : .orange)
                             Text(line.en).font(.headline)
+                                .speakable(line.en, vm: vm)
                             Text(line.ipa).font(.caption).foregroundStyle(.tertiary)
                             Text(line.zh).font(.callout).foregroundStyle(.secondary)
                             HStack(spacing: 8) {
@@ -244,6 +246,7 @@ public struct SpeakingWorkspaceView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(current.npcLine).font(.title3.bold())
+                                    .speakable(current.npcLine, vm: vm)
                                 Text(current.npcIpa).font(.caption).foregroundStyle(.tertiary)
                                 Text(current.npcZh).font(.callout).foregroundStyle(.secondary)
                             }
@@ -331,6 +334,7 @@ public struct SpeakingWorkspaceView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(fullEn).font(.title2.bold())
+                                    .speakable(fullEn, vm: vm)
                                 Text(fullZh).font(.callout).foregroundStyle(.secondary)
                             }
                             Spacer()

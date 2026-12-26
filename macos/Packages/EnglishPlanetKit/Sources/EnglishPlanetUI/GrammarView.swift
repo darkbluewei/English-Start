@@ -132,6 +132,7 @@ public struct GrammarWorkspaceView: View {
                                     HStack {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(previewEn).font(.title3.bold())
+                                                .speakable(previewEn, vm: vm)
                                             Text(previewZh).font(.callout).foregroundStyle(.secondary)
                                         }
                                         Spacer()
@@ -155,6 +156,7 @@ public struct GrammarWorkspaceView: View {
                                     HStack {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(ex.en).font(.headline)
+                                                .speakable(ex.en, vm: vm)
                                             Text(ex.zh).font(.callout).foregroundStyle(.secondary)
                                         }
                                         Spacer()
@@ -176,6 +178,7 @@ public struct GrammarWorkspaceView: View {
                             VStack(alignment: .leading, spacing: 6) {
                                 Text("× \(topic.mistake.wrong)").foregroundStyle(.red).strikethrough()
                                 Text("✓ \(topic.mistake.right)").foregroundStyle(.green).bold()
+                                    .speakable(topic.mistake.right, vm: vm)
                                 Text(topic.mistake.reasonZh).font(.callout).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

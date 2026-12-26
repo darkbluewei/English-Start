@@ -45,11 +45,6 @@ struct EnglishPlanetMacApp: App {
                 }
                 .keyboardShortcut("r", modifiers: [.command])
 
-                Button("显示 / 隐藏右侧详情面板") {
-                    viewModel.showInspector.toggle()
-                }
-                .keyboardShortcut("i", modifiers: [.command, .option])
-
                 Divider()
 
                 Button("今日概览") { viewModel.selectedSection = .home }

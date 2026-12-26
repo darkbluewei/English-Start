@@ -68,6 +68,7 @@ public struct MiniFlashcardWindowView: View {
                 Text(entry.title)
                     .font(.title2.bold())
                     .multilineTextAlignment(.center)
+                    .speakable(entry.title, vm: vm)
                     .accessibilityLabel("当前英文卡片：\(entry.title)")
                 if !entry.ipa.isEmpty {
                     Text(entry.ipa)

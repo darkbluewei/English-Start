@@ -120,7 +120,6 @@ public struct VocabWorkspaceView: View {
         .onChange(of: vm.selectedVocab) { _, newWord in
             if let newWord {
                 vm.inspectorFocus = .vocab
-                vm.showInspector = true
                 if mode == .flashcard,
                    let idx = filteredWords.firstIndex(where: { $0.id == newWord.id }),
                    idx != cardIndex {
@@ -141,84 +140,84 @@ public struct VocabWorkspaceView: View {
     }
 
     private var wordListView: some View {
-        let rows = Array(filteredWords.enumerated())
-        return List(rows, id: \.element.id, selection: Binding<String?>(
-            get: { vm.selectedVocab?.id },
-            set: { nextID in
-                if let nextID, let found = filteredWords.first(where: { $0.id == nextID }) {
-                    vm.selectVocab(found, openInspector: true)
-                }
-            }
-        )) { idx, word in
-            HStack(spacing: 12) {
-                Text(word.emoji).font(.title2)
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 6) {
-                        Text(word.word).font(.headline)
-                        Text(word.ipa).font(.caption).foregroundStyle(.secondary)
-                        if let cefr = word.cefr, !cefr.isEmpty {
-                            Text(cefr)
-                                .font(.caption2.bold())
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 1)
-                                .background(Color.indigo.opacity(0.14), in: Capsule())
-                                .foregroundStyle(Color.indigo)
-                        }
-                        if word.isCustomImported == true {
-                            Text("已导入")
-                                .font(.caption2.bold())
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 1)
-                                .background(Color.green.opacity(0.16), in: Capsule())
-                        }
-                        if let rec = vm.profile.srsRecords[word.id] {
-                            Text(SRSEngine.status(for: rec).label)
-                                .font(.caption2)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 1)
-                                .background(Color.blue.opacity(0.12), in: Capsule())
-                        }
+        let list = filteredWords
+        let activeWord = list.first(where: { $0.id == vm.selectedVocab?.id }) ?? list.first
+
+        return HStack(spacing: 0) {
+            List(list, id: \.id, selection: Binding<String?>(
+                get: { activeWord?.id },
+                set: { nextID in
+                    if let nextID, let idx = list.firstIndex(where: { $0.id == nextID }) {
+                        cardIndex = idx
+                        vm.selectVocab(list[idx], openInspector: false)
                     }
-                    Text("\(word.pos) \(word.meaning)")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    if !word.collocation.isEmpty || !word.example.isEmpty {
-                        Text(!word.collocation.isEmpty ? "搭配：\(word.collocation)" : word.example)
+                }
+            )) { word in
+                let isSelected = activeWord?.id == word.id
+                HStack(spacing: 10) {
+                    Text(word.emoji).font(.title3)
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text(word.word)
+                                .font(.headline)
+                                .foregroundStyle(isSelected ? Color.white : Color.primary)
+                            Text(word.ipa)
+                                .font(.caption)
+                                .foregroundStyle(isSelected ? Color.white.opacity(0.85) : Color.secondary)
+                                .lineLimit(1)
+                            Spacer(minLength: 4)
+                            if let cefr = word.cefr, !cefr.isEmpty {
+                                Text(cefr)
+                                    .font(.caption2.bold())
+                                    .padding(.horizontal, 5)
+                                    .padding(.vertical, 1)
+                                    .background(
+                                        isSelected ? Color.white.opacity(0.24) : Color.indigo.opacity(0.14),
+                                        in: Capsule()
+                                    )
+                                    .foregroundStyle(isSelected ? Color.white : Color.indigo)
+                            }
+                        }
+                        Text("\(word.pos) \(word.meaning)")
                             .font(.caption)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(isSelected ? Color.white.opacity(0.92) : Color.secondary)
                             .lineLimit(1)
                     }
                 }
-                Spacer()
-                Button {
-                    vm.selectVocab(word, openInspector: true)
-                    cardIndex = idx
-                    isFlipped = false
-                    mode = .flashcard
-                } label: {
-                    Label("翻卡", systemImage: "rectangle.portrait.on.rectangle.portrait")
-                        .font(.caption)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .help("跳转到该单词的完整翻卡详情")
+                .padding(.vertical, 4)
+                .listRowBackground(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(isSelected ? Color.accentColor : Color.clear)
+                        .padding(.horizontal, 4)
+                        .padding(.vertical, 1)
+                )
+            }
+            .listStyle(.plain)
+            .frame(width: 300)
 
-                Button {
-                    vm.speak(word.word)
-                } label: {
-                    Image(systemName: "speaker.wave.2")
+            Divider()
+
+            if let word = activeWord {
+                ScrollView {
+                    VocabDetailCardView(
+                        vm: vm,
+                        word: word,
+                        onOpenFlashcard: {
+                            if let idx = list.firstIndex(where: { $0.id == word.id }) {
+                                cardIndex = idx
+                            }
+                            isFlipped = false
+                            mode = .flashcard
+                        }
+                    )
+                    .padding(24)
+                    .frame(maxWidth: 780, alignment: .leading)
                 }
-                .buttonStyle(.borderless)
-                .help("朗读单词发音")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ContentUnavailableView("当前分类暂无单词", systemImage: "books.vertical")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .contentShape(Rectangle())
-            .onTapGesture(count: 2) {
-                vm.selectVocab(word, openInspector: true)
-                cardIndex = idx
-                isFlipped = false
-                mode = .flashcard
-            }
-            .padding(.vertical, 4)
         }
     }
 
@@ -377,6 +376,7 @@ public struct VocabWorkspaceView: View {
 
                         Text(word.emoji).font(.system(size: 56))
                         Text(word.word).font(.system(size: 38, weight: .bold))
+                            .speakable(word.word, vm: vm)
                         Text("\(word.ipa) · \(word.pos)")
                             .font(.title3)
                             .foregroundStyle(.secondary)
@@ -406,6 +406,7 @@ public struct VocabWorkspaceView: View {
                                         HStack(alignment: .top, spacing: 10) {
                                             VStack(alignment: .leading, spacing: 4) {
                                                 Text(word.example).font(.body.weight(.medium))
+                                                    .speakable(word.example, vm: vm)
                                                 Text(word.exampleZh).font(.callout).foregroundStyle(.secondary)
                                             }
                                             Spacer()
@@ -428,6 +429,7 @@ public struct VocabWorkspaceView: View {
                                         HStack(alignment: .top, spacing: 10) {
                                             VStack(alignment: .leading, spacing: 4) {
                                                 Text(ex2).font(.body.weight(.medium))
+                                                    .speakable(ex2, vm: vm)
                                                 if let ex2Zh = word.example2Zh, !ex2Zh.isEmpty {
                                                     Text(ex2Zh).font(.callout).foregroundStyle(.secondary)
                                                 }
@@ -453,6 +455,7 @@ public struct VocabWorkspaceView: View {
                                             Text(word.collocation)
                                                 .font(.callout.weight(.semibold))
                                                 .foregroundStyle(.blue)
+                                                .speakable(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "), vm: vm)
                                             Spacer()
                                             Button {
                                                 vm.speak(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "))

@@ -111,6 +111,7 @@ public struct NaturalSpeechWorkspaceView: View {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.standardWrittenSentence).font(.title3.bold())
+                                            .speakable(item.standardWrittenSentence, vm: vm)
                                         if let linked = item.linkedVisualSentence, !linked.isEmpty {
                                             Text("连读标注：\(linked)").font(.callout).foregroundStyle(.indigo)
                                         }
@@ -140,6 +141,7 @@ public struct NaturalSpeechWorkspaceView: View {
                                                     .padding(.horizontal, 10)
                                                     .padding(.vertical, 4)
                                                     .background(tok.role == "focus" ? Color.indigo.opacity(0.22) : Color.secondary.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
+                                                    .speakable(tok.text, vm: vm)
                                                 if let note = tok.note, !note.isEmpty {
                                                     Text(note).font(.caption2).foregroundStyle(.secondary)
                                                 }
@@ -183,6 +185,7 @@ public struct NaturalSpeechWorkspaceView: View {
                                     Text(dis.detailZh).font(.callout)
                                     ForEach(Array((dis.extraExamples ?? []).enumerated()), id: \.offset) { _, ex in
                                         Text("• \(ex.en) — \(ex.zh)（\(ex.note)）").font(.caption).foregroundStyle(.secondary)
+                                            .speakable(ex.en, vm: vm)
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
