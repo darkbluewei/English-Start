@@ -180,15 +180,19 @@ public struct RootSplitView: View {
         NavigationLink(value: section) {
             HStack {
                 Label(section.title, systemImage: section.systemImage)
+                    .font(.system(size: 14.5, weight: .medium, design: .rounded))
                 Spacer()
                 if let badge, badge > 0 {
                     Text("\(badge)")
-                        .font(.caption2.monospacedDigit())
-                        .padding(.horizontal, 6)
+                        .font(.system(size: 12, weight: .semibold, design: .rounded).monospacedDigit())
+                        .padding(.horizontal, 7)
                         .padding(.vertical, 2)
                         .background(.quaternary, in: Capsule())
                 }
             }
+            .padding(.vertical, 2)
+            .contentShape(Rectangle())
+            .handCursor()
         }
     }
 }

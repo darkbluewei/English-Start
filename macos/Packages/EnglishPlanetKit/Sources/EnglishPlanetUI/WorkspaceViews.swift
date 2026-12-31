@@ -26,13 +26,13 @@ public struct HomeOverviewView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 24) {
                 HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 8) {
                         Text("你好，\(vm.profile.nickname)")
-                            .font(.largeTitle.bold())
+                            .font(.system(size: 36, weight: .bold, design: .rounded))
                         Text("每天开口 10 分钟，比死背两小时管用得多 · 本地离线题库已就绪")
-                            .font(.subheadline)
+                            .font(.system(size: 15.5, weight: .medium))
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -41,16 +41,17 @@ public struct HomeOverviewView: View {
                     } label: {
                         Label("导入单词 / 短语", systemImage: "plus.circle.fill")
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
+                    .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
                 }
 
-                GroupBox("今日 10 分钟外教通关计划（按顺序点完即可收工）") {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 12)], spacing: 12) {
+                VStack(alignment: .leading, spacing: 14) {
+                    Label("今日 10 分钟外教通关计划（按顺序点完即可收工）", systemImage: "sparkles")
+                        .font(.system(size: 18, weight: .bold, design: .rounded))
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
                         DailyPlanStepCard(
                             step: "第 1 步 · 3 分钟",
                             title: "科学复习清零",
-                            subtitle: vm.dueReviewItems.isEmpty ? "今日无积压卡片，热身 8 词即可" : "先消化 \(vm.dueReviewItems.count) 条到期卡片，支持盲听与看中说英",
+                            subtitle: vm.dueReviewItems.isEmpty ? "今日无积压卡片，热身 8 词即可" : "先消化 \(vm.dueReviewItems.count) 条到期卡片，支持 3D 翻卡与盲听",
                             systemImage: "arrow.clockwise.heart.fill",
                             tint: .green
                         ) {
@@ -84,68 +85,72 @@ public struct HomeOverviewView: View {
                             vm.selectedSection = .slang
                         }
                     }
-                    .padding(6)
                 }
 
                 if let tip = activePitfall {
-                    GroupBox {
-                        VStack(alignment: .leading, spacing: 10) {
-                            HStack {
-                                Label("外教提醒：中国人最爱说错的 1 句话", systemImage: "lightbulb.max.fill")
-                                    .font(.headline)
-                                    .foregroundStyle(.orange)
-                                Spacer()
-                                Button {
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack {
+                            Label("外教提醒：中国人最爱说错的 1 句话", systemImage: "lightbulb.max.fill")
+                                .font(.system(size: 18, weight: .bold, design: .rounded))
+                                .foregroundStyle(Color.orange)
+                            Spacer()
+                            Button {
+                                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                                     tipOffset += 1
-                                } label: {
-                                    Label("换一条", systemImage: "arrow.triangle.2.circlepath")
                                 }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
+                            } label: {
+                                Label("换一条", systemImage: "arrow.triangle.2.circlepath")
                             }
-
-                            if let chErr = tip.chinglishError, !chErr.isEmpty {
-                                Text("× 常见误区：\(chErr)")
-                                    .font(.callout)
-                                    .foregroundStyle(.red)
-                            }
-                            let nativeLine = (tip.correctExpression ?? "").isEmpty ? tip.en : (tip.correctExpression ?? tip.en)
-                            HStack(spacing: 10) {
-                                Text("✓ 地道表达：\(nativeLine)")
-                                    .font(.title3.weight(.semibold))
-                                    .foregroundStyle(.green)
-                                    .speakable(nativeLine, vm: vm)
-                                Spacer()
-                                Button {
-                                    vm.speakShadowing(nativeLine)
-                                } label: {
-                                    Label("影子跟读", systemImage: "waveform")
-                                }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
-                            }
-                            Text("中文意思：\(tip.zh) · 场景：\(tip.scene)")
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
-                            if !tip.mistakeTip.isEmpty {
-                                Text("外教拆解：\(tip.mistakeTip)")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .orange))
                         }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(6)
+
+                        if let chErr = tip.chinglishError, !chErr.isEmpty {
+                            Text("× 常见误区：\(chErr)")
+                                .font(.system(size: 15.5, weight: .medium))
+                                .foregroundStyle(Color.red)
+                        }
+                        let nativeLine = (tip.correctExpression ?? "").isEmpty ? tip.en : (tip.correctExpression ?? tip.en)
+                        HStack(spacing: 12) {
+                            Text("✓ 地道表达：\(nativeLine)")
+                                .font(.system(size: 22, weight: .bold, design: .rounded))
+                                .foregroundStyle(Color.green)
+                                .speakable(nativeLine, vm: vm)
+                            Spacer()
+                            Button {
+                                vm.speakShadowing(nativeLine)
+                            } label: {
+                                Label("影子跟读", systemImage: "waveform")
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .purple))
+                        }
+                        Text("中文意思：\(tip.zh) · 场景：\(tip.scene)")
+                            .font(.system(size: 15))
+                            .foregroundStyle(.secondary)
+                        if !tip.mistakeTip.isEmpty {
+                            Text("外教拆解：\(tip.mistakeTip)")
+                                .font(.system(size: 14.5))
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                    .padding(22)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .strokeBorder(Color.orange.opacity(0.26), lineWidth: 1.2)
+                            .allowsHitTesting(false)
+                    )
+                    .shadow(color: Color.orange.opacity(0.08), radius: 14, x: 0, y: 6)
                 }
 
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 14)], spacing: 14) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 205), spacing: 16)], spacing: 16) {
                     StatCardView(title: "高频词汇库", value: "\(vm.allVocabWords.count)", subtitle: "点击进入 · 含自定义 \(vm.profile.customVocabWords.count) 词", systemImage: "books.vertical.fill", tint: .blue) {
                         vm.selectedSection = .vocab
                     }
                     StatCardView(title: "日常口语库", value: "\(vm.allPhrases.count)", subtitle: "点击进入 · 含自定义 \(vm.profile.customPhrases.count) 句", systemImage: "bubble.left.and.bubble.right.fill", tint: .orange) {
                         vm.selectedSection = .phrases
                     }
-                    StatCardView(title: "待复习队列", value: "\(vm.dueReviewItems.count)", subtitle: "点击开练 · 三档艾宾浩斯", systemImage: "arrow.clockwise.heart.fill", tint: .green) {
+                    StatCardView(title: "待复习队列", value: "\(vm.dueReviewItems.count)", subtitle: "点击开练 · 3D 翻卡三档复习", systemImage: "arrow.clockwise.heart.fill", tint: .green) {
                         vm.selectedSection = .review
                     }
                     StatCardView(title: "累计经验值", value: "\(vm.profile.xp) XP", subtitle: "点击查看 · 连续学习 \(vm.profile.streakDays) 天", systemImage: "flame.fill", tint: .purple) {
@@ -153,49 +158,60 @@ public struct HomeOverviewView: View {
                     }
                 }
 
-                GroupBox("每日励志金句（支持联网 AI 生成与本地降级）") {
-                    VStack(alignment: .leading, spacing: 10) {
-                        if let quote = vm.dailyQuote {
-                            Text(quote.quoteEn)
-                                .font(.title3.weight(.semibold))
-                                .speakable(quote.quoteEn, vm: vm)
-                            Text(quote.quoteZh)
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                            HStack {
-                                Text("— \(quote.author)")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                Spacer()
-                                Button {
-                                    vm.speak(quote.quoteEn)
-                                } label: {
-                                    Label("朗读金句", systemImage: "speaker.wave.2.fill")
-                                }
-                            }
-                        } else {
-                            Text("Small steps every day build real speaking confidence.")
-                                .font(.title3.weight(.semibold))
-                                .speakable("Small steps every day build real speaking confidence.", vm: vm)
-                            Text("每天迈出一小步，就能逐渐建立真正的开口自信。")
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                        }
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("每日励志金句（支持联网 AI 生成与本地降级）", systemImage: "quote.opening")
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .foregroundStyle(.secondary)
+                    if let quote = vm.dailyQuote {
+                        Text(quote.quoteEn)
+                            .font(.system(size: 23, weight: .bold, design: .rounded))
+                            .speakable(quote.quoteEn, vm: vm)
+                        Text(quote.quoteZh)
+                            .font(.system(size: 16))
+                            .foregroundStyle(.secondary)
                         HStack {
+                            Text("— \(quote.author)")
+                                .font(.system(size: 14))
+                                .foregroundStyle(.secondary)
+                            Spacer()
                             Button {
-                                Task { await vm.refreshDailyQuote() }
+                                vm.speak(quote.quoteEn)
                             } label: {
-                                Label(vm.isFetchingAPI ? "生成中..." : "联网获取今日 AI 金句", systemImage: "sparkles")
+                                Label("朗读金句", systemImage: "speaker.wave.2.fill")
                             }
-                            .disabled(vm.isFetchingAPI || !vm.profile.aiDailyQuoteEnabled)
+                            .buttonStyle(TactilePillButtonStyle(tint: .blue))
                         }
+                    } else {
+                        Text("Small steps every day build real speaking confidence.")
+                            .font(.system(size: 23, weight: .bold, design: .rounded))
+                            .speakable("Small steps every day build real speaking confidence.", vm: vm)
+                        Text("每天迈出一小步，就能逐渐建立真正的开口自信。")
+                            .font(.system(size: 16))
+                            .foregroundStyle(.secondary)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(6)
+                    HStack {
+                        Button {
+                            Task { await vm.refreshDailyQuote() }
+                        } label: {
+                            Label(vm.isFetchingAPI ? "生成中..." : "联网获取今日 AI 金句", systemImage: "sparkles")
+                        }
+                        .buttonStyle(TactilePillButtonStyle(tint: .indigo))
+                        .disabled(vm.isFetchingAPI || !vm.profile.aiDailyQuoteEnabled)
+                    }
                 }
+                .padding(22)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
+                        .allowsHitTesting(false)
+                )
+                .shadow(color: Color.black.opacity(0.05), radius: 12, x: 0, y: 5)
             }
-            .padding(24)
+            .padding(28)
         }
+        .background(StudioBackdrop(tint: .blue))
     }
 }
 
@@ -209,34 +225,33 @@ private struct DailyPlanStepCard: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Image(systemName: systemImage)
+                        .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(tint)
                     Text(step)
-                        .font(.caption.bold())
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
                         .foregroundStyle(tint)
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.caption)
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
                 Text(title)
-                    .font(.headline)
+                    .font(.system(size: 19, weight: .bold, design: .rounded))
                     .foregroundStyle(.primary)
                 Text(subtitle)
-                    .font(.caption)
+                    .font(.system(size: 14))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
             }
-            .frame(maxWidth: .infinity, minHeight: 88, alignment: .leading)
-            .padding(12)
-            .background(tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .strokeBorder(tint.opacity(0.22), lineWidth: 1)
-            )
+            .frame(maxWidth: .infinity, minHeight: 108, alignment: .leading)
+            .padding(18)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(tint.opacity(0.06), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .hoverCard(cornerRadius: 18, tint: tint, lift: 4, scale: 1.018)
         }
         .buttonStyle(.plain)
     }
@@ -252,28 +267,30 @@ private struct StatCardView: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Image(systemName: systemImage)
+                        .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(tint)
                     Text(title)
-                        .font(.headline)
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
                     Spacer()
                     Image(systemName: "arrow.up.right")
-                        .font(.caption)
+                        .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
                 Text(value)
-                    .font(.title.bold().monospacedDigit())
+                    .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(.primary)
                 Text(subtitle)
-                    .font(.caption)
+                    .font(.system(size: 13.5))
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+            .padding(20)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .hoverCard(cornerRadius: 18, tint: tint, lift: 3, scale: 1.016)
         }
         .buttonStyle(.plain)
     }
@@ -808,310 +825,375 @@ public struct ReviewSessionView: View {
     @Bindable var vm: AppViewModel
     @State private var showAnswer: Bool = false
     @State private var reviewMode: ReviewMode = .enToZh
+    @State private var sessionStreak: Int = 0
+    @State private var toastText: String?
+    @State private var toastTint: Color = .green
+    @State private var toastTriggerID: Int = 0
+
+    private func showToast(_ text: String, tint: Color) {
+        toastText = text
+        toastTint = tint
+        toastTriggerID += 1
+        let captured = toastTriggerID
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(1300))
+            if toastTriggerID == captured {
+                withAnimation(.easeOut(duration: 0.25)) {
+                    toastText = nil
+                }
+            }
+        }
+    }
 
     public var body: some View {
         let queue = vm.dueReviewItems
-        ScrollView {
-            VStack(spacing: 22) {
-                if queue.isEmpty {
-                    ContentUnavailableView(
-                        "今日复习已清零",
-                        systemImage: "checkmark.seal.fill",
-                        description: Text("所有记忆曲线词条均处于巩固期内。")
-                    )
-                    .padding(.top, 48)
-                } else if vm.currentReviewIndex >= queue.count {
-                    VStack(spacing: 16) {
-                        Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 48))
-                            .foregroundStyle(.green)
-                        Text("本轮复习已完成！")
-                            .font(.title.bold())
-                        Text("你已完成本轮 \(queue.count) 个记忆曲线词条的巩固。")
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                        Button("刷新下一轮复习队列") {
-                            showAnswer = false
-                            vm.refreshDueReviewItems(resetIndex: true)
-                        }
-                        .buttonStyle(.borderedProminent)
-                    }
-                    .padding(36)
-                    .frame(maxWidth: 600)
-                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
-                    .padding(.top, 36)
-                } else {
-                    let current = queue[vm.currentReviewIndex]
-                    HStack(spacing: 12) {
-                        Text("复习进度：\(vm.currentReviewIndex + 1) / \(queue.count)")
-                            .font(.callout.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Picker("回忆模式", selection: $reviewMode) {
-                            ForEach(ReviewMode.allCases, id: \.self) { m in
-                                Text(m.rawValue).tag(m)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .frame(maxWidth: 270)
-                        Button("刷新队列") {
-                            showAnswer = false
-                            vm.refreshDueReviewItems(resetIndex: true)
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                    }
-                    .frame(maxWidth: 600)
+        ZStack {
+            StudioBackdrop(tint: showAnswer ? .indigo : .green)
 
-                    ProgressView(value: Double(vm.currentReviewIndex), total: Double(max(1, queue.count)))
-                        .frame(maxWidth: 600)
-
-                    VStack(spacing: 16) {
-                        HStack(spacing: 8) {
-                            Text(current.type == "phrase" ? "短语表达" : "核心单词")
-                                .font(.caption.bold())
+            ScrollView {
+                VStack(spacing: 22) {
+                    if queue.isEmpty {
+                        ContentUnavailableView(
+                            "今日复习已清零",
+                            systemImage: "checkmark.seal.fill",
+                            description: Text("所有记忆曲线词条均处于巩固期内。")
+                        )
+                        .padding(.top, 48)
+                    } else if vm.currentReviewIndex >= queue.count {
+                        VStack(spacing: 18) {
+                            Image(systemName: "checkmark.seal.fill")
+                                .font(.system(size: 62))
+                                .foregroundStyle(Color.green)
+                            Text("本轮复习大通关！")
+                                .font(.system(size: 32, weight: .bold, design: .rounded))
+                            Text("你已完成本轮 \(queue.count) 个记忆曲线词条的巩固，太棒了！")
+                                .font(.system(size: 16.5))
                                 .foregroundStyle(.secondary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 3)
-                                .background(.quaternary, in: Capsule())
-                            Text(reviewMode.rawValue)
-                                .font(.caption.bold())
-                                .foregroundStyle(Color.blue)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 3)
-                                .background(Color.blue.opacity(0.12), in: Capsule())
+                            Button("刷新下一轮复习队列") {
+                                showAnswer = false
+                                sessionStreak = 0
+                                vm.refreshDueReviewItems(resetIndex: true)
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
                         }
-
-                        if reviewMode == .enToZh {
-                            Text(current.title)
-                                .font(.largeTitle.bold())
-                                .multilineTextAlignment(.center)
-                                .speakable(current.title, vm: vm)
-                            if !current.ipa.isEmpty {
-                                Text(current.ipa)
-                                    .font(.callout)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Button {
-                                vm.speak(current.title)
-                            } label: {
-                                Label("朗读发音 (Space)", systemImage: "speaker.wave.2.fill")
-                            }
-                            .keyboardShortcut(.space, modifiers: [])
-
-                            Divider().padding(.horizontal, 12)
-
-                            VStack(spacing: 8) {
-                                if showAnswer {
-                                    Text(current.subtitle)
-                                        .font(.title2.weight(.semibold))
-                                        .foregroundStyle(Color.blue)
-                                        .multilineTextAlignment(.center)
-                                    if !current.contextHint.isEmpty {
-                                        Text(current.contextHint)
-                                            .font(.callout)
-                                            .foregroundStyle(.secondary)
-                                            .multilineTextAlignment(.center)
-                                    }
-                                } else {
-                                    Button("显示中文释义与提示") {
-                                        showAnswer = true
-                                    }
-                                    .buttonStyle(.borderedProminent)
-                                }
-                            }
-                            .frame(minHeight: 74, alignment: .center)
-                        } else if reviewMode == .zhToEn {
-                            Text(current.subtitle)
-                                .font(.largeTitle.bold())
-                                .multilineTextAlignment(.center)
-                            if !current.contextHint.isEmpty {
-                                Text("语境提示：\(current.contextHint)")
-                                    .font(.callout)
-                                    .foregroundStyle(.secondary)
-                                    .multilineTextAlignment(.center)
-                            }
-                            Text("先尝试大声说出英文，再揭晓核对")
-                                .font(.caption)
-                                .foregroundStyle(.orange)
-
-                            Divider().padding(.horizontal, 12)
-
-                            VStack(spacing: 8) {
-                                if showAnswer {
-                                    Text(current.title)
-                                        .font(.title.bold())
-                                        .foregroundStyle(Color.blue)
-                                        .multilineTextAlignment(.center)
-                                        .speakable(current.title, vm: vm)
-                                    if !current.ipa.isEmpty {
-                                        Text(current.ipa)
-                                            .font(.callout)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    HStack(spacing: 10) {
-                                        Button {
-                                            vm.speak(current.title)
-                                        } label: {
-                                            Label("朗读核对 (Space)", systemImage: "speaker.wave.2.fill")
-                                        }
-                                        .keyboardShortcut(.space, modifiers: [])
-                                        Button {
-                                            vm.speakShadowing(current.title)
-                                        } label: {
-                                            Label("影子跟读", systemImage: "waveform")
-                                        }
-                                        .buttonStyle(.bordered)
-                                    }
-                                } else {
-                                    Button("我已开口尝试 · 显示地道英文") {
-                                        showAnswer = true
-                                        vm.speak(current.title)
-                                    }
-                                    .buttonStyle(.borderedProminent)
-                                    .keyboardShortcut(.space, modifiers: [])
-                                }
-                            }
-                            .frame(minHeight: 86, alignment: .center)
-                        } else {
-                            Button {
-                                vm.speak(current.title, slowOverride: false)
-                            } label: {
-                                Label("播放原声盲听 (Space)", systemImage: "ear.and.waveform")
-                                    .font(.title3.weight(.semibold))
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 6)
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.large)
-                            .keyboardShortcut(.space, modifiers: [])
-
-                            Button {
-                                vm.speak(current.title, slowOverride: true)
-                            } label: {
-                                Label("慢速听一遍 (0.65x)", systemImage: "tortoise.fill")
-                            }
-                            .buttonStyle(.bordered)
-
-                            Divider().padding(.horizontal, 12)
-
-                            VStack(spacing: 8) {
-                                if showAnswer {
-                                    Text(current.title)
-                                        .font(.title.bold())
-                                        .foregroundStyle(Color.primary)
-                                        .multilineTextAlignment(.center)
-                                        .speakable(current.title, vm: vm)
-                                    if !current.ipa.isEmpty {
-                                        Text(current.ipa)
-                                            .font(.callout)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Text(current.subtitle)
-                                        .font(.title3.weight(.semibold))
-                                        .foregroundStyle(Color.blue)
-                                        .multilineTextAlignment(.center)
-                                    if !current.contextHint.isEmpty {
-                                        Text(current.contextHint)
-                                            .font(.callout)
-                                            .foregroundStyle(.secondary)
-                                            .multilineTextAlignment(.center)
-                                    }
-                                } else {
-                                    Text("只用耳朵听意思，不看字！")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                    Button("揭晓原文与释义") {
-                                        showAnswer = true
-                                    }
-                                    .buttonStyle(.bordered)
-                                }
-                            }
-                            .frame(minHeight: 90, alignment: .center)
-                        }
-                    }
-                    .padding(32)
-                    .frame(maxWidth: 600)
-                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
-
-                    HStack(spacing: 12) {
-                        Button("1 · 忘了重学") {
-                            let target = current
-                            showAnswer = false
-                            vm.currentReviewIndex += 1
-                            Task {
-                                await vm.rateItem(id: target.id, type: target.type, rating: .again)
-                            }
-                        }
-                        .keyboardShortcut("1", modifiers: [])
-                        .buttonStyle(.bordered)
-                        .controlSize(.large)
-
-                        Button("2 · 记得巩固") {
-                            let target = current
-                            showAnswer = false
-                            vm.currentReviewIndex += 1
-                            Task {
-                                await vm.rateItem(id: target.id, type: target.type, rating: .good)
-                            }
-                        }
-                        .keyboardShortcut("2", modifiers: [])
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-
-                        Button("3 · 太熟了 (7天+)") {
-                            let target = current
-                            showAnswer = false
-                            vm.currentReviewIndex += 1
-                            Task {
-                                await vm.rateItem(id: target.id, type: target.type, rating: .easy)
-                            }
-                        }
-                        .keyboardShortcut("3", modifiers: [])
-                        .buttonStyle(.bordered)
-                        .tint(.green)
-                        .controlSize(.large)
-                    }
-
-                    let rec = vm.profile.srsRecords[current.id]
-                    let status = SRSEngine.status(for: rec)
-                    let acc = SRSEngine.accuracyPercent(for: rec)
-                    let nextAgain = SRSEngine.previewNextInterval(record: rec, rating: .again)
-                    let nextGood = SRSEngine.previewNextInterval(record: rec, rating: .good)
-                    let nextEasy = SRSEngine.previewNextInterval(record: rec, rating: .easy)
-                    GroupBox("艾宾浩斯记忆状态与三档下次间隔预览") {
-                        HStack(spacing: 20) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("阶段：\(status.label)").font(.callout.weight(.semibold))
-                                Text("掌握度：\(rec?.mastery ?? 0) / 5 · 正确率 \(acc)%")
-                                    .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
-                            }
-                            Divider().frame(height: 44)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text("按 1（重学）：\(nextAgain.label)")
-                                    .font(.caption)
+                        .padding(44)
+                        .frame(maxWidth: 620)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        .shadow(color: Color.green.opacity(0.14), radius: 22, y: 10)
+                        .padding(.top, 44)
+                    } else {
+                        let current = queue[vm.currentReviewIndex]
+                        HStack(spacing: 12) {
+                            Text("复习进度：\(vm.currentReviewIndex + 1) / \(queue.count)")
+                                .font(.system(size: 15, weight: .semibold, design: .rounded).monospacedDigit())
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            MacSegmentedTabBar(selection: $reviewMode)
+                            if sessionStreak >= 2 {
+                                Label("连胜 \(sessionStreak)", systemImage: "flame.fill")
+                                    .font(.system(size: 13.5, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color.orange)
-                                Text("按 2（巩固）：\(nextGood.label)")
-                                    .font(.caption)
-                                    .foregroundStyle(Color.blue)
-                                Text("按 3（太熟）：\(nextEasy.label)")
-                                    .font(.caption)
-                                    .foregroundStyle(Color.green)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 4)
+                                    .background(Color.orange.opacity(0.14), in: Capsule())
+                            }
+                            Button("刷新") {
+                                showAnswer = false
+                                vm.refreshDueReviewItems(resetIndex: true)
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .secondary))
+                        }
+                        .frame(maxWidth: 680)
+
+                        ProgressView(value: Double(vm.currentReviewIndex), total: Double(max(1, queue.count)))
+                            .tint(Color.green)
+                            .frame(maxWidth: 680)
+
+                        // Real 3D FlipCard across all 3 review modes!
+                        FlipCard3D(
+                            isFlipped: $showAnswer,
+                            height: 365,
+                            maxWidth: 680,
+                            cornerRadius: 28,
+                            frontTint: .blue,
+                            backTint: .indigo,
+                            onFlip: { flipped in
+                                vm.sfx.play(.tap)
+                                if flipped {
+                                    vm.speak(current.title)
+                                }
+                            },
+                            front: {
+                                reviewFront(current: current)
+                            },
+                            back: {
+                                reviewBack(current: current)
+                            }
+                        )
+                        .id("\(current.id)-\(reviewMode.rawValue)")
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
+
+                        HStack(spacing: 14) {
+                            Button {
+                                rateReview(current: current, rating: .again)
+                            } label: {
+                                Label("1 · 忘了重学", systemImage: "arrow.counterclockwise")
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .orange, large: true))
+                            .keyboardShortcut("1", modifiers: [])
+
+                            Button {
+                                rateReview(current: current, rating: .good)
+                            } label: {
+                                Label("2 · 记得巩固", systemImage: "checkmark.circle.fill")
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
+                            .keyboardShortcut("2", modifiers: [])
+
+                            Button {
+                                rateReview(current: current, rating: .easy)
+                            } label: {
+                                Label("3 · 太熟了 (7天+)", systemImage: "bolt.fill")
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .green, large: true))
+                            .keyboardShortcut("3", modifiers: [])
+                        }
+
+                        // Hidden F & Space shortcuts for smooth keyboard flipping & audio
+                        HStack {
+                            Button("") {
+                                withAnimation(.spring(response: 0.54, dampingFraction: 0.76)) {
+                                    showAnswer.toggle()
+                                }
+                                vm.sfx.play(.tap)
+                            }
+                            .keyboardShortcut("f", modifiers: [])
+                            Button("") {
+                                vm.speak(current.title, slowOverride: false)
+                            }
+                            .keyboardShortcut(.space, modifiers: [])
+                        }
+                        .opacity(0)
+                        .frame(width: 0, height: 0)
+                        .allowsHitTesting(false)
+
+                        let rec = vm.profile.srsRecords[current.id]
+                        let status = SRSEngine.status(for: rec)
+                        let acc = SRSEngine.accuracyPercent(for: rec)
+                        let nextAgain = SRSEngine.previewNextInterval(record: rec, rating: .again)
+                        let nextGood = SRSEngine.previewNextInterval(record: rec, rating: .good)
+                        let nextEasy = SRSEngine.previewNextInterval(record: rec, rating: .easy)
+                        HStack(spacing: 22) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("阶段：\(status.label)")
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                Text("掌握度 \(rec?.mastery ?? 0)/5 · 正确率 \(acc)%")
+                                    .font(.system(size: 13.5).monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                            }
+                            Divider().frame(height: 40)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("按 1：\(nextAgain.label)").font(.system(size: 13.5, weight: .medium)).foregroundStyle(Color.orange)
+                                Text("按 2：\(nextGood.label)").font(.system(size: 13.5, weight: .medium)).foregroundStyle(Color.blue)
+                                Text("按 3：\(nextEasy.label)").font(.system(size: 13.5, weight: .medium)).foregroundStyle(Color.green)
                             }
                             Spacer()
                         }
-                        .padding(6)
+                        .padding(16)
+                        .frame(maxWidth: 680)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
-                    .frame(maxWidth: 600)
+                }
+                .padding(28)
+                .frame(maxWidth: .infinity)
+            }
+            .overlay(alignment: .top) {
+                if let toastText {
+                    CelebrationToast(message: toastText, tint: toastTint, triggerID: toastTriggerID)
+                        .padding(.top, 82)
+                        .transition(.scale(scale: 0.7).combined(with: .opacity))
                 }
             }
-            .padding(32)
-            .frame(maxWidth: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: reviewMode) { _, _ in
             showAnswer = false
+        }
+    }
+
+    private func reviewFront(current: ReviewQueueEntry) -> some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 8) {
+                Text(current.type == "phrase" ? "短语表达" : "核心单词")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 4)
+                    .background(Color.primary.opacity(0.07), in: Capsule())
+                Text(reviewMode.rawValue)
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.blue)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 4)
+                    .background(Color.blue.opacity(0.12), in: Capsule())
+            }
+            .padding(.top, 26)
+
+            Spacer()
+
+            if reviewMode == .enToZh {
+                Text(current.title)
+                    .font(.system(size: 46, weight: .bold, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 28)
+                    .speakable(current.title, vm: vm)
+                if !current.ipa.isEmpty {
+                    Text(current.ipa)
+                        .font(.system(size: 19, weight: .medium))
+                        .foregroundStyle(.secondary)
+                }
+                Button {
+                    vm.speak(current.title)
+                } label: {
+                    Label("朗读发音 (Space)", systemImage: "speaker.wave.2.fill")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
+            } else if reviewMode == .zhToEn {
+                Text(current.subtitle)
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 28)
+                if !current.contextHint.isEmpty {
+                    Text("语境提示：\(current.contextHint)")
+                        .font(.system(size: 16))
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 36)
+                }
+                Text("先大声试着说出英文，再点卡片翻面核对！")
+                    .font(.system(size: 14.5, weight: .semibold))
+                    .foregroundStyle(Color.orange)
+            } else {
+                Button {
+                    vm.speak(current.title, slowOverride: false)
+                } label: {
+                    Label("播放原声盲听 (Space)", systemImage: "ear.and.waveform")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
+
+                Button {
+                    vm.speak(current.title, slowOverride: true)
+                } label: {
+                    Label("慢速听一遍 (0.65x)", systemImage: "tortoise.fill")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .blue))
+
+                Text("只用耳朵听意思，不看文字！")
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 4)
+            }
+
+            Spacer()
+
+            Text("点击卡片任意位置翻转核对答案（或按 F）")
+                .font(.system(size: 13.5, weight: .medium, design: .rounded))
+                .foregroundStyle(Color.accentColor.opacity(0.85))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .background(Color.accentColor.opacity(0.09), in: Capsule())
+                .padding(.bottom, 22)
+        }
+    }
+
+    private func reviewBack(current: ReviewQueueEntry) -> some View {
+        VStack(spacing: 14) {
+            HStack {
+                Text("答案与地道用法")
+                    .font(.system(size: 13.5, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.indigo)
+                Spacer()
+                Button {
+                    withAnimation(.spring(response: 0.54, dampingFraction: 0.76)) {
+                        showAnswer = false
+                    }
+                } label: {
+                    Label("翻回正面", systemImage: "arrow.uturn.backward")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .secondary))
+            }
+            .padding(.horizontal, 26)
+            .padding(.top, 22)
+
+            Spacer()
+
+            VStack(spacing: 10) {
+                Text(current.title)
+                    .font(.system(size: 36, weight: .bold, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+                    .speakable(current.title, vm: vm)
+                if !current.ipa.isEmpty {
+                    Text(current.ipa)
+                        .font(.system(size: 18))
+                        .foregroundStyle(.secondary)
+                }
+                Text(current.subtitle)
+                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.indigo)
+                    .multilineTextAlignment(.center)
+                if !current.contextHint.isEmpty {
+                    Text(current.contextHint)
+                        .font(.system(size: 16))
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 32)
+                }
+            }
+
+            HStack(spacing: 12) {
+                Button {
+                    vm.speak(current.title)
+                } label: {
+                    Label("朗读发音", systemImage: "speaker.wave.2.fill")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
+                Button {
+                    vm.speakShadowing(current.title)
+                } label: {
+                    Label("影子跟读", systemImage: "waveform")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .purple))
+            }
+            .padding(.top, 6)
+
+            Spacer()
+            Spacer().frame(height: 12)
+        }
+    }
+
+    private func rateReview(current: ReviewQueueEntry, rating: SRSRating) {
+        switch rating {
+        case .again:
+            sessionStreak = 0
+            vm.sfx.play(.tap)
+            showToast("没关系，2 分钟后再帮你复习", tint: .orange)
+        case .good:
+            sessionStreak += 1
+            vm.sfx.play(.correct)
+            showToast(sessionStreak >= 3 ? "连胜 \(sessionStreak) 条！太强了 +6 XP" : "巩固成功 +6 XP", tint: .blue)
+        case .easy:
+            sessionStreak += 1
+            vm.sfx.play(.fanfare)
+            showToast("秒杀！7 天后再见 +8 XP", tint: .green)
+        }
+        withAnimation(.spring(response: 0.34, dampingFraction: 0.8)) {
+            showAnswer = false
+            vm.currentReviewIndex += 1
+        }
+        Task {
+            await vm.rateItem(id: current.id, type: current.type, rating: rating)
         }
     }
 }
@@ -1340,42 +1422,47 @@ public struct VocabDetailCardView: View {
         let syns = word.synonyms ?? []
         let ants = word.antonyms ?? []
 
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .top, spacing: 14) {
-                Text(word.emoji).font(.system(size: 46))
-                VStack(alignment: .leading, spacing: 5) {
-                    HStack(spacing: 8) {
-                        Text(word.word).font(.largeTitle.bold())
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(alignment: .top, spacing: 16) {
+                Text(word.emoji).font(.system(size: 56))
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 10) {
+                        Text(word.word)
+                            .font(.system(size: 40, weight: .bold, design: .rounded))
                             .speakable(word.word, vm: vm)
-                        Text(word.ipa).font(.title3).foregroundStyle(.secondary)
-                        Text(word.pos).font(.callout).foregroundStyle(.secondary)
+                        Text(word.ipa)
+                            .font(.system(size: 20))
+                            .foregroundStyle(.secondary)
+                        Text(word.pos)
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundStyle(.secondary)
                     }
-                    HStack(spacing: 6) {
+                    HStack(spacing: 8) {
                         if let cefr = word.cefr, !cefr.isEmpty {
                             Text(cefr)
-                                .font(.caption.bold())
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 2)
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 3)
                                 .background(Color.indigo.opacity(0.14), in: Capsule())
                                 .foregroundStyle(Color.indigo)
                         }
                         if let tier = word.freqTier, !tier.isEmpty {
                             Text(tier)
-                                .font(.caption.weight(.medium))
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 2)
+                                .font(.system(size: 13, weight: .medium))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 3)
                                 .background(Color.secondary.opacity(0.14), in: Capsule())
                         }
                         Text(word.theme)
-                            .font(.caption)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 2)
+                            .font(.system(size: 13, weight: .medium))
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 3)
                             .background(Color.blue.opacity(0.12), in: Capsule())
                             .foregroundStyle(Color.blue)
                         Text(status.label)
-                            .font(.caption)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 2)
+                            .font(.system(size: 13, weight: .semibold))
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 3)
                             .background(Color.green.opacity(0.12), in: Capsule())
                             .foregroundStyle(Color.green)
                     }
@@ -1385,50 +1472,51 @@ public struct VocabDetailCardView: View {
                     Task { await vm.toggleBookmarkVocab(word.id) }
                 } label: {
                     Image(systemName: vm.profile.bookmarkedVocab.contains(word.id) ? "star.fill" : "star")
-                        .font(.title2)
-                        .foregroundStyle(.orange)
+                        .font(.system(size: 24))
+                        .foregroundStyle(Color.orange)
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(.plain)
+                .handCursor()
                 .help("收藏或取消收藏")
             }
 
             Text(word.meaning)
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(.blue)
+                .font(.system(size: 26, weight: .bold, design: .rounded))
+                .foregroundStyle(Color.accentColor)
 
-            HStack(spacing: 10) {
+            HStack(spacing: 12) {
                 Button { vm.speak(word.word, slowOverride: false) } label: {
                     Label("标准朗读", systemImage: "speaker.wave.2.fill")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
 
                 Button { vm.speak(word.word, slowOverride: true) } label: {
                     Label("慢速 0.65x", systemImage: "tortoise.fill")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(TactilePillButtonStyle(tint: .blue))
 
                 if let onOpenFlashcard {
                     Button {
                         onOpenFlashcard()
                     } label: {
-                        Label("全屏翻卡记忆", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                        Label("3D 翻卡记忆", systemImage: "rectangle.portrait.on.rectangle.portrait")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(TactilePillButtonStyle(tint: .indigo))
                 }
 
                 Spacer()
 
                 Button("不熟重学") {
-                    Task { await vm.rateItem(id: word.id, type: "vocab", isCorrect: false) }
+                    vm.sfx.play(.tap)
+                    Task { await vm.rateItem(id: word.id, type: "vocab", rating: .again) }
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .buttonStyle(TactilePillButtonStyle(tint: .orange))
 
                 Button("认识巩固") {
-                    Task { await vm.rateItem(id: word.id, type: "vocab", isCorrect: true) }
+                    vm.sfx.play(.correct)
+                    Task { await vm.rateItem(id: word.id, type: "vocab", rating: .good) }
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+                .buttonStyle(TactilePillButtonStyle(tint: .green, prominent: true))
             }
 
             if !word.example.isEmpty {
@@ -1610,42 +1698,49 @@ public struct PhraseDetailCardView: View {
                 .buttonStyle(.borderless)
             }
 
-            Text(item.en).font(.title.bold())
+            Text(item.en)
+                .font(.system(size: 32, weight: .bold, design: .rounded))
                 .speakable(item.en, vm: vm)
             if !item.ipa.isEmpty {
-                Text(item.ipa).font(.callout).foregroundStyle(.secondary)
+                Text(item.ipa)
+                    .font(.system(size: 16.5))
+                    .foregroundStyle(.secondary)
             }
-            Text(item.zh).font(.title3.weight(.semibold)).foregroundStyle(.blue)
-            Text("使用场景：\(item.scene)").font(.callout).foregroundStyle(.secondary)
+            Text(item.zh)
+                .font(.system(size: 23, weight: .bold, design: .rounded))
+                .foregroundStyle(Color.accentColor)
+            Text("使用场景：\(item.scene)")
+                .font(.system(size: 15))
+                .foregroundStyle(.secondary)
 
             HStack(spacing: 10) {
                 Button { vm.speak(item.en, slowOverride: false) } label: {
                     Label("标准朗读", systemImage: "speaker.wave.2.fill")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                 Button { vm.speak(item.en, slowOverride: true) } label: {
                     Label("慢速 0.65x", systemImage: "tortoise.fill")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(TactilePillButtonStyle(tint: .blue))
                 if let onOpenFullCard {
                     Button {
                         onOpenFullCard()
                     } label: {
                         Label("专注卡片模式", systemImage: "rectangle.portrait.on.rectangle.portrait")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(TactilePillButtonStyle(tint: .indigo))
                 }
                 Spacer()
                 Button("不熟重学") {
-                    Task { await vm.rateItem(id: item.id, type: "phrase", isCorrect: false) }
+                    vm.sfx.play(.tap)
+                    Task { await vm.rateItem(id: item.id, type: "phrase", rating: .again) }
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .buttonStyle(TactilePillButtonStyle(tint: .orange))
                 Button("认识巩固") {
-                    Task { await vm.rateItem(id: item.id, type: "phrase", isCorrect: true) }
+                    vm.sfx.play(.correct)
+                    Task { await vm.rateItem(id: item.id, type: "phrase", rating: .good) }
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+                .buttonStyle(TactilePillButtonStyle(tint: .green, prominent: true))
             }
 
             if item.formalVersion != nil || item.neutralVersion != nil || item.casualVersion != nil {

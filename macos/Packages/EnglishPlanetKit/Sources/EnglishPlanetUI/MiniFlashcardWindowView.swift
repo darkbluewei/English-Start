@@ -12,6 +12,8 @@ private struct FloatingWindowConfigurator: NSViewRepresentable {
             window.level = alwaysOnTop ? .floating : .normal
             window.collectionBehavior.insert(.canJoinAllSpaces)
             window.titlebarAppearsTransparent = true
+            window.isOpaque = false
+            window.backgroundColor = .clear
         }
         return view
     }
@@ -35,105 +37,142 @@ public struct MiniFlashcardWindowView: View {
 
     public var body: some View {
         let queue = vm.dueReviewItems
-        VStack(spacing: 14) {
-            HStack {
-                Text("迷你背词卡")
-                    .font(.caption.bold())
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button {
-                    alwaysOnTop.toggle()
-                } label: {
-                    Image(systemName: alwaysOnTop ? "pin.fill" : "pin.slash")
-                        .foregroundStyle(alwaysOnTop ? .orange : .secondary)
-                }
-                .buttonStyle(.borderless)
-                .help(alwaysOnTop ? "已置顶，点击取消置顶" : "点击置顶窗口")
-                .accessibilityLabel(alwaysOnTop ? "取消窗口置顶" : "置顶迷你背词卡")
-            }
+        ZStack {
+            StudioBackdrop(tint: showAnswer ? .indigo : .blue)
 
-            if queue.isEmpty {
-                Spacer()
-                Text("暂无待复习卡片")
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
-                Button("生成复习卡片") {
-                    vm.refreshDueReviewItems(resetIndex: true)
-                }
-                .buttonStyle(.borderedProminent)
-                Spacer()
-            } else {
-                let entry = queue[vm.currentReviewIndex % queue.count]
-                Spacer(minLength: 4)
-                Text(entry.title)
-                    .font(.title2.bold())
-                    .multilineTextAlignment(.center)
-                    .speakable(entry.title, vm: vm)
-                    .accessibilityLabel("当前英文卡片：\(entry.title)")
-                if !entry.ipa.isEmpty {
-                    Text(entry.ipa)
-                        .font(.caption)
+            VStack(spacing: 14) {
+                HStack {
+                    Label("迷你背词卡", systemImage: "rectangle.portrait.on.rectangle.portrait")
+                        .font(.system(size: 13.5, weight: .bold, design: .rounded))
                         .foregroundStyle(.secondary)
+                    Spacer()
+                    Button {
+                        alwaysOnTop.toggle()
+                    } label: {
+                        Image(systemName: alwaysOnTop ? "pin.fill" : "pin.slash")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(alwaysOnTop ? Color.orange : Color.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .handCursor()
+                    .help(alwaysOnTop ? "已置顶，点击取消置顶" : "点击置顶窗口")
+                    .accessibilityLabel(alwaysOnTop ? "取消窗口置顶" : "置顶迷你背词卡")
                 }
 
-                Button {
-                    vm.speak(entry.title)
-                } label: {
-                    Label("朗读", systemImage: "speaker.wave.2.fill")
-                }
-                .buttonStyle(.bordered)
-                .keyboardShortcut(.space, modifiers: [])
-                .accessibilityLabel("朗读当前词条发音")
-
-                VStack(spacing: 6) {
-                    if showAnswer {
-                        Text(entry.subtitle)
-                            .font(.headline)
-                            .foregroundStyle(.blue)
-                            .multilineTextAlignment(.center)
-                        if !entry.contextHint.isEmpty {
-                            Text(entry.contextHint)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(2)
-                                .multilineTextAlignment(.center)
+                if queue.isEmpty {
+                    Spacer()
+                    Text("暂无待复习卡片")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                    Button("生成复习卡片") {
+                        vm.refreshDueReviewItems(resetIndex: true)
+                    }
+                    .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
+                    Spacer()
+                } else {
+                    let entry = queue[vm.currentReviewIndex % queue.count]
+                    FlipCard3D(
+                        isFlipped: $showAnswer,
+                        height: 200,
+                        maxWidth: 330,
+                        cornerRadius: 20,
+                        frontTint: .blue,
+                        backTint: .indigo,
+                        onFlip: { flipped in
+                            vm.sfx.play(.tap)
+                            if flipped { vm.speak(entry.title) }
+                        },
+                        front: {
+                            VStack(spacing: 8) {
+                                Text(entry.title)
+                                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                                    .multilineTextAlignment(.center)
+                                    .lineLimit(2)
+                                    .minimumScaleFactor(0.75)
+                                    .speakable(entry.title, vm: vm)
+                                if !entry.ipa.isEmpty {
+                                    Text(entry.ipa)
+                                        .font(.system(size: 14.5))
+                                        .foregroundStyle(.secondary)
+                                }
+                                Button {
+                                    vm.speak(entry.title)
+                                } label: {
+                                    Label("朗读", systemImage: "speaker.wave.2.fill")
+                                }
+                                .buttonStyle(TactilePillButtonStyle(tint: .blue))
+                                .keyboardShortcut(.space, modifiers: [])
+                                Text("点击卡片翻转")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(.secondary)
+                                    .padding(.top, 2)
+                            }
+                            .padding(16)
+                        },
+                        back: {
+                            VStack(spacing: 8) {
+                                Text(entry.title)
+                                    .font(.system(size: 15, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(.secondary)
+                                Text(entry.subtitle)
+                                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                                    .foregroundStyle(Color.indigo)
+                                    .multilineTextAlignment(.center)
+                                if !entry.contextHint.isEmpty {
+                                    Text(entry.contextHint)
+                                        .font(.system(size: 13.5))
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(3)
+                                        .multilineTextAlignment(.center)
+                                }
+                            }
+                            .padding(16)
                         }
-                    } else {
-                        Button("翻看释义") {
-                            showAnswer = true
+                    )
+                    .id(entry.id)
+
+                    HStack(spacing: 10) {
+                        Button("1 重学") {
+                            let target = entry
+                            vm.sfx.play(.tap)
+                            withAnimation(.spring(response: 0.34, dampingFraction: 0.8)) {
+                                showAnswer = false
+                                vm.currentReviewIndex = (vm.currentReviewIndex + 1) % max(1, queue.count)
+                            }
+                            Task { await vm.rateItem(id: target.id, type: target.type, rating: .again) }
                         }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.small)
-                    }
-                }
-                .frame(minHeight: 54)
-                Spacer(minLength: 4)
+                        .buttonStyle(TactilePillButtonStyle(tint: .orange))
+                        .keyboardShortcut("1", modifiers: [])
 
-                HStack(spacing: 10) {
-                    Button("1 重学") {
-                        showAnswer = false
-                        let target = entry
-                        vm.currentReviewIndex = (vm.currentReviewIndex + 1) % max(1, queue.count)
-                        Task { await vm.rateItem(id: target.id, type: target.type, isCorrect: false) }
-                    }
-                    .buttonStyle(.bordered)
-                    .keyboardShortcut("1", modifiers: [])
-                    .accessibilityLabel("需要重学")
+                        Button("2 记得") {
+                            let target = entry
+                            vm.sfx.play(.correct)
+                            withAnimation(.spring(response: 0.34, dampingFraction: 0.8)) {
+                                showAnswer = false
+                                vm.currentReviewIndex = (vm.currentReviewIndex + 1) % max(1, queue.count)
+                            }
+                            Task { await vm.rateItem(id: target.id, type: target.type, rating: .good) }
+                        }
+                        .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
+                        .keyboardShortcut("2", modifiers: [])
 
-                    Button("2 记得牢") {
-                        showAnswer = false
-                        let target = entry
-                        vm.currentReviewIndex = (vm.currentReviewIndex + 1) % max(1, queue.count)
-                        Task { await vm.rateItem(id: target.id, type: target.type, isCorrect: true) }
+                        Button("3 秒杀") {
+                            let target = entry
+                            vm.sfx.play(.fanfare)
+                            withAnimation(.spring(response: 0.34, dampingFraction: 0.8)) {
+                                showAnswer = false
+                                vm.currentReviewIndex = (vm.currentReviewIndex + 1) % max(1, queue.count)
+                            }
+                            Task { await vm.rateItem(id: target.id, type: target.type, rating: .easy) }
+                        }
+                        .buttonStyle(TactilePillButtonStyle(tint: .green))
+                        .keyboardShortcut("3", modifiers: [])
                     }
-                    .buttonStyle(.borderedProminent)
-                    .keyboardShortcut("2", modifiers: [])
-                    .accessibilityLabel("记得牢，延长复习间隔")
                 }
             }
+            .padding(18)
         }
-        .padding(18)
-        .frame(width: 310, height: 270)
+        .frame(width: 370, height: 325)
         .background(FloatingWindowConfigurator(alwaysOnTop: alwaysOnTop))
     }
 }

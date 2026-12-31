@@ -23,8 +23,9 @@ struct EnglishPlanetMacApp: App {
     var body: some Scene {
         WindowGroup("零基础英语口语星球") {
             RootSplitView(vm: viewModel)
-                .frame(minWidth: 980, minHeight: 640)
+                .frame(minWidth: 1060, minHeight: 680)
         }
+        .defaultSize(width: 1240, height: 820)
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandMenu("学习控制") {

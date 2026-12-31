@@ -1,0 +1,495 @@
+import AppKit
+import SwiftUI
+
+// MARK: - Leak-Safe macOS Pointing Hand Cursor
+
+private struct HandCursorModifier: ViewModifier {
+    @State private var isPushed: Bool = false
+
+    func body(content: Content) -> some View {
+        content
+            .onHover { hovering in
+                if hovering && !isPushed {
+                    NSCursor.pointingHand.push()
+                    isPushed = true
+                } else if !hovering && isPushed {
+                    NSCursor.pop()
+                    isPushed = false
+                }
+            }
+            .onDisappear {
+                if isPushed {
+                    NSCursor.pop()
+                    isPushed = false
+                }
+            }
+    }
+}
+
+public extension View {
+    /// Displays the native macOS pointing-hand cursor while hovering an interactive element.
+    func handCursor() -> some View {
+        modifier(HandCursorModifier())
+    }
+}
+
+// MARK: - Interactive Hover Card & Tactile Controls
+
+private struct HoverCardModifier: ViewModifier {
+    let cornerRadius: CGFloat
+    let tint: Color
+    let lift: CGFloat
+    let scaleAmount: CGFloat
+    @State private var isHovered: Bool = false
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(isHovered ? scaleAmount : 1.0)
+            .offset(y: isHovered ? -lift : 0)
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(
+                        isHovered ? tint.opacity(0.55) : Color.primary.opacity(0.08),
+                        lineWidth: isHovered ? 1.5 : 1
+                    )
+                    .allowsHitTesting(false)
+            )
+            .shadow(
+                color: isHovered ? tint.opacity(0.20) : Color.black.opacity(0.07),
+                radius: isHovered ? 18 : 8,
+                x: 0,
+                y: isHovered ? 10 : 4
+            )
+            .animation(.spring(response: 0.28, dampingFraction: 0.72), value: isHovered)
+            .onHover { hovering in
+                isHovered = hovering
+            }
+            .handCursor()
+    }
+}
+
+public extension View {
+    /// Adds smooth macOS spring hover elevation, accent rim glow, soft shadow, and pointing-hand cursor.
+    func hoverCard(
+        cornerRadius: CGFloat = 18,
+        tint: Color = .accentColor,
+        lift: CGFloat = 3,
+        scale: CGFloat = 1.012
+    ) -> some View {
+        modifier(HoverCardModifier(cornerRadius: cornerRadius, tint: tint, lift: lift, scaleAmount: scale))
+    }
+}
+
+public struct TactilePillButtonStyle: ButtonStyle {
+    var tint: Color = .accentColor
+    var prominent: Bool = false
+    var large: Bool = false
+
+    public init(tint: Color = .accentColor, prominent: Bool = false, large: Bool = false) {
+        self.tint = tint
+        self.prominent = prominent
+        self.large = large
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        TactilePillButtonBody(
+            configuration: configuration,
+            tint: tint,
+            prominent: prominent,
+            large: large
+        )
+    }
+}
+
+private struct TactilePillButtonBody: View {
+    let configuration: ButtonStyleConfiguration
+    let tint: Color
+    let prominent: Bool
+    let large: Bool
+    @State private var isHovered: Bool = false
+
+    var body: some View {
+        configuration.label
+            .font(large ? .system(size: 15.5, weight: .semibold, design: .rounded) : .system(size: 14, weight: .semibold, design: .rounded))
+            .padding(.horizontal, large ? 20 : 14)
+            .padding(.vertical, large ? 11 : 8)
+            .foregroundStyle(prominent ? Color.white : (isHovered ? tint : Color.primary))
+            .background {
+                if prominent {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    tint.opacity(isHovered ? 0.96 : 0.90),
+                                    tint.opacity(isHovered ? 1.0 : 0.78)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                } else {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(isHovered ? tint.opacity(0.13) : Color.primary.opacity(0.05))
+                }
+            }
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(
+                        prominent ? Color.white.opacity(0.26) : (isHovered ? tint.opacity(0.45) : Color.primary.opacity(0.11)),
+                        lineWidth: 1
+                    )
+            )
+            .shadow(
+                color: prominent
+                    ? tint.opacity(isHovered ? 0.36 : 0.22)
+                    : Color.black.opacity(isHovered ? 0.09 : 0.03),
+                radius: isHovered ? 10 : 4,
+                x: 0,
+                y: isHovered ? 5 : 2
+            )
+            .scaleEffect(configuration.isPressed ? 0.955 : (isHovered ? 1.028 : 1.0))
+            .animation(.spring(response: 0.22, dampingFraction: 0.68), value: isHovered)
+            .animation(.spring(response: 0.14, dampingFraction: 0.75), value: configuration.isPressed)
+            .onHover { hovering in
+                isHovered = hovering
+            }
+            .handCursor()
+    }
+}
+
+/// Interactive horizontal segmented tab bar that never clips text on compact macOS windows.
+public struct MacSegmentedTabBar<T: Hashable & CaseIterable & RawRepresentable>: View where T.RawValue == String {
+    let selection: Binding<T>
+    @State private var hoveredItem: T?
+
+    public init(selection: Binding<T>) {
+        self.selection = selection
+    }
+
+    public var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 4) {
+                ForEach(Array(T.allCases), id: \.self) { item in
+                    let isSelected = selection.wrappedValue == item
+                    let isHovered = hoveredItem == item
+                    Button {
+                        withAnimation(.spring(response: 0.28, dampingFraction: 0.78)) {
+                            selection.wrappedValue = item
+                        }
+                    } label: {
+                        Text(item.rawValue)
+                            .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium, design: .rounded))
+                            .foregroundStyle(isSelected ? Color.white : (isHovered ? Color.primary : Color.secondary))
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 6)
+                            .background(
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .fill(
+                                        isSelected
+                                            ? Color.accentColor
+                                            : (isHovered ? Color.primary.opacity(0.08) : Color.clear)
+                                    )
+                            )
+                            .shadow(
+                                color: isSelected ? Color.accentColor.opacity(0.28) : Color.clear,
+                                radius: 5, x: 0, y: 2
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .onHover { hovering in
+                        hoveredItem = hovering ? item : (hoveredItem == item ? nil : hoveredItem)
+                    }
+                    .handCursor()
+                }
+            }
+            .padding(3)
+            .background(Color.primary.opacity(0.055), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        }
+    }
+}
+
+// MARK: - True macOS AppKit Frosted Glass (NSVisualEffectView)
+
+public struct FrostedGlassView: NSViewRepresentable {
+    public var material: NSVisualEffectView.Material
+    public var blendingMode: NSVisualEffectView.BlendingMode
+    public var state: NSVisualEffectView.State
+
+    public init(
+        material: NSVisualEffectView.Material = .underWindowBackground,
+        blendingMode: NSVisualEffectView.BlendingMode = .behindWindow,
+        state: NSVisualEffectView.State = .active
+    ) {
+        self.material = material
+        self.blendingMode = blendingMode
+        self.state = state
+    }
+
+    public func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.material = material
+        view.blendingMode = blendingMode
+        view.state = state
+        view.isEmphasized = true
+        return view
+    }
+
+    public func updateNSView(_ nsView: NSVisualEffectView, context: Context) {
+        nsView.material = material
+        nsView.blendingMode = blendingMode
+        nsView.state = state
+    }
+}
+
+// MARK: - Ambient Soft Studio Canvas Background with Behind-Window Frosted Glass
+
+public struct StudioBackdrop: View {
+    var tint: Color = .blue
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(tint: Color = .blue) {
+        self.tint = tint
+    }
+
+    public var body: some View {
+        ZStack {
+            // Real macOS frosted glass blurring whatever is behind the window
+            FrostedGlassView(
+                material: .underWindowBackground,
+                blendingMode: .behindWindow,
+                state: .active
+            )
+
+            LinearGradient(
+                colors: colorScheme == .dark
+                    ? [Color.black.opacity(0.18), tint.opacity(0.16), Color.purple.opacity(0.08)]
+                    : [Color.white.opacity(0.32), tint.opacity(0.11), Color.orange.opacity(0.07)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            Circle()
+                .fill(tint.opacity(colorScheme == .dark ? 0.24 : 0.18))
+                .frame(width: 480, height: 480)
+                .blur(radius: 95)
+                .offset(x: -240, y: -180)
+            Circle()
+                .fill(Color.orange.opacity(colorScheme == .dark ? 0.14 : 0.13))
+                .frame(width: 390, height: 390)
+                .blur(radius: 85)
+                .offset(x: 260, y: 185)
+            Circle()
+                .fill(Color.indigo.opacity(colorScheme == .dark ? 0.16 : 0.11))
+                .frame(width: 340, height: 340)
+                .blur(radius: 90)
+                .offset(x: 120, y: -210)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+}
+
+// MARK: - Real 3D Flip Card with Frosted Glass, Hover Sheen & Spring Physics
+
+public struct FlipCard3D<Front: View, Back: View>: View {
+    @Binding var isFlipped: Bool
+    var height: CGFloat = 430
+    var maxWidth: CGFloat = 680
+    var cornerRadius: CGFloat = 28
+    var frontTint: Color = .blue
+    var backTint: Color = .indigo
+    var onFlip: ((Bool) -> Void)? = nil
+    @ViewBuilder let front: () -> Front
+    @ViewBuilder let back: () -> Back
+
+    @State private var isHovered: Bool = false
+    @Environment(\.colorScheme) private var colorScheme
+
+    public init(
+        isFlipped: Binding<Bool>,
+        height: CGFloat = 430,
+        maxWidth: CGFloat = 680,
+        cornerRadius: CGFloat = 28,
+        frontTint: Color = .blue,
+        backTint: Color = .indigo,
+        onFlip: ((Bool) -> Void)? = nil,
+        @ViewBuilder front: @escaping () -> Front,
+        @ViewBuilder back: @escaping () -> Back
+    ) {
+        self._isFlipped = isFlipped
+        self.height = height
+        self.maxWidth = maxWidth
+        self.cornerRadius = cornerRadius
+        self.frontTint = frontTint
+        self.backTint = backTint
+        self.onFlip = onFlip
+        self.front = front
+        self.back = back
+    }
+
+    private func triggerFlip() {
+        let next = !isFlipped
+        withAnimation(.spring(response: 0.54, dampingFraction: 0.76)) {
+            isFlipped = next
+        }
+        onFlip?(next)
+    }
+
+    public var body: some View {
+        let activeTint = isFlipped ? backTint : frontTint
+        ZStack {
+            // Front Face
+            cardSurface(tint: frontTint) {
+                front()
+            }
+            .opacity(isFlipped ? 0 : 1)
+            .accessibilityHidden(isFlipped)
+            .allowsHitTesting(!isFlipped)
+
+            // Back Face (pre-rotated 180 deg so text reads naturally when flipped)
+            cardSurface(tint: backTint) {
+                back()
+            }
+            .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+            .opacity(isFlipped ? 1 : 0)
+            .accessibilityHidden(!isFlipped)
+            .allowsHitTesting(isFlipped)
+        }
+        .frame(maxWidth: maxWidth)
+        .frame(height: height)
+        .contentShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        .onTapGesture {
+            triggerFlip()
+        }
+        .rotation3DEffect(
+            .degrees(isFlipped ? 180 : 0),
+            axis: (x: 0, y: 1, z: 0),
+            perspective: 0.48
+        )
+        .scaleEffect(isHovered ? 1.012 : 1.0)
+        .offset(y: isHovered ? -5 : 0)
+        .shadow(
+            color: activeTint.opacity(isHovered ? (colorScheme == .dark ? 0.34 : 0.22) : 0.10),
+            radius: isHovered ? 28 : 16,
+            x: 0,
+            y: isHovered ? 18 : 10
+        )
+        .shadow(
+            color: Color.black.opacity(isHovered ? 0.11 : 0.06),
+            radius: 6, x: 0, y: 3
+        )
+        .animation(.spring(response: 0.30, dampingFraction: 0.72), value: isHovered)
+        .onHover { hovering in
+            isHovered = hovering
+        }
+        .handCursor()
+    }
+
+    private func cardSurface<Content: View>(tint: Color, @ViewBuilder content: () -> Content) -> some View {
+        ZStack {
+            // Genuine translucent frosted glass material over blurred ambient backdrop
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(.ultraThinMaterial)
+
+            // Subtle crystal tint wash for high contrast & luminous macOS glass look
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: colorScheme == .dark
+                            ? [Color.white.opacity(0.08), tint.opacity(0.16)]
+                            : [Color.white.opacity(0.56), tint.opacity(0.09)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+
+            // Specular macOS glass rim
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(colorScheme == .dark ? 0.24 : 0.92),
+                            isHovered ? tint.opacity(0.45) : tint.opacity(0.18)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: isHovered ? 1.8 : 1.2
+                )
+                .allowsHitTesting(false)
+
+            // Subtle top accent ribbon
+            VStack {
+                Capsule()
+                    .fill(tint.opacity(0.42))
+                    .frame(width: 54, height: 4)
+                    .padding(.top, 10)
+                Spacer()
+            }
+            .allowsHitTesting(false)
+
+            content()
+        }
+    }
+}
+
+// MARK: - Joyful Emotional Celebration Toast & Sparkles
+
+public struct CelebrationToast: View {
+    public let message: String
+    public let tint: Color
+    public let triggerID: Int
+
+    @State private var burst: Bool = false
+
+    public init(message: String, tint: Color, triggerID: Int) {
+        self.message = message
+        self.tint = tint
+        self.triggerID = triggerID
+    }
+
+    public var body: some View {
+        ZStack {
+            ForEach(0..<8, id: \.self) { idx in
+                let angle = Double(idx) * (.pi / 4.0)
+                Image(systemName: idx.isMultiple(of: 2) ? "sparkle" : "star.fill")
+                    .font(.system(size: idx.isMultiple(of: 2) ? 14 : 10, weight: .bold))
+                    .foregroundStyle(idx.isMultiple(of: 2) ? tint : Color.orange)
+                    .offset(
+                        x: burst ? cos(angle) * 92 : 0,
+                        y: burst ? sin(angle) * 38 - 10 : 0
+                    )
+                    .opacity(burst ? 0 : 1)
+                    .scaleEffect(burst ? 1.25 : 0.4)
+            }
+
+            HStack(spacing: 8) {
+                Image(systemName: "sparkles")
+                    .foregroundStyle(Color.yellow)
+                Text(message)
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.white)
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(
+                Capsule()
+                    .fill(
+                        LinearGradient(
+                            colors: [tint, tint.opacity(0.84)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+            )
+            .shadow(color: tint.opacity(0.38), radius: 14, x: 0, y: 6)
+        }
+        .onAppear {
+            burst = false
+            withAnimation(.easeOut(duration: 0.72)) {
+                burst = true
+            }
+        }
+        .id(triggerID)
+        .allowsHitTesting(false)
+    }
+}
