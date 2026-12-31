@@ -35,11 +35,12 @@ public struct EntryImportSheet: View {
                     Text("词条导入中心（单词 + 短语）")
                         .font(.title2.bold())
                     Text("支持直接粘贴 Excel/文本（逗号/制表符/竖线/等号）或导入 CSV / TXT / JSON 文件。")
-                        .font(.subheadline)
+                        .font(.system(size: 15.5))
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
                 Button("关闭") { dismiss() }
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
             }
 
             HStack(spacing: 12) {
@@ -50,15 +51,18 @@ public struct EntryImportSheet: View {
                 }
                 .pickerStyle(.segmented)
                 .frame(maxWidth: 420)
+                .handCursor()
 
                 Spacer()
 
                 Button("填充示例") {
                     rawInput = CustomEntryParser.sampleImportText()
                 }
+                .buttonStyle(TactilePillButtonStyle(tint: .blue))
                 Button("选择文件...") {
                     showFileImporter = true
                 }
+                .buttonStyle(TactilePillButtonStyle(tint: .indigo))
             }
 
             TextEditor(text: $rawInput)
@@ -71,7 +75,7 @@ public struct EntryImportSheet: View {
 
             HStack {
                 Text("可导入：\(readyVocab.count) 个单词、\(readyPhrases.count) 条短语 · 重复已跳过：\(parsed.candidates.filter(\.duplicate).count) · 无效行：\(parsed.skippedRows.count)")
-                    .font(.callout)
+                    .font(.system(size: 15.5))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button("确认导入 (\(readyVocab.count + readyPhrases.count) 条)") {
@@ -80,7 +84,7 @@ public struct EntryImportSheet: View {
                         dismiss()
                     }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                 .disabled(readyVocab.isEmpty && readyPhrases.isEmpty)
             }
         }
@@ -127,7 +131,7 @@ public struct PreferencesSettingsView: View {
                         guard !trimmed.isEmpty else { return }
                         Task { await vm.updatePreferences(nickname: trimmed) }
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                 }
             }
 
@@ -157,18 +161,18 @@ public struct PreferencesSettingsView: View {
                     } label: {
                         Label("试听当前音色", systemImage: "play.circle.fill")
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
 
                     Button {
                         vm.speech.refreshVoices()
                     } label: {
                         Label("刷新音色列表（\(vm.speech.availableEnglishVoices.count)）", systemImage: "arrow.clockwise")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                 }
 
                 Text("提示：如需更自然的发音，可在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音」中下载带 ★ 的增强型/Siri 英文音色，再点击上方刷新。")
-                    .font(.caption)
+                    .font(.system(size: 14.5))
                     .foregroundStyle(.secondary)
 
                 Toggle("默认慢速朗读（0.65x）", isOn: Binding(
@@ -224,8 +228,7 @@ public struct VoiceSettingsQuickView: View {
                     .font(.headline)
                 Spacer()
                 Button("完成") { dismiss() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
             }
 
             Divider()
@@ -265,18 +268,18 @@ public struct VoiceSettingsQuickView: View {
                 } label: {
                     Label("试听当前音色", systemImage: "play.circle.fill")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
 
                 Button {
                     vm.speech.refreshVoices()
                 } label: {
                     Label("刷新（\(vm.speech.availableEnglishVoices.count)）", systemImage: "arrow.clockwise")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(TactilePillButtonStyle(tint: .secondary))
             }
 
             Text("可在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音」下载更多高质量英文音色。")
-                .font(.caption)
+                .font(.system(size: 14.5))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

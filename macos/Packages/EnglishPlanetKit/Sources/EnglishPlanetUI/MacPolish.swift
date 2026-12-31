@@ -6,23 +6,28 @@ import SwiftUI
 private struct HandCursorModifier: ViewModifier {
     @State private var isPushed: Bool = false
 
+    @ViewBuilder
     func body(content: Content) -> some View {
-        content
-            .onHover { hovering in
-                if hovering && !isPushed {
-                    NSCursor.pointingHand.push()
-                    isPushed = true
-                } else if !hovering && isPushed {
-                    NSCursor.pop()
-                    isPushed = false
+        if #available(macOS 15.0, *) {
+            content.pointerStyle(.link)
+        } else {
+            content
+                .onHover { hovering in
+                    if hovering && !isPushed {
+                        NSCursor.pointingHand.push()
+                        isPushed = true
+                    } else if !hovering && isPushed {
+                        NSCursor.pop()
+                        isPushed = false
+                    }
                 }
-            }
-            .onDisappear {
-                if isPushed {
-                    NSCursor.pop()
-                    isPushed = false
+                .onDisappear {
+                    if isPushed {
+                        NSCursor.pop()
+                        isPushed = false
+                    }
                 }
-            }
+        }
     }
 }
 
@@ -30,6 +35,50 @@ public extension View {
     /// Displays the native macOS pointing-hand cursor while hovering an interactive element.
     func handCursor() -> some View {
         modifier(HandCursorModifier())
+    }
+}
+
+private struct InteractiveListRowModifier: ViewModifier {
+    let isSelected: Bool
+    let tint: Color
+    let cornerRadius: CGFloat
+    @State private var isHovered: Bool = false
+
+    func body(content: Content) -> some View {
+        let fillColor: Color = isSelected
+            ? tint
+            : (isHovered ? tint.opacity(0.12) : Color.clear)
+        let strokeColor: Color = isHovered && !isSelected
+            ? tint.opacity(0.30)
+            : Color.clear
+
+        content
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(fillColor)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(strokeColor, lineWidth: 1)
+                    .allowsHitTesting(false)
+            )
+            .offset(x: isHovered && !isSelected ? 2 : 0)
+            .contentShape(Rectangle())
+            .animation(.spring(response: 0.2, dampingFraction: 0.8), value: isHovered)
+            .onHover { hovering in
+                isHovered = hovering
+            }
+            .handCursor()
+    }
+}
+
+public extension View {
+    /// Gives secondary menu and list rows responsive macOS hover tint, gentle shift, and pointing-hand cursor.
+    func interactiveListRow(isSelected: Bool, tint: Color = .accentColor, cornerRadius: CGFloat = 10) -> some View {
+        modifier(InteractiveListRowModifier(isSelected: isSelected, tint: tint, cornerRadius: cornerRadius))
     }
 }
 
@@ -109,12 +158,12 @@ private struct TactilePillButtonBody: View {
     @State private var isHovered: Bool = false
 
     private var labelFont: Font {
-        let size: CGFloat = large ? 15.5 : 14
+        let size: CGFloat = large ? 17 : 15.5
         return .system(size: size, weight: .semibold, design: .rounded)
     }
 
-    private var hPadding: CGFloat { large ? 20 : 14 }
-    private var vPadding: CGFloat { large ? 11 : 8 }
+    private var hPadding: CGFloat { large ? 22 : 16 }
+    private var vPadding: CGFloat { large ? 12 : 9 }
 
     private var fgColor: Color {
         if prominent { return .white }
@@ -203,10 +252,10 @@ public struct MacSegmentedTabBar<T: Hashable & CaseIterable & RawRepresentable>:
                         }
                     } label: {
                         Text(item.rawValue)
-                            .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium, design: .rounded))
+                            .font(.system(size: 15, weight: isSelected ? .semibold : .medium, design: .rounded))
                             .foregroundStyle(isSelected ? Color.white : (isHovered ? Color.primary : Color.secondary))
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 6)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
                             .background(
                                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                                     .fill(
@@ -402,6 +451,7 @@ public struct FlipCard3D<Front: View, Back: View>: View {
             color: Color.black.opacity(isHovered ? 0.11 : 0.06),
             radius: 6, x: 0, y: 3
         )
+        .animation(.spring(response: 0.34, dampingFraction: 0.78), value: height)
         .animation(.spring(response: 0.30, dampingFraction: 0.72), value: isHovered)
         .onHover { hovering in
             isHovered = hovering
@@ -516,5 +566,101 @@ public struct CelebrationToast: View {
         }
         .id(triggerID)
         .allowsHitTesting(false)
+    }
+}
+
+// MARK: - Expandable Detail Container for Flip Card Backs
+
+public struct ExpandableDetailScroll<Content: View>: View {
+    @Binding var isExpanded: Bool
+    var tint: Color = .indigo
+    var collapsedFadeHeight: CGFloat = 68
+    @ViewBuilder let content: () -> Content
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var measuredHeight: CGFloat = 0
+    @State private var viewportHeight: CGFloat = 0
+
+    public init(
+        isExpanded: Binding<Bool>,
+        tint: Color = .indigo,
+        collapsedFadeHeight: CGFloat = 68,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self._isExpanded = isExpanded
+        self.tint = tint
+        self.collapsedFadeHeight = collapsedFadeHeight
+        self.content = content
+    }
+
+    private var needsExpand: Bool {
+        measuredHeight > viewportHeight + 6 && viewportHeight > 40
+    }
+
+    public var body: some View {
+        let fadeBase: Color = colorScheme == .dark
+            ? Color(nsColor: .windowBackgroundColor).opacity(0.92)
+            : Color.white.opacity(0.92)
+
+        ZStack(alignment: .bottom) {
+            ScrollView(showsIndicators: isExpanded) {
+                content()
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear
+                                .onAppear { measuredHeight = geo.size.height }
+                                .onChange(of: geo.size.height) { _, h in
+                                    measuredHeight = h
+                                }
+                        }
+                    )
+                    .padding(.bottom, isExpanded ? 54 : 18)
+            }
+            .scrollDisabled(!isExpanded && needsExpand)
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear { viewportHeight = geo.size.height }
+                        .onChange(of: geo.size.height) { _, h in
+                            viewportHeight = h
+                        }
+                }
+            )
+
+            if !isExpanded && needsExpand {
+                LinearGradient(
+                    colors: [fadeBase.opacity(0), fadeBase.opacity(0.82), fadeBase],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: collapsedFadeHeight)
+                .allowsHitTesting(false)
+
+                Button {
+                    withAnimation(.spring(response: 0.36, dampingFraction: 0.80)) {
+                        isExpanded = true
+                    }
+                } label: {
+                    Label("显示更多 · 展开详解并滚动", systemImage: "chevron.down.circle.fill")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: tint, prominent: true))
+                .padding(.bottom, 12)
+            } else if isExpanded && needsExpand {
+                HStack {
+                    Spacer()
+                    Button {
+                        withAnimation(.spring(response: 0.34, dampingFraction: 0.82)) {
+                            isExpanded = false
+                        }
+                    } label: {
+                        Label("收起详解", systemImage: "chevron.up.circle.fill")
+                    }
+                    .buttonStyle(TactilePillButtonStyle(tint: tint))
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 10)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 }

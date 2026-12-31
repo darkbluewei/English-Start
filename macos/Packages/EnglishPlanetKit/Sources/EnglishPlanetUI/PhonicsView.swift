@@ -39,10 +39,10 @@ public struct PhonicsWorkspaceView: View {
                             builderFeedback = nil
                         } label: {
                             HStack(spacing: 4) {
-                                Text(rule.pattern).font(.headline.bold())
-                                Text(rule.ipa).font(.caption).foregroundStyle(.white.opacity(0.85))
+                                Text(rule.pattern).font(.system(size: 17, weight: .bold, design: .rounded))
+                                Text(rule.ipa).font(.system(size: 14)).foregroundStyle(.white.opacity(0.88))
                                 if mastered {
-                                    Image(systemName: "checkmark.circle.fill").font(.caption2)
+                                    Image(systemName: "checkmark.circle.fill").font(.system(size: 13))
                                 }
                             }
                             .frame(maxWidth: .infinity, minHeight: 34)
@@ -67,24 +67,25 @@ public struct PhonicsWorkspaceView: View {
                                     Button("标记本组已掌握") {
                                         Task { await vm.markPhonicsMastered(rule.id) }
                                     }
-                                    .buttonStyle(.borderedProminent)
+                                    .buttonStyle(TactilePillButtonStyle(tint: .purple, prominent: true))
                                 }
                             }
                             Text(rule.tipZh)
-                                .font(.body)
+                                .font(.system(size: 17))
                                 .foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(6)
+                        .padding(8)
                     }
 
-                    Text("拆音例词（点击任意音块或喇叭听发音）").font(.headline)
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 12)], spacing: 12) {
+                    Text("拆音例词（点击任意音块或喇叭听发音）")
+                        .font(.system(size: 19, weight: .bold, design: .rounded))
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 235), spacing: 14)], spacing: 14) {
                         ForEach(rule.words) { word in
                             VStack(alignment: .leading, spacing: 10) {
                                 HStack {
                                     Text("\(word.emoji) \(word.word)")
-                                        .font(.title3.bold())
+                                        .font(.system(size: 21, weight: .bold, design: .rounded))
                                     Spacer()
                                     Button {
                                         vm.speak(word.word, slowOverride: true)
@@ -92,17 +93,18 @@ public struct PhonicsWorkspaceView: View {
                                         Image(systemName: "speaker.wave.2.fill")
                                     }
                                     .buttonStyle(.borderless)
+                                    .handCursor()
                                 }
                                 Text("\(word.ipa) · \(word.meaning)")
-                                    .font(.callout)
+                                    .font(.system(size: 16))
                                     .foregroundStyle(.secondary)
 
                                 HStack(spacing: 6) {
                                     ForEach(Array(word.segments.enumerated()), id: \.offset) { _, seg in
                                         Text(seg)
-                                            .font(.callout.bold())
-                                            .padding(.horizontal, 10)
-                                            .padding(.vertical, 4)
+                                            .font(.system(size: 16, weight: .bold))
+                                            .padding(.horizontal, 11)
+                                            .padding(.vertical, 5)
                                             .background(seg == rule.pattern ? Color.purple.opacity(0.22) : Color.secondary.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
                                     }
                                 }
@@ -119,29 +121,29 @@ public struct PhonicsWorkspaceView: View {
                             VStack(alignment: .leading, spacing: 10) {
                                 HStack(spacing: 20) {
                                     Button { vm.speak(pair.wordA) } label: {
-                                        VStack(alignment: .leading) {
-                                            Text("\(pair.wordA) \(pair.ipaA)").font(.headline)
-                                            Text(pair.meaningA).font(.caption).foregroundStyle(.secondary)
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text("\(pair.wordA) \(pair.ipaA)").font(.system(size: 18, weight: .bold))
+                                            Text(pair.meaningA).font(.system(size: 15)).foregroundStyle(.secondary)
                                         }
                                         .padding(10)
                                     }
-                                    .buttonStyle(.bordered)
+                                    .buttonStyle(TactilePillButtonStyle(tint: .purple))
 
-                                    Text("vs").font(.headline).foregroundStyle(.secondary)
+                                    Text("vs").font(.system(size: 17, weight: .bold)).foregroundStyle(.secondary)
 
                                     Button { vm.speak(pair.wordB) } label: {
-                                        VStack(alignment: .leading) {
-                                            Text("\(pair.wordB) \(pair.ipaB)").font(.headline)
-                                            Text(pair.meaningB).font(.caption).foregroundStyle(.secondary)
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text("\(pair.wordB) \(pair.ipaB)").font(.system(size: 18, weight: .bold))
+                                            Text(pair.meaningB).font(.system(size: 15)).foregroundStyle(.secondary)
                                         }
                                         .padding(10)
                                     }
-                                    .buttonStyle(.bordered)
+                                    .buttonStyle(TactilePillButtonStyle(tint: .purple))
                                 }
-                                Text(pair.noteZh).font(.callout).foregroundStyle(.secondary)
+                                Text(pair.noteZh).font(.system(size: 16.5)).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(6)
+                            .padding(8)
                         }
                     }
 
@@ -161,8 +163,9 @@ public struct PhonicsWorkspaceView: View {
                                     } label: {
                                         Label("播放单词发音", systemImage: "speaker.wave.3.fill")
                                     }
-                                    .buttonStyle(.borderedProminent)
+                                    .buttonStyle(TactilePillButtonStyle(tint: .purple, prominent: true))
                                     Text("释义提示：\(target.emoji) \(target.meaning)")
+                                        .font(.system(size: 16.5))
                                         .foregroundStyle(.secondary)
                                     Spacer()
                                     Button("换一词") {
@@ -170,23 +173,24 @@ public struct PhonicsWorkspaceView: View {
                                         chosenSegments = []
                                         builderFeedback = nil
                                     }
+                                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                                 }
 
                                 HStack(spacing: 8) {
                                     ForEach(Array(chosenSegments.enumerated()), id: \.offset) { _, seg in
                                         Text(seg)
-                                            .font(.title3.bold())
-                                            .padding(.horizontal, 12)
+                                            .font(.system(size: 21, weight: .bold))
+                                            .padding(.horizontal, 13)
                                             .padding(.vertical, 6)
                                             .background(Color.blue.opacity(0.18), in: RoundedRectangle(cornerRadius: 8))
                                     }
                                     if chosenSegments.isEmpty {
                                         Text("点击下方音块开始拼词…")
-                                            .font(.callout)
-                                            .foregroundStyle(.tertiary)
+                                            .font(.system(size: 16))
+                                            .foregroundStyle(.secondary)
                                     }
                                 }
-                                .frame(minHeight: 38)
+                                .frame(minHeight: 40)
 
                                 HStack(spacing: 10) {
                                     ForEach(Array(shuffled.enumerated()), id: \.offset) { _, seg in
@@ -202,23 +206,23 @@ public struct PhonicsWorkspaceView: View {
                                                 }
                                             }
                                         }
-                                        .buttonStyle(.bordered)
-                                        .font(.headline)
+                                        .buttonStyle(TactilePillButtonStyle(tint: .blue))
                                     }
                                     Button("重置") {
                                         chosenSegments = []
                                         builderFeedback = nil
                                     }
+                                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                                 }
 
                                 if let fb = builderFeedback {
                                     Text(fb)
-                                        .font(.callout.weight(.semibold))
-                                        .foregroundStyle(chosenSegments == target.segments ? .green : .orange)
+                                        .font(.system(size: 16, weight: .semibold))
+                                        .foregroundStyle(chosenSegments == target.segments ? Color.green : Color.orange)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(6)
+                            .padding(8)
                         }
                     }
                 }

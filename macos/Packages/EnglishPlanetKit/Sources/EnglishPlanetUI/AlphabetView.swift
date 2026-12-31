@@ -305,7 +305,7 @@ public struct AlphabetWorkspaceView: View {
                                 .frame(maxWidth: .infinity, minHeight: 38)
                             if isMastered {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .font(.caption2)
+                                    .font(.system(size: 13))
                                     .foregroundStyle(.green)
                                     .padding(3)
                             }
@@ -376,46 +376,52 @@ public struct AlphabetWorkspaceView: View {
 
                         GroupBox("发音口型提示") {
                             Text(item.phonicTip)
-                                .font(.body)
+                                .font(.system(size: 17))
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(4)
+                                .padding(6)
                         }
 
                         GroupBox("代表单词与例句") {
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 10) {
                                 HStack {
                                     Text("\(item.emoji) \(item.word)")
-                                        .font(.title3.bold())
+                                        .font(.system(size: 23, weight: .bold, design: .rounded))
                                     Text("\(item.wordIpa) · \(item.wordMeaning)")
+                                        .font(.system(size: 16.5))
                                         .foregroundStyle(.secondary)
                                     Spacer()
                                     Button("读单词") { vm.speak(item.word) }
+                                        .buttonStyle(TactilePillButtonStyle(tint: .blue))
                                 }
                                 Divider()
                                 HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(item.sentence).font(.body)
-                                        Text(item.sentenceZh).font(.callout).foregroundStyle(.secondary)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(item.sentence).font(.system(size: 17.5, weight: .medium))
+                                            .speakable(item.sentence, vm: vm)
+                                        Text(item.sentenceZh).font(.system(size: 16)).foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                     Button("慢速读句") { vm.speak(item.sentence, slowOverride: true) }
+                                        .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(4)
+                            .padding(6)
                         }
 
-                        HStack {
+                        HStack(spacing: 10) {
                             Button {
                                 vm.speak(item.letter)
                             } label: {
                                 Label("读字母名", systemImage: "speaker.wave.2.fill")
                             }
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                             Button {
                                 vm.speak(item.word, slowOverride: true)
                             } label: {
                                 Label("慢速示范", systemImage: "tortoise.fill")
                             }
+                            .buttonStyle(TactilePillButtonStyle(tint: .blue))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -452,6 +458,7 @@ public struct AlphabetWorkspaceView: View {
                             .padding(.vertical, 12)
                     }
                     .buttonStyle(.borderedProminent)
+                    .handCursor()
 
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
                         ForEach(options) { opt in
@@ -470,22 +477,23 @@ public struct AlphabetWorkspaceView: View {
                                     .frame(maxWidth: .infinity, minHeight: 82)
                             }
                             .buttonStyle(.borderedProminent)
-                            .tint(quizPicked == nil ? .secondary.opacity(0.35) : (isRight ? .green : (isPicked ? .red : .secondary.opacity(0.25))))
+                            .tint(quizPicked == nil ? Color.secondary.opacity(0.35) : (isRight ? Color.green : (isPicked ? Color.red : Color.secondary.opacity(0.25))))
+                            .handCursor()
                         }
                     }
                     .frame(maxWidth: 460)
 
                     if let picked = quizPicked {
                         Text(picked == target.letter ? "答对了！\(target.letter) 读作 \(target.nameIpa)" : "正确答案是 \(target.letter)（\(target.nameIpa)）")
-                            .font(.headline)
-                            .foregroundStyle(picked == target.letter ? .green : .orange)
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundStyle(picked == target.letter ? Color.green : Color.orange)
                         Button("下一题") {
                             quizPicked = nil
                             quizIndex += 1
                             let nextTarget = letters[quizIndex % count]
                             vm.speak(nextTarget.letter)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -516,11 +524,12 @@ public struct AlphabetWorkspaceView: View {
                     pickedUpper = nil
                     matchFeedback = nil
                 }
+                .buttonStyle(TactilePillButtonStyle(tint: .blue))
             }
 
             HStack(alignment: .top, spacing: 28) {
                 VStack(spacing: 10) {
-                    Text("大写").font(.caption.bold()).foregroundStyle(.secondary)
+                    Text("大写").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.secondary)
                     ForEach(batch) { item in
                         let done = matchedLetters.contains(item.letter)
                         Button {
@@ -533,14 +542,15 @@ public struct AlphabetWorkspaceView: View {
                                 .frame(maxWidth: .infinity, minHeight: 46)
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(done ? .green : (pickedUpper == item.letter ? .blue : .secondary.opacity(0.35)))
+                        .tint(done ? Color.green : (pickedUpper == item.letter ? Color.blue : Color.secondary.opacity(0.35)))
                         .disabled(done)
+                        .handCursor()
                     }
                 }
                 .frame(maxWidth: 200)
 
                 VStack(spacing: 10) {
-                    Text("小写").font(.caption.bold()).foregroundStyle(.secondary)
+                    Text("小写").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.secondary)
                     ForEach(shuffledLowers) { item in
                         let done = matchedLetters.contains(item.letter)
                         Button {
@@ -559,8 +569,9 @@ public struct AlphabetWorkspaceView: View {
                                 .frame(maxWidth: .infinity, minHeight: 46)
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(done ? .green : .orange.opacity(0.65))
+                        .tint(done ? Color.green : Color.orange.opacity(0.65))
                         .disabled(done)
+                        .handCursor()
                     }
                 }
                 .frame(maxWidth: 200)

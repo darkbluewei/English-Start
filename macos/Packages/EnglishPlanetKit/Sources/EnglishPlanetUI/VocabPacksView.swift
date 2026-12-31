@@ -16,6 +16,7 @@ public struct VocabWorkspaceView: View {
     @State private var selectedTheme: String = "全部"
     @State private var cardIndex: Int = 0
     @State private var isFlipped: Bool = false
+    @State private var isBackExpanded: Bool = false
     @State private var pickedOption: String?
     @State private var spellInput: String = ""
     @State private var spellResult: Bool?
@@ -23,7 +24,6 @@ public struct VocabWorkspaceView: View {
     @State private var toastText: String?
     @State private var toastTint: Color = .green
     @State private var toastTriggerID: Int = 0
-    @State private var hoveredWordID: String?
     @State private var cardSlideDirection: CGFloat = 1
 
     public init(vm: AppViewModel) {
@@ -107,7 +107,7 @@ public struct VocabWorkspaceView: View {
                 }
 
                 Text("\(filteredWords.count) 词")
-                    .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 15.5, weight: .semibold, design: .rounded).monospacedDigit())
                     .foregroundStyle(.secondary)
                     .fixedSize()
             }
@@ -137,6 +137,7 @@ public struct VocabWorkspaceView: View {
         }
         .onChange(of: mode) { _, nextMode in
             isFlipped = false
+            isBackExpanded = false
             pickedOption = nil
             spellResult = nil
             spellInput = ""
@@ -147,12 +148,14 @@ public struct VocabWorkspaceView: View {
         .onChange(of: selectedTheme) { _, _ in
             cardIndex = 0
             isFlipped = false
+            isBackExpanded = false
             pickedOption = nil
             spellResult = nil
             spellInput = ""
             syncInspectorToCurrentCard()
         }
         .onChange(of: cardIndex) { _, _ in
+            isBackExpanded = false
             if mode == .flashcard {
                 syncInspectorToCurrentCard()
             }
@@ -199,34 +202,33 @@ public struct VocabWorkspaceView: View {
                 }
             )) { word in
                 let isSelected = activeWord?.id == word.id
-                let isHovered = hoveredWordID == word.id
                 let isPlaying = vm.isAutoPlaying && vm.autoPlayItemID == word.id
                 let isStarred = vm.profile.bookmarkedVocab.contains(word.id)
                 HStack(spacing: 12) {
-                    Text(word.emoji).font(.system(size: 26))
+                    Text(word.emoji).font(.system(size: 27))
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 6) {
                             Text(word.word)
-                                .font(.system(size: 17, weight: .semibold, design: .rounded))
+                                .font(.system(size: 18, weight: .semibold, design: .rounded))
                                 .foregroundStyle(isSelected ? Color.white : Color.primary)
                             if isPlaying {
                                 Image(systemName: "waveform")
-                                    .font(.system(size: 12.5, weight: .bold))
+                                    .font(.system(size: 13.5, weight: .bold))
                                     .foregroundStyle(isSelected ? Color.white : Color.teal)
                             }
                             if isStarred {
                                 Image(systemName: "star.fill")
-                                    .font(.system(size: 11.5))
+                                    .font(.system(size: 12.5))
                                     .foregroundStyle(isSelected ? Color.yellow : Color.orange)
                             }
                             Text(word.ipa)
-                                .font(.system(size: 13))
+                                .font(.system(size: 14.5))
                                 .foregroundStyle(isSelected ? Color.white.opacity(0.86) : Color.secondary)
                                 .lineLimit(1)
                             Spacer(minLength: 4)
                             if let cefr = word.cefr, !cefr.isEmpty {
                                 Text(cefr)
-                                    .font(.system(size: 11.5, weight: .bold, design: .rounded))
+                                    .font(.system(size: 12.5, weight: .bold, design: .rounded))
                                     .padding(.horizontal, 7)
                                     .padding(.vertical, 2)
                                     .background(
@@ -237,31 +239,18 @@ public struct VocabWorkspaceView: View {
                             }
                         }
                         Text("\(word.pos) \(word.meaning)")
-                            .font(.system(size: 14))
+                            .font(.system(size: 15.5))
                             .foregroundStyle(isSelected ? Color.white.opacity(0.92) : Color.secondary)
                             .lineLimit(1)
                     }
                 }
-                .padding(.vertical, 6)
-                .padding(.horizontal, 4)
-                .contentShape(Rectangle())
-                .onHover { hovering in
-                    hoveredWordID = hovering ? word.id : (hoveredWordID == word.id ? nil : hoveredWordID)
-                }
-                .handCursor()
-                .listRowBackground(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(
-                            isSelected
-                                ? Color.accentColor
-                                : (isPlaying ? Color.teal.opacity(0.16) : (isHovered ? Color.accentColor.opacity(0.10) : Color.clear))
-                        )
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                )
+                .interactiveListRow(isSelected: isSelected, tint: isPlaying ? .teal : .accentColor)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
             }
             .listStyle(.plain)
-            .frame(width: 330)
+            .frame(width: 345)
 
             Divider()
 
@@ -275,6 +264,7 @@ public struct VocabWorkspaceView: View {
                                 cardIndex = idx
                             }
                             isFlipped = false
+                            isBackExpanded = false
                             mode = .flashcard
                         }
                     )
@@ -307,30 +297,31 @@ public struct VocabWorkspaceView: View {
                             Spacer()
                             if vm.profile.completedPacks.contains(pack.title) || pct >= 80 {
                                 Label("已通关", systemImage: "checkmark.seal.fill")
-                                    .font(.system(size: 13, weight: .bold))
+                                    .font(.system(size: 14, weight: .bold))
                                     .foregroundStyle(Color.green)
                             } else {
                                 Text("\(pct)%")
-                                    .font(.system(size: 14, weight: .bold, design: .rounded).monospacedDigit())
+                                    .font(.system(size: 15, weight: .bold, design: .rounded).monospacedDigit())
                                     .foregroundStyle(Color.accentColor)
                             }
                         }
                         Text(pack.title)
                             .font(.system(size: 20, weight: .bold, design: .rounded))
                         Text(pack.summary)
-                            .font(.system(size: 14))
+                            .font(.system(size: 15.5))
                             .foregroundStyle(.secondary)
                             .lineLimit(2)
                         ProgressView(value: Double(learned), total: Double(max(1, words.count)))
                             .tint(.accentColor)
                         Text("已学 \(learned) / \(words.count) 词")
-                            .font(.system(size: 13, weight: .medium).monospacedDigit())
+                            .font(.system(size: 14.5, weight: .medium).monospacedDigit())
                             .foregroundStyle(.secondary)
                         HStack(spacing: 8) {
                             Button("翻卡") {
                                 selectedTheme = pack.title
                                 cardIndex = 0
                                 isFlipped = false
+                                isBackExpanded = false
                                 if let first = words.first {
                                     vm.selectVocab(first, openInspector: false)
                                 }
@@ -402,27 +393,27 @@ public struct VocabWorkspaceView: View {
                             Spacer()
                             if sessionMasteredStreak >= 2 {
                                 Label("连胜 \(sessionMasteredStreak)", systemImage: "flame.fill")
-                                    .font(.system(size: 13.5, weight: .bold, design: .rounded))
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color.orange)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 4)
+                                    .padding(.horizontal, 11)
+                                    .padding(.vertical, 5)
                                     .background(Color.orange.opacity(0.14), in: Capsule())
                             }
                             Text("\(safeIdx + 1) / \(list.count)")
-                                .font(.system(size: 15, weight: .semibold, design: .rounded).monospacedDigit())
+                                .font(.system(size: 16, weight: .semibold, design: .rounded).monospacedDigit())
                                 .foregroundStyle(.secondary)
                         }
 
                         ProgressView(value: Double(safeIdx + 1), total: Double(max(1, list.count)))
                             .tint(Color.accentColor)
                     }
-                    .frame(maxWidth: 700)
+                    .frame(maxWidth: 720)
 
-                    // Real 3D Flip Card — fixed compact height, ZERO long tail!
+                    // Real 3D Flip Card — compact by default, expands & scrolls smoothly when requested
                     FlipCard3D(
                         isFlipped: $isFlipped,
-                        height: 440,
-                        maxWidth: 700,
+                        height: (isFlipped && isBackExpanded) ? 620 : 450,
+                        maxWidth: 720,
                         cornerRadius: 28,
                         frontTint: .blue,
                         backTint: .indigo,
@@ -430,6 +421,8 @@ public struct VocabWorkspaceView: View {
                             vm.sfx.play(.tap)
                             if flipped {
                                 vm.speak(word.word, slowOverride: false)
+                            } else {
+                                isBackExpanded = false
                             }
                         },
                         front: {
@@ -504,6 +497,7 @@ public struct VocabWorkspaceView: View {
                         Button("") {
                             withAnimation(.spring(response: 0.54, dampingFraction: 0.76)) {
                                 isFlipped.toggle()
+                                if !isFlipped { isBackExpanded = false }
                             }
                             vm.sfx.play(.tap)
                         }
@@ -554,7 +548,7 @@ public struct VocabWorkspaceView: View {
                         vm.profile.bookmarkedVocab.contains(word.id) ? "已收藏" : "收藏",
                         systemImage: vm.profile.bookmarkedVocab.contains(word.id) ? "star.fill" : "star"
                     )
-                    .font(.system(size: 13.5, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Color.orange)
                 }
                 .buttonStyle(TactilePillButtonStyle(tint: .orange))
@@ -575,7 +569,7 @@ public struct VocabWorkspaceView: View {
                     .speakable(word.word, vm: vm)
 
                 Text("\(word.ipa)  ·  \(word.pos)")
-                    .font(.system(size: 21, weight: .medium))
+                    .font(.system(size: 22, weight: .medium))
                     .foregroundStyle(.secondary)
 
                 HStack(spacing: 12) {
@@ -596,11 +590,11 @@ public struct VocabWorkspaceView: View {
 
             HStack(spacing: 6) {
                 Image(systemName: "arrow.triangle.2.circlepath")
-                    .font(.system(size: 13.5, weight: .semibold))
-                Text("点击卡片任意位置翻转查看释义、双例句与用法")
-                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .font(.system(size: 14.5, weight: .semibold))
+                Text("点击卡片任意位置翻转查看完整词条详解")
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
             }
-            .foregroundStyle(Color.accentColor.opacity(0.85))
+            .foregroundStyle(Color.accentColor.opacity(0.88))
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
             .background(Color.accentColor.opacity(0.09), in: Capsule())
@@ -609,27 +603,41 @@ public struct VocabWorkspaceView: View {
     }
 
     private func flashcardBack(word: VocabItem, record: SRSRecordDTO?, status: SRSStatus, acc: Int) -> some View {
-        VStack(spacing: 0) {
+        let nextRight = SRSEngine.previewNextInterval(record: record, isCorrect: true)
+        let syns = word.synonyms ?? []
+        let ants = word.antonyms ?? []
+
+        return VStack(spacing: 0) {
             // Back header
             HStack(alignment: .center, spacing: 10) {
-                Text(word.emoji).font(.system(size: 32))
-                VStack(alignment: .leading, spacing: 1) {
+                Text(word.emoji).font(.system(size: 34))
+                VStack(alignment: .leading, spacing: 2) {
                     Text(word.word)
-                        .font(.system(size: 22, weight: .bold, design: .rounded))
+                        .font(.system(size: 23, weight: .bold, design: .rounded))
                         .speakable(word.word, vm: vm)
                     Text("\(word.ipa) · \(word.pos)")
-                        .font(.system(size: 14))
+                        .font(.system(size: 15.5))
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
+                Button {
+                    Task { await vm.toggleBookmarkVocab(word.id) }
+                } label: {
+                    Image(systemName: vm.profile.bookmarkedVocab.contains(word.id) ? "star.fill" : "star")
+                        .foregroundStyle(Color.orange)
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .orange))
+                .help("收藏或取消收藏")
                 Button {
                     vm.speak(word.word, slowOverride: false)
                 } label: {
                     Image(systemName: "speaker.wave.2.fill")
                 }
                 .buttonStyle(TactilePillButtonStyle(tint: .indigo))
+                .help("朗读单词")
                 Button {
                     withAnimation(.spring(response: 0.54, dampingFraction: 0.76)) {
+                        isBackExpanded = false
                         isFlipped = false
                     }
                 } label: {
@@ -638,14 +646,13 @@ public struct VocabWorkspaceView: View {
                 .buttonStyle(TactilePillButtonStyle(tint: .secondary))
             }
             .padding(.horizontal, 26)
-            .padding(.top, 24)
+            .padding(.top, 22)
             .padding(.bottom, 12)
 
             Divider().padding(.horizontal, 26)
 
-            // Inner scrollable area so card height stays crisp & compact!
-            ScrollView(showsIndicators: true) {
-                VStack(alignment: .leading, spacing: 14) {
+            ExpandableDetailScroll(isExpanded: $isBackExpanded, tint: .indigo) {
+                VStack(alignment: .leading, spacing: 15) {
                     Text(word.meaning)
                         .font(.system(size: 30, weight: .bold, design: .rounded))
                         .foregroundStyle(Color.indigo)
@@ -663,38 +670,42 @@ public struct VocabWorkspaceView: View {
                     if !word.collocation.isEmpty {
                         HStack(spacing: 10) {
                             Text("搭配")
-                                .font(.system(size: 12.5, weight: .bold))
+                                .font(.system(size: 13.5, weight: .bold))
                                 .foregroundStyle(Color.blue)
-                                .padding(.horizontal, 8)
+                                .padding(.horizontal, 9)
                                 .padding(.vertical, 3)
                                 .background(Color.blue.opacity(0.14), in: Capsule())
                             Text(word.collocation)
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.system(size: 17, weight: .semibold))
                                 .foregroundStyle(Color.primary)
                                 .speakable(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "), vm: vm)
                             Spacer()
+                            Button {
+                                vm.speak(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "))
+                            } label: {
+                                Label("朗读", systemImage: "speaker.wave.2")
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .blue))
                         }
-                        .padding(12)
+                        .padding(13)
                         .background(Color.blue.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
 
-                    let syns = word.synonyms ?? []
-                    let ants = word.antonyms ?? []
                     if !syns.isEmpty || !ants.isEmpty {
-                        HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 10) {
                             if !syns.isEmpty {
-                                HStack(spacing: 6) {
-                                    Text("近义").font(.system(size: 13, weight: .bold)).foregroundStyle(.secondary)
-                                    ForEach(syns.prefix(4), id: \.self) { s in
+                                HStack(spacing: 8) {
+                                    Text("近义").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.secondary)
+                                    ForEach(syns.prefix(5), id: \.self) { s in
                                         Button(s) { vm.speak(s) }
                                             .buttonStyle(TactilePillButtonStyle(tint: .green))
                                     }
                                 }
                             }
                             if !ants.isEmpty {
-                                HStack(spacing: 6) {
-                                    Text("反义").font(.system(size: 13, weight: .bold)).foregroundStyle(.secondary)
-                                    ForEach(ants.prefix(4), id: \.self) { a in
+                                HStack(spacing: 8) {
+                                    Text("反义").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.secondary)
+                                    ForEach(ants.prefix(5), id: \.self) { a in
                                         Button(a) { vm.speak(a) }
                                             .buttonStyle(TactilePillButtonStyle(tint: .orange))
                                     }
@@ -704,29 +715,55 @@ public struct VocabWorkspaceView: View {
                     }
 
                     if !word.confusableTip.isEmpty {
-                        HStack(alignment: .top, spacing: 8) {
+                        HStack(alignment: .top, spacing: 10) {
                             Image(systemName: "lightbulb.fill")
+                                .font(.system(size: 16))
                                 .foregroundStyle(Color.orange)
                                 .padding(.top, 2)
-                            Text(word.confusableTip)
-                                .font(.system(size: 14.5))
-                                .foregroundStyle(Color.primary)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("易混辨析与记忆提示")
+                                    .font(.system(size: 14, weight: .bold))
+                                    .foregroundStyle(Color.orange)
+                                Text(word.confusableTip)
+                                    .font(.system(size: 16))
+                                    .foregroundStyle(Color.primary)
+                            }
                         }
-                        .padding(12)
+                        .padding(13)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color.orange.opacity(0.09), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
 
-                    HStack {
-                        Text("阶段：\(status.label)  ·  掌握度 \(record?.mastery ?? 0)/5  ·  正确率 \(acc)%")
-                            .font(.system(size: 13).monospacedDigit())
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Text("再次点击空白处翻回正面")
-                            .font(.system(size: 12.5))
+                    if let extraThemes = word.themes, !extraThemes.isEmpty {
+                        Text("关联主题：\(extraThemes.joined(separator: " · "))")
+                            .font(.system(size: 15))
                             .foregroundStyle(.secondary)
                     }
-                    .padding(.top, 2)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Text("艾宾浩斯记忆状态")
+                                .font(.system(size: 14.5, weight: .bold))
+                                .foregroundStyle(Color.indigo)
+                            Spacer()
+                            Text("下次巩固：\(nextRight.label)")
+                                .font(.system(size: 14.5, weight: .semibold))
+                                .foregroundStyle(Color.green)
+                        }
+                        ProgressView(value: Double(record?.mastery ?? 0), total: 5.0)
+                            .tint(Color.indigo)
+                        HStack {
+                            Text("阶段：\(status.label)  ·  掌握度 \(record?.mastery ?? 0)/5  ·  正确率 \(acc)%")
+                                .font(.system(size: 14.5).monospacedDigit())
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Text("答对 \(record?.correctCount ?? 0) / 答错 \(record?.wrongCount ?? 0)")
+                                .font(.system(size: 14.5).monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(13)
+                    .background(Color.indigo.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
                 .padding(.horizontal, 26)
                 .padding(.vertical, 14)
@@ -736,25 +773,25 @@ public struct VocabWorkspaceView: View {
 
     private func exampleBox(title: String, en: String, zh: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 5) {
                 Text(title)
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 13.5, weight: .bold))
                     .foregroundStyle(.secondary)
                 Text(en)
-                    .font(.system(size: 17.5, weight: .semibold))
+                    .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(.primary)
                     .speakable(en, vm: vm)
                 if !zh.isEmpty {
                     Text(zh)
-                        .font(.system(size: 15))
+                        .font(.system(size: 16))
                         .foregroundStyle(.secondary)
                 }
             }
             Spacer()
-            HStack(spacing: 6) {
+            HStack(spacing: 8) {
                 Button { vm.speak(en, slowOverride: false) } label: {
                     Image(systemName: "speaker.wave.2.fill")
-                        .font(.system(size: 14))
+                        .font(.system(size: 16))
                         .foregroundStyle(Color.accentColor)
                 }
                 .buttonStyle(.plain)
@@ -762,39 +799,39 @@ public struct VocabWorkspaceView: View {
                 .handCursor()
                 Button { vm.speak(en, slowOverride: true) } label: {
                     Image(systemName: "tortoise.fill")
-                        .font(.system(size: 14))
+                        .font(.system(size: 16))
                         .foregroundStyle(Color.secondary)
                 }
                 .buttonStyle(.plain)
                 .help("慢速朗读例句")
                 .handCursor()
             }
-            .padding(.top, 16)
+            .padding(.top, 18)
         }
-        .padding(12)
+        .padding(13)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private func pillTag(_ text: String, tint: Color) -> some View {
         Text(text)
-            .font(.system(size: 13, weight: .semibold, design: .rounded))
-            .padding(.horizontal, 10)
+            .font(.system(size: 14, weight: .semibold, design: .rounded))
+            .padding(.horizontal, 11)
             .padding(.vertical, 4)
             .background(tint.opacity(0.13), in: Capsule())
             .foregroundStyle(tint)
     }
 
     private func shortcutHint(key: String, label: String) -> some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 6) {
             Text(key)
-                .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
+                .font(.system(size: 13.5, weight: .semibold, design: .monospaced))
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2.5)
                 .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 5))
                 .foregroundStyle(.secondary)
             Text(label)
-                .font(.system(size: 12.5))
+                .font(.system(size: 14))
                 .foregroundStyle(.secondary)
         }
     }
@@ -804,6 +841,7 @@ public struct VocabWorkspaceView: View {
         cardSlideDirection = -1
         withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
             isFlipped = false
+            isBackExpanded = false
             cardIndex = (cardIndex - 1 + total) % total
         }
     }
@@ -813,6 +851,7 @@ public struct VocabWorkspaceView: View {
         cardSlideDirection = 1
         withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
             isFlipped = false
+            isBackExpanded = false
             cardIndex = (cardIndex + 1) % total
         }
     }
@@ -860,51 +899,48 @@ public struct VocabWorkspaceView: View {
 
                 VStack(spacing: 20) {
                     Text("\(isListening ? "听音选词" : "看图选词") · 第 \(cardIndex % list.count + 1) 题")
-                        .font(.callout.monospacedDigit())
+                        .font(.system(size: 15.5, weight: .semibold, design: .rounded).monospacedDigit())
                         .foregroundStyle(.secondary)
 
                     VStack(spacing: 12) {
                         if isListening {
                             Button { vm.speak(target.word) } label: {
                                 Label("播放英文发音", systemImage: "speaker.wave.3.fill")
-                                    .font(.title3.weight(.semibold))
-                                    .padding(.horizontal, 20)
-                                    .padding(.vertical, 10)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
                         } else {
-                            Text(target.emoji).font(.system(size: 56))
-                            Text(target.meaning).font(.title2.bold())
-                            Text(target.pos).font(.caption).foregroundStyle(.secondary)
+                            Text(target.emoji).font(.system(size: 62))
+                            Text(target.meaning).font(.system(size: 26, weight: .bold, design: .rounded))
+                            Text(target.pos).font(.system(size: 15.5)).foregroundStyle(.secondary)
                         }
                     }
-                    .padding(26)
-                    .frame(maxWidth: 500)
-                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+                    .padding(28)
+                    .frame(maxWidth: 540)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
 
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
                         ForEach(options) { opt in
                             let isPicked = pickedOption == opt.id
                             let isRight = opt.id == target.id
+                            let optTint: Color = pickedOption == nil ? .accentColor : (isRight ? .green : (isPicked ? .red : .secondary))
                             Button {
                                 guard pickedOption == nil else { return }
                                 pickedOption = opt.id
                                 Task { await vm.rateItem(id: target.id, type: "vocab", isCorrect: isRight) }
                             } label: {
                                 Text(isListening ? "\(opt.emoji) \(opt.meaning)" : "\(opt.word)")
-                                    .font(.headline)
-                                    .frame(maxWidth: .infinity, minHeight: 54)
+                                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                                    .frame(maxWidth: .infinity, minHeight: 56)
                             }
-                            .buttonStyle(.borderedProminent)
-                            .tint(pickedOption == nil ? .secondary.opacity(0.35) : (isRight ? .green : (isPicked ? .red : .secondary.opacity(0.25))))
+                            .buttonStyle(TactilePillButtonStyle(tint: optTint, prominent: pickedOption != nil && (isRight || isPicked)))
                         }
                     }
-                    .frame(maxWidth: 500)
+                    .frame(maxWidth: 540)
 
                     if let picked = pickedOption {
                         Text(picked == target.id ? "✓ 答对了！\(target.word) — \(target.meaning)" : "正确答案：\(target.word) — \(target.meaning)")
-                            .font(.headline)
-                            .foregroundStyle(picked == target.id ? .green : .orange)
+                            .font(.system(size: 18, weight: .bold, design: .rounded))
+                            .foregroundStyle(picked == target.id ? Color.green : Color.orange)
                         Button("下一题") {
                             pickedOption = nil
                             cardIndex += 1
@@ -912,13 +948,14 @@ public struct VocabWorkspaceView: View {
                                 vm.speak(list[cardIndex % list.count].word)
                             }
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
                     }
                 }
                 .padding(28)
                 .frame(maxWidth: .infinity)
             }
         }
+        .background(StudioBackdrop(tint: .blue))
     }
 
     private var spellingView: some View {
@@ -932,41 +969,44 @@ public struct VocabWorkspaceView: View {
                 VStack(spacing: 18) {
                     Text("\(target.emoji) \(target.meaning)").font(.largeTitle.bold())
                     Text("提示：首字母 \(target.word.prefix(1)) · 共 \(target.word.count) 个字母 · \(target.ipa)")
-                        .font(.callout)
+                        .font(.system(size: 16.5))
                         .foregroundStyle(.secondary)
                     Button { vm.speak(target.word, slowOverride: true) } label: {
                         Label("听读提示", systemImage: "speaker.wave.2.fill")
                     }
+                    .buttonStyle(TactilePillButtonStyle(tint: .blue))
 
                     TextField("输入英文单词…", text: $spellInput)
                         .textFieldStyle(.roundedBorder)
-                        .font(.title3)
-                        .frame(maxWidth: 320)
+                        .font(.system(size: 21))
+                        .frame(maxWidth: 340)
                         .onSubmit { checkSpell(target) }
 
                     HStack(spacing: 12) {
                         Button("检查拼写") { checkSpell(target) }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
                         Button("跳过 / 下一词") {
                             spellInput = ""
                             spellResult = nil
                             cardIndex += 1
                         }
+                        .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                     }
 
                     if let ok = spellResult {
                         Text(ok ? "✓ 拼写完全正确：\(target.word)" : "正确拼写是：\(target.word)")
-                            .font(.headline)
-                            .foregroundStyle(ok ? .green : .orange)
+                            .font(.system(size: 18, weight: .bold, design: .rounded))
+                            .foregroundStyle(ok ? Color.green : Color.orange)
                     }
                 }
                 .padding(32)
-                .frame(maxWidth: 520)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
+                .frame(maxWidth: 540)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .padding(24)
                 .frame(maxWidth: .infinity)
             }
         }
+        .background(StudioBackdrop(tint: .indigo))
     }
 
     private func checkSpell(_ target: VocabItem) {
@@ -979,6 +1019,7 @@ public struct VocabWorkspaceView: View {
         cardSlideDirection = 1
         withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
             isFlipped = false
+            isBackExpanded = false
             cardIndex = (cardIndex + 1) % max(1, total)
         }
     }

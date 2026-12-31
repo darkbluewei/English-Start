@@ -42,10 +42,10 @@ struct MemoryFlipGameView: View {
     var body: some View {
         VStack(spacing: 16) {
             Text("翻开英文单词与对应中文释义完成配对（已配对 \(matched.count) / 6）")
-                .font(.subheadline)
+                .font(.system(size: 16))
                 .foregroundStyle(.secondary)
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 12)], spacing: 12) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 138), spacing: 12)], spacing: 12) {
                 ForEach(cards) { card in
                     let isMatched = matched.contains(card.pairId)
                     let isOpen = isMatched || revealed.contains(card.id)
@@ -53,19 +53,20 @@ struct MemoryFlipGameView: View {
                         tapCard(card)
                     } label: {
                         Text(isOpen ? card.text : "?")
-                            .font(isOpen ? .headline : .largeTitle.bold())
+                            .font(isOpen ? .system(size: 17.5, weight: .semibold, design: .rounded) : .largeTitle.bold())
                             .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity, minHeight: 84)
+                            .frame(maxWidth: .infinity, minHeight: 86)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(isMatched ? .green : (isOpen ? (card.isEnglish ? .blue : .orange) : .secondary.opacity(0.4)))
                     .disabled(isMatched || locked)
+                    .handCursor()
                 }
             }
-            .frame(maxWidth: 640)
+            .frame(maxWidth: 660)
         }
-        .padding(20)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .padding(22)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .onAppear(perform: setup)
     }
 
@@ -139,16 +140,17 @@ struct ListeningMazeGameView: View {
     var body: some View {
         let current = steps[min(index, steps.count - 1)]
         VStack(spacing: 18) {
-            Text("迷宫关卡：\(index + 1) / \(steps.count)").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
-            ProgressView(value: Double(index), total: Double(steps.count)).frame(maxWidth: 420)
+            Text("迷宫关卡：\(index + 1) / \(steps.count)").font(.system(size: 16, weight: .semibold).monospacedDigit()).foregroundStyle(.secondary)
+            ProgressView(value: Double(index), total: Double(steps.count)).frame(maxWidth: 440)
             Button { vm.speak(current.prompt, slowOverride: false) } label: {
                 Label("播放方向指令", systemImage: "speaker.wave.3.fill")
-                    .font(.title3.weight(.semibold))
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
                     .padding(.horizontal, 18)
                     .padding(.vertical, 8)
             }
             .buttonStyle(.borderedProminent)
-            Text(current.hint).font(.caption).foregroundStyle(.secondary)
+            .handCursor()
+            Text(current.hint).font(.system(size: 15)).foregroundStyle(.secondary)
 
             HStack(spacing: 12) {
                 ForEach(Array(current.options.enumerated()), id: \.offset) { idx, opt in
@@ -169,12 +171,13 @@ struct ListeningMazeGameView: View {
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.large)
+                    .handCursor()
                 }
             }
-            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
+            if let fb = feedback { Text(fb).font(.system(size: 16.5, weight: .medium)).foregroundStyle(.blue) }
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .onAppear { vm.speak(current.prompt) }
     }
 }
@@ -225,22 +228,23 @@ struct SentenceFactoryGameView: View {
         let data = buildSentenceBank(for: target)
 
         return VStack(spacing: 16) {
-            Text("第 \(round + 1) / \(list.count) 句 · 请按语序拼接：").font(.callout).foregroundStyle(.secondary)
+            Text("第 \(round + 1) / \(list.count) 句 · 请按语序拼接：").font(.system(size: 16)).foregroundStyle(.secondary)
             Text(target.zh).font(.title2.bold())
             Text(built.isEmpty ? "点击下方词块拼句…" : built.joined(separator: " "))
                 .font(.title3.weight(.semibold))
-                .frame(minHeight: 36)
+                .frame(minHeight: 38)
                 .foregroundStyle(built.isEmpty ? Color.secondary : Color.blue)
 
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 ForEach(Array(data.bank.enumerated()), id: \.offset) { _, word in
                     Button(word) { built.append(word); vm.sfx.play(.tap) }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(TactilePillButtonStyle(tint: .blue))
                 }
             }
 
             HStack(spacing: 12) {
                 Button("清空") { built = [] }
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                 Button("提交检验") {
                     let ok = built.map { $0.lowercased() } == data.tokens.map { $0.lowercased() }
                     if ok {
@@ -259,12 +263,12 @@ struct SentenceFactoryGameView: View {
                         feedback = "语序还不对，参考：\(data.tokens.joined(separator: " "))"
                     }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
             }
-            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.orange) }
+            if let fb = feedback { Text(fb).font(.system(size: 16.5, weight: .medium)).foregroundStyle(.orange) }
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
@@ -296,15 +300,16 @@ struct SituationQuestGameView: View {
         let turn = turns[min(turnIdx, turns.count - 1)]
         return VStack(alignment: .leading, spacing: 14) {
             Text("\(s.emoji) \(s.title) · 第 \(turnIdx + 1) / \(turns.count) 轮")
-                .font(.headline)
+                .font(.system(size: 18, weight: .bold, design: .rounded))
             GroupBox(s.roleA) {
                 HStack {
-                    VStack(alignment: .leading) {
+                    VStack(alignment: .leading, spacing: 4) {
                         Text(turn.npcLine).font(.title3.bold())
-                        Text(turn.npcZh).font(.callout).foregroundStyle(.secondary)
+                        Text(turn.npcZh).font(.system(size: 16)).foregroundStyle(.secondary)
                     }
                     Spacer()
                     Button("听") { vm.speak(turn.npcLine) }
+                        .buttonStyle(TactilePillButtonStyle(tint: .blue))
                 }
             }
             ForEach(turn.options) { opt in
@@ -324,19 +329,20 @@ struct SituationQuestGameView: View {
                         feedback = opt.feedbackZh
                     }
                 } label: {
-                    VStack(alignment: .leading) {
-                        Text(opt.en).font(.headline)
-                        Text(opt.zh).font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(opt.en).font(.system(size: 17, weight: .semibold, design: .rounded))
+                        Text(opt.zh).font(.system(size: 15)).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(6)
                 }
                 .buttonStyle(.bordered)
+                .handCursor()
             }
-            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
+            if let fb = feedback { Text(fb).font(.system(size: 16.5, weight: .medium)).foregroundStyle(.blue) }
         }
         .padding(24)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
@@ -372,13 +378,14 @@ struct DailyChallengeGameView: View {
 
     private func dailyQuestionBody(_ q: Q) -> some View {
         VStack(spacing: 16) {
-            Text("每日挑战 \(index + 1) / \(questions.count) · \(q.tag)").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
-            ProgressView(value: Double(index), total: Double(questions.count)).frame(maxWidth: 460)
+            Text("每日挑战 \(index + 1) / \(questions.count) · \(q.tag)").font(.system(size: 16, weight: .semibold).monospacedDigit()).foregroundStyle(.secondary)
+            ProgressView(value: Double(index), total: Double(questions.count)).frame(maxWidth: 480)
             Text(q.prompt).font(.title3.bold()).multilineTextAlignment(.center)
             if let spk = q.speakText {
-                Button("播放发音") { vm.speak(spk) }.buttonStyle(.bordered)
+                Button("播放发音") { vm.speak(spk) }
+                    .buttonStyle(TactilePillButtonStyle(tint: .blue))
             }
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 ForEach(Array(q.options.enumerated()), id: \.offset) { idx, opt in
                     Button(opt) {
                         if idx == q.answerIdx {
@@ -397,13 +404,14 @@ struct DailyChallengeGameView: View {
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.large)
+                    .handCursor()
                 }
             }
-            .frame(maxWidth: 560)
-            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
+            .frame(maxWidth: 580)
+            if let fb = feedback { Text(fb).font(.system(size: 16.5, weight: .medium)).foregroundStyle(.blue) }
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private func buildQuestions() {
@@ -447,7 +455,7 @@ struct WordMatchGameView: View {
         }
         VStack(spacing: 16) {
             Text("先点左侧英文，再点右侧中文快速消除（\(eliminated.count) / \(words.count)）")
-                .font(.subheadline)
+                .font(.system(size: 16))
                 .foregroundStyle(.secondary)
             HStack(alignment: .top, spacing: 24) {
                 VStack(spacing: 10) {
@@ -457,13 +465,15 @@ struct WordMatchGameView: View {
                             pickedEn = w.id
                             vm.speak(w.word)
                         }
+                        .font(.system(size: 16.5, weight: .semibold, design: .rounded))
                         .buttonStyle(.borderedProminent)
                         .tint(done ? .green : (pickedEn == w.id ? .blue : .secondary.opacity(0.35)))
                         .disabled(done)
                         .frame(maxWidth: .infinity)
+                        .handCursor()
                     }
                 }
-                .frame(maxWidth: 200)
+                .frame(maxWidth: 215)
 
                 VStack(spacing: 10) {
                     ForEach(shuffledZh) { w in
@@ -482,17 +492,19 @@ struct WordMatchGameView: View {
                                 vm.sfx.play(.wrong)
                             }
                         }
+                        .font(.system(size: 16.5, weight: .semibold, design: .rounded))
                         .buttonStyle(.borderedProminent)
                         .tint(done ? .green : .orange.opacity(0.65))
                         .disabled(done)
                         .frame(maxWidth: .infinity)
+                        .handCursor()
                     }
                 }
-                .frame(maxWidth: 220)
+                .frame(maxWidth: 235)
             }
         }
         .padding(24)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .onAppear { words = seededSlice(vm.gameVocabPool, count: 6, seed: seed) }
     }
 }
@@ -520,14 +532,15 @@ struct AudioCatchGameView: View {
         let target = pool[round % pool.count]
         let opts = ([target] + pool.filter { $0.id != target.id }.prefix(3)).sorted { $0.word < $1.word }
         return VStack(spacing: 18) {
-            Text("第 \(round + 1) / 8 题 · 连击 ×\(max(1, streak))").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+            Text("第 \(round + 1) / 8 题 · 连击 ×\(max(1, streak))").font(.system(size: 16, weight: .semibold).monospacedDigit()).foregroundStyle(.secondary)
             Button { vm.speak(target.word) } label: {
                 Label("听发音抓词", systemImage: "speaker.wave.3.fill")
-                    .font(.title3.weight(.semibold))
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
             }
             .buttonStyle(.borderedProminent)
+            .handCursor()
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 ForEach(opts) { w in
@@ -547,14 +560,16 @@ struct AudioCatchGameView: View {
                             vm.speak(pool[round % pool.count].word)
                         }
                     }
+                    .font(.system(size: 17, weight: .semibold, design: .rounded))
                     .buttonStyle(.bordered)
                     .controlSize(.large)
+                    .handCursor()
                 }
             }
-            .frame(maxWidth: 460)
+            .frame(maxWidth: 480)
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .onAppear { vm.speak(target.word) }
     }
 }
@@ -592,20 +607,24 @@ struct SoundDetectiveGameView: View {
     private func pairBody(_ p: Pair) -> some View {
         VStack(spacing: 18) {
             Text("听两段发音，判断它们是同一个词还是易混词（\(index + 1) / \(pairs.count)）")
-                .font(.subheadline)
+                .font(.system(size: 16))
                 .foregroundStyle(.secondary)
             HStack(spacing: 16) {
-                Button("播放词 A") { vm.speak(p.wordA) }.buttonStyle(.borderedProminent)
-                Button("播放词 B") { vm.speak(p.wordB) }.buttonStyle(.borderedProminent)
+                Button("播放词 A") { vm.speak(p.wordA) }
+                    .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
+                Button("播放词 B") { vm.speak(p.wordB) }
+                    .buttonStyle(TactilePillButtonStyle(tint: .indigo, prominent: true))
             }
             HStack(spacing: 14) {
-                Button("发音相同") { judge(guessSame: true, pair: p) }.buttonStyle(.bordered).controlSize(.large)
-                Button("易混不同词") { judge(guessSame: false, pair: p) }.buttonStyle(.bordered).controlSize(.large)
+                Button("发音相同") { judge(guessSame: true, pair: p) }
+                    .buttonStyle(TactilePillButtonStyle(tint: .green, large: true))
+                Button("易混不同词") { judge(guessSame: false, pair: p) }
+                    .buttonStyle(TactilePillButtonStyle(tint: .orange, large: true))
             }
-            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.blue) }
+            if let fb = feedback { Text(fb).font(.system(size: 16.5, weight: .medium)).foregroundStyle(.blue) }
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private func buildPairs() {
@@ -673,8 +692,8 @@ struct GrammarRocketGameView: View {
     private func rocketBody(list: [GrammarTopicItem.Exercise]) -> some View {
         let ex = list[min(index, list.count - 1)]
         return VStack(spacing: 16) {
-            Text("🚀 飞船高度：\(altitude) km · 目标 120 km").font(.headline.monospacedDigit())
-            ProgressView(value: Double(altitude), total: 120).frame(maxWidth: 420)
+            Text("🚀 飞船高度：\(altitude) km · 目标 120 km").font(.system(size: 18, weight: .bold, design: .rounded).monospacedDigit())
+            ProgressView(value: Double(altitude), total: 120).frame(maxWidth: 440)
             Text(ex.promptZh).font(.title3.bold())
             if let blank = ex.sentenceWithBlank { Text(blank).font(.title3).foregroundStyle(.blue) }
             HStack(spacing: 10) {
@@ -695,14 +714,13 @@ struct GrammarRocketGameView: View {
                             index += 1
                         }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.indigo)
+                    .buttonStyle(TactilePillButtonStyle(tint: .indigo, prominent: true))
                 }
             }
-            if let fb = feedback { Text(fb).font(.callout).foregroundStyle(.secondary) }
+            if let fb = feedback { Text(fb).font(.system(size: 16)).foregroundStyle(.secondary) }
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
@@ -728,9 +746,9 @@ struct WordFishingGameView: View {
         let target = pool[round % pool.count]
         let fishes = ([target] + pool.filter { $0.id != target.id }.prefix(5)).sorted { $0.word < $1.word }
         return VStack(spacing: 18) {
-            Text("钓起对应意思的小鱼（\(round + 1) / 8）").font(.callout).foregroundStyle(.secondary)
+            Text("钓起对应意思的小鱼（\(round + 1) / 8）").font(.system(size: 16)).foregroundStyle(.secondary)
             Text("\(target.emoji) \(target.meaning)").font(.largeTitle.bold())
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 12)], spacing: 12) {
                 ForEach(fishes) { f in
                     Button {
                         if f.id == target.id {
@@ -742,16 +760,17 @@ struct WordFishingGameView: View {
                         }
                         if round + 1 >= 8 { onFinish() } else { round += 1 }
                     } label: {
-                        Text("🐟 \(f.word)").font(.headline).frame(maxWidth: .infinity, minHeight: 50)
+                        Text("🐟 \(f.word)").font(.system(size: 17.5, weight: .semibold, design: .rounded)).frame(maxWidth: .infinity, minHeight: 52)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(.cyan)
+                    .handCursor()
                 }
             }
-            .frame(maxWidth: 520)
+            .frame(maxWidth: 540)
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
@@ -782,12 +801,13 @@ struct SpeakingRelayGameView: View {
         let target = list[min(leg, list.count - 1)]
         let isRec = vm.recognizer.isRecording && vm.recognizer.activeTargetID == "relay_\(leg)"
         return VStack(spacing: 16) {
-            Text("口语接力第 \(leg + 1) / \(list.count) 棒").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
+            Text("口语接力第 \(leg + 1) / \(list.count) 棒").font(.system(size: 16, weight: .semibold).monospacedDigit()).foregroundStyle(.secondary)
             Text(target.en).font(.title.bold()).multilineTextAlignment(.center)
-            Text(target.zh).font(.headline).foregroundStyle(.secondary)
+            Text(target.zh).font(.system(size: 18, weight: .medium)).foregroundStyle(.secondary)
 
             HStack(spacing: 12) {
-                Button("听示范") { vm.speak(target.en, slowOverride: true) }.buttonStyle(.bordered)
+                Button("听示范") { vm.speak(target.en, slowOverride: true) }
+                    .buttonStyle(TactilePillButtonStyle(tint: .blue))
                 Button {
                     vm.recognizer.toggleRecording(
                         targetID: "relay_\(leg)",
@@ -797,16 +817,15 @@ struct SpeakingRelayGameView: View {
                 } label: {
                     Label(isRec ? "停止并评分" : "开口跟读", systemImage: isRec ? "stop.circle.fill" : "mic.fill")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(isRec ? .red : .blue)
+                .buttonStyle(TactilePillButtonStyle(tint: isRec ? .red : .accentColor, prominent: true, large: true))
             }
 
             if let status = vm.recognizer.statusMessage {
-                Text(status).font(.callout).foregroundStyle(.blue)
+                Text(status).font(.system(size: 16)).foregroundStyle(.blue)
             }
             if let res = vm.recognizer.lastScore {
                 Text("识别得分：\(res.scorePercent) 分 · \(res.ratingLabel)")
-                    .font(.headline)
+                    .font(.system(size: 18, weight: .bold, design: .rounded))
                     .foregroundStyle(res.scorePercent >= 60 ? .green : .orange)
             }
 
@@ -821,9 +840,9 @@ struct SpeakingRelayGameView: View {
                     leg += 1
                 }
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(TactilePillButtonStyle(tint: .green, prominent: true))
         }
         .padding(28)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }

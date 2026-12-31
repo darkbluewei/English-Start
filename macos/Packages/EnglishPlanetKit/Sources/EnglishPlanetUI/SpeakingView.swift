@@ -39,24 +39,31 @@ public struct SpeakingWorkspaceView: View {
                     }
                 }
             )) { item in
-                HStack(spacing: 8) {
-                    Text(item.emoji).font(.title3)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(item.title).font(.headline)
+                let isSelected = active?.id == item.id
+                HStack(spacing: 10) {
+                    Text(item.emoji).font(.system(size: 24))
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(item.title)
+                            .font(.system(size: 16.5, weight: .semibold, design: .rounded))
+                            .foregroundStyle(isSelected ? Color.white : Color.primary)
                         Text(item.description)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .font(.system(size: 14))
+                            .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
                             .lineLimit(1)
                     }
                     Spacer()
                     if vm.profile.completedScenarios.contains(item.id) {
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(isSelected ? Color.white : Color.green)
                     }
                 }
+                .interactiveListRow(isSelected: isSelected, tint: .orange)
                 .tag(Optional(item.id))
-                .padding(.vertical, 3)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
-            .frame(width: 265)
+            .listStyle(.plain)
+            .frame(width: 280)
 
             Divider()
 
@@ -68,16 +75,16 @@ public struct SpeakingWorkspaceView: View {
                                 Text("\(scenario.emoji) \(scenario.title)")
                                     .font(.system(size: 30, weight: .bold, design: .rounded))
                                 Text(scenario.description)
-                                    .font(.system(size: 16))
+                                    .font(.system(size: 17.5))
                                     .foregroundStyle(.secondary)
                                 Text("角色：\(scenario.roleA) ↔ \(scenario.roleB)")
-                                    .font(.system(size: 13.5, weight: .medium))
+                                    .font(.system(size: 15, weight: .medium))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
                             if vm.profile.completedScenarios.contains(scenario.id) {
                                 Label("已通关", systemImage: "checkmark.seal.fill")
-                                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                                    .font(.system(size: 15.5, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color.green)
                             } else {
                                 Button("标记通关") {
@@ -94,9 +101,9 @@ public struct SpeakingWorkspaceView: View {
 
                         if let status = vm.recognizer.statusMessage {
                             GroupBox {
-                                VStack(alignment: .leading, spacing: 8) {
+                                VStack(alignment: .leading, spacing: 10) {
                                     HStack {
-                                        Text(status).font(.system(size: 15, weight: .semibold))
+                                        Text(status).font(.system(size: 16.5, weight: .semibold))
                                         Spacer()
                                         if vm.recognizer.hasLastRecording && !vm.recognizer.isRecording {
                                             Button {
@@ -116,35 +123,35 @@ public struct SpeakingWorkspaceView: View {
                                     }
                                     if !vm.recognizer.transcript.isEmpty {
                                         Text("识别结果：\(vm.recognizer.transcript)")
-                                            .font(.callout)
-                                            .foregroundStyle(.blue)
+                                            .font(.system(size: 16.5))
+                                            .foregroundStyle(Color.blue)
                                     }
                                     if let score = vm.recognizer.lastScore {
                                         HStack(spacing: 12) {
                                             Text("匹配得分：\(score.scorePercent) 分")
-                                                .font(.headline.monospacedDigit())
+                                                .font(.system(size: 19, weight: .bold).monospacedDigit())
                                                 .foregroundStyle(score.scorePercent >= 70 ? Color.green : Color.orange)
                                             Text(score.ratingLabel)
-                                                .font(.callout)
+                                                .font(.system(size: 16))
                                                 .foregroundStyle(.secondary)
                                         }
                                         if !score.missedWords.isEmpty {
                                             Text("待加强词：\(score.missedWords.joined(separator: ", "))")
-                                                .font(.caption)
+                                                .font(.system(size: 15))
                                                 .foregroundStyle(.secondary)
                                         }
                                         if !score.chinlishPronunciationTips.isEmpty {
-                                            VStack(alignment: .leading, spacing: 4) {
+                                            VStack(alignment: .leading, spacing: 5) {
                                                 Label("外教口型纠音提示", systemImage: "mouth.fill")
-                                                    .font(.caption.bold())
+                                                    .font(.system(size: 14.5, weight: .bold))
                                                     .foregroundStyle(Color.orange)
                                                 ForEach(score.chinlishPronunciationTips, id: \.self) { tip in
                                                     Text("• \(tip)")
-                                                        .font(.caption)
+                                                        .font(.system(size: 15))
                                                         .foregroundStyle(.primary)
                                                 }
                                             }
-                                            .padding(8)
+                                            .padding(10)
                                             .frame(maxWidth: .infinity, alignment: .leading)
                                             .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                                         }
@@ -190,49 +197,51 @@ public struct SpeakingWorkspaceView: View {
                                 vm.speak(w.word)
                             } label: {
                                 HStack {
-                                    VStack(alignment: .leading, spacing: 1) {
-                                        Text(w.word).font(.callout.bold())
-                                        Text("\(w.ipa) · \(w.meaning)").font(.caption2).foregroundStyle(.secondary)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(w.word).font(.system(size: 16.5, weight: .bold))
+                                        Text("\(w.ipa) · \(w.meaning)").font(.system(size: 14)).foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                     Image(systemName: "speaker.wave.1")
-                                        .font(.caption)
+                                        .font(.system(size: 14))
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             }
                             .buttonStyle(.bordered)
+                            .handCursor()
                         }
                     }
                     if !scenario.corePhrases.isEmpty {
                         Divider()
                         ForEach(scenario.corePhrases) { p in
                             HStack {
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(p.en).font(.callout.weight(.semibold))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(p.en).font(.system(size: 17, weight: .semibold))
                                         .speakable(p.en, vm: vm)
-                                    Text("\(p.ipa) · \(p.zh)").font(.caption).foregroundStyle(.secondary)
+                                    Text("\(p.ipa) · \(p.zh)").font(.system(size: 15)).foregroundStyle(.secondary)
                                 }
                                 Spacer()
                                 Button { vm.speak(p.en) } label: { Image(systemName: "play.fill") }
                                     .buttonStyle(.borderless)
+                                    .handCursor()
                             }
                         }
                     }
                 }
-                .padding(4)
+                .padding(6)
             }
 
             ForEach(scenario.dialogue) { line in
                 let isRec = vm.recognizer.isRecording && vm.recognizer.activeTargetID == line.id
                 GroupBox {
                     HStack(alignment: .top, spacing: 12) {
-                        Text(line.avatar).font(.title2)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(line.name).font(.caption.bold()).foregroundStyle(line.speaker == "A" ? .blue : .orange)
-                            Text(line.en).font(.headline)
+                        Text(line.avatar).font(.system(size: 28))
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(line.name).font(.system(size: 14.5, weight: .bold)).foregroundStyle(line.speaker == "A" ? Color.blue : Color.orange)
+                            Text(line.en).font(.system(size: 19, weight: .semibold))
                                 .speakable(line.en, vm: vm)
-                            Text(line.ipa).font(.caption).foregroundStyle(.tertiary)
-                            Text(line.zh).font(.callout).foregroundStyle(.secondary)
+                            Text(line.ipa).font(.system(size: 15)).foregroundStyle(.secondary)
+                            Text(line.zh).font(.system(size: 16.5)).foregroundStyle(.secondary)
                             HStack(spacing: 8) {
                                 Button("常速") { vm.speak(line.en, slowOverride: false) }
                                     .buttonStyle(TactilePillButtonStyle(tint: .blue))
@@ -289,26 +298,27 @@ public struct SpeakingWorkspaceView: View {
                 let current = turns[min(turnIndex, turns.count - 1)]
                 VStack(alignment: .leading, spacing: 14) {
                     Text("互动回合：\(min(turnIndex + 1, turns.count)) / \(turns.count)")
-                        .font(.callout.monospacedDigit())
+                        .font(.system(size: 16, weight: .semibold).monospacedDigit())
                         .foregroundStyle(.secondary)
 
                     GroupBox("\(scenario.roleA) 说：") {
                         HStack {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(current.npcLine).font(.title3.bold())
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(current.npcLine).font(.system(size: 22, weight: .bold, design: .rounded))
                                     .speakable(current.npcLine, vm: vm)
-                                Text(current.npcIpa).font(.caption).foregroundStyle(.tertiary)
-                                Text(current.npcZh).font(.callout).foregroundStyle(.secondary)
+                                Text(current.npcIpa).font(.system(size: 15)).foregroundStyle(.secondary)
+                                Text(current.npcZh).font(.system(size: 16.5)).foregroundStyle(.secondary)
                             }
                             Spacer()
                             Button { vm.speak(current.npcLine) } label: {
                                 Label("听对方说", systemImage: "speaker.wave.2.fill")
                             }
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                         }
-                        .padding(6)
+                        .padding(8)
                     }
 
-                    Text("选择你最得体的英文回应：").font(.headline)
+                    Text("选择你最得体的英文回应：").font(.system(size: 19, weight: .bold, design: .rounded))
                     ForEach(current.options) { opt in
                         let picked = pickedTurnOptionID == opt.id
                         Button {
@@ -318,33 +328,32 @@ public struct SpeakingWorkspaceView: View {
                             vm.sfx.play(opt.isBest ? .correct : .wrong)
                         } label: {
                             HStack {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(opt.en).font(.headline)
-                                    Text(opt.zh).font(.caption).foregroundStyle(.secondary)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(opt.en).font(.system(size: 18, weight: .semibold))
+                                    Text(opt.zh).font(.system(size: 15.5)).foregroundStyle(.secondary)
                                 }
                                 Spacer()
                                 if pickedTurnOptionID != nil && opt.isBest {
-                                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.green)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(8)
+                            .padding(10)
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(pickedTurnOptionID == nil ? .secondary.opacity(0.32) : (opt.isBest ? .green : (picked ? .orange : .secondary.opacity(0.2))))
+                        .buttonStyle(TactilePillButtonStyle(tint: pickedTurnOptionID == nil ? .secondary : (opt.isBest ? .green : (picked ? .orange : .secondary)), prominent: pickedTurnOptionID != nil && (opt.isBest || picked)))
                     }
 
                     if let pickedID = pickedTurnOptionID, let chosen = current.options.first(where: { $0.id == pickedID }) {
                         Text(chosen.feedbackZh)
-                            .font(.callout.weight(.semibold))
-                            .foregroundStyle(chosen.isBest ? .green : .orange)
+                            .font(.system(size: 16.5, weight: .semibold))
+                            .foregroundStyle(chosen.isBest ? Color.green : Color.orange)
                         HStack {
                             if turnIndex + 1 < turns.count {
                                 Button("下一回合") {
                                     turnIndex += 1
                                     pickedTurnOptionID = nil
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                             } else {
                                 Button("完成本场景并领取 XP") {
                                     turnIndex = 0
@@ -354,7 +363,7 @@ public struct SpeakingWorkspaceView: View {
                                         vm.sfx.play(.fanfare)
                                     }
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(TactilePillButtonStyle(tint: .green, prominent: true))
                             }
                         }
                     }
@@ -376,25 +385,24 @@ public struct SpeakingWorkspaceView: View {
                                     selectedReplacerID = opt.id
                                     vm.speak(rep.templateBefore + opt.en + rep.templateAfter)
                                 }
-                                .buttonStyle(.borderedProminent)
-                                .tint(chosen.id == opt.id ? .blue : .secondary.opacity(0.32))
+                                .buttonStyle(TactilePillButtonStyle(tint: chosen.id == opt.id ? .blue : .secondary, prominent: chosen.id == opt.id))
                             }
                         }
                         Divider()
                         HStack {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(fullEn).font(.title2.bold())
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(fullEn).font(.system(size: 24, weight: .bold, design: .rounded))
                                     .speakable(fullEn, vm: vm)
-                                Text(fullZh).font(.callout).foregroundStyle(.secondary)
+                                Text(fullZh).font(.system(size: 17)).foregroundStyle(.secondary)
                             }
                             Spacer()
                             Button { vm.speak(fullEn) } label: {
                                 Label("朗读造句", systemImage: "speaker.wave.2.fill")
                             }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                         }
                     }
-                    .padding(6)
+                    .padding(8)
                 }
         } else {
             ContentUnavailableView("当前场景暂无替换模板", systemImage: "square.and.pencil")

@@ -83,9 +83,9 @@ public struct RootSplitView: View {
             .overlay(alignment: .bottom) {
                 if let banner = vm.statusBanner {
                     Text(banner)
-                        .font(.callout.weight(.semibold))
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 11)
                         .background(.regularMaterial, in: Capsule())
                         .shadow(radius: 6)
                         .padding(.bottom, 18)
@@ -122,6 +122,7 @@ public struct RootSplitView: View {
                 .popover(isPresented: $vm.showVoiceSettingsSheet) {
                     VoiceSettingsQuickView(vm: vm)
                 }
+                .handCursor()
 
                 Button {
                     openWindow(id: "mini-flashcard")
@@ -130,6 +131,7 @@ public struct RootSplitView: View {
                 }
                 .help("打开置顶悬浮迷你背词卡 (Cmd+Shift+M)")
                 .accessibilityLabel("打开置顶迷你背词卡")
+                .handCursor()
 
                 Button {
                     vm.showImportSheet = true
@@ -138,6 +140,7 @@ public struct RootSplitView: View {
                 }
                 .help("导入 CSV / TSV / JSON 词条或直接拖拽文件到窗口 (Cmd+I)")
                 .accessibilityLabel("导入词条")
+                .handCursor()
 
                 Button {
                     Task {
@@ -151,6 +154,7 @@ public struct RootSplitView: View {
                 }
                 .help("切换默认朗读语速 (Cmd+R)")
                 .accessibilityLabel("切换慢速或常速朗读")
+                .handCursor()
             }
         }
         .sheet(isPresented: $vm.showImportSheet) {
@@ -177,21 +181,49 @@ public struct RootSplitView: View {
     }
 
     private func sidebarRow(_ section: NavSection, badge: Int? = nil) -> some View {
+        SidebarNavRow(
+            section: section,
+            badge: badge,
+            isSelected: vm.selectedSection == section
+        )
+    }
+}
+
+private struct SidebarNavRow: View {
+    let section: NavSection
+    let badge: Int?
+    let isSelected: Bool
+    @State private var isHovered: Bool = false
+
+    var body: some View {
         NavigationLink(value: section) {
             HStack {
                 Label(section.title, systemImage: section.systemImage)
-                    .font(.system(size: 14.5, weight: .medium, design: .rounded))
+                    .font(.system(size: 16, weight: isSelected ? .semibold : .medium, design: .rounded))
                 Spacer()
                 if let badge, badge > 0 {
                     Text("\(badge)")
-                        .font(.system(size: 12, weight: .semibold, design: .rounded).monospacedDigit())
-                        .padding(.horizontal, 7)
+                        .font(.system(size: 13, weight: .semibold, design: .rounded).monospacedDigit())
+                        .padding(.horizontal, 8)
                         .padding(.vertical, 2)
-                        .background(.quaternary, in: Capsule())
+                        .background(
+                            Capsule()
+                                .fill(Color.primary.opacity(isHovered ? 0.14 : 0.08))
+                        )
                 }
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, 3)
+            .padding(.horizontal, 4)
+            .offset(x: isHovered && !isSelected ? 2 : 0)
+            .background(
+                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .fill(isHovered && !isSelected ? Color.accentColor.opacity(0.10) : Color.clear)
+            )
             .contentShape(Rectangle())
+            .animation(.spring(response: 0.2, dampingFraction: 0.8), value: isHovered)
+            .onHover { hovering in
+                isHovered = hovering
+            }
             .handCursor()
         }
     }

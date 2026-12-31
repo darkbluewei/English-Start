@@ -59,25 +59,31 @@ public struct SlangLabWorkspaceView: View {
                         }
                     }
                 )) { item in
+                    let isSelected = active?.id == item.id
                     HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(item.expression).font(.headline)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(item.expression)
+                                .font(.system(size: 16.5, weight: .semibold, design: .rounded))
+                                .foregroundStyle(isSelected ? Color.white : Color.primary)
                             Text("\(item.category) · \(item.meaningZh)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .font(.system(size: 14))
+                                .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
                                 .lineLimit(1)
                         }
                         Spacer()
                         if vm.profile.masteredSlang.contains(item.id) {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(isSelected ? Color.white : Color.green)
                         }
                     }
+                    .interactiveListRow(isSelected: isSelected, tint: .purple)
                     .tag(Optional(item.id))
-                    .padding(.vertical, 5)
-                    .handCursor()
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
+                .listStyle(.plain)
             }
-            .frame(width: 285)
+            .frame(width: 295)
 
             Divider()
 
@@ -88,19 +94,19 @@ public struct SlangLabWorkspaceView: View {
                             VStack(alignment: .leading, spacing: 6) {
                                 HStack(spacing: 8) {
                                     Text(item.category)
-                                        .font(.caption.bold())
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 3)
+                                        .font(.system(size: 13.5, weight: .bold))
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 4)
                                         .background(categoryColor(item.category).opacity(0.18), in: Capsule())
                                     Text(item.registerLevel)
-                                        .font(.caption)
+                                        .font(.system(size: 14.5))
                                         .foregroundStyle(.secondary)
                                 }
                                 Text(item.expression)
                                     .font(.system(size: 36, weight: .bold, design: .rounded))
                                     .speakable(item.expression, vm: vm)
                                 Text(item.ipa)
-                                    .font(.system(size: 16.5))
+                                    .font(.system(size: 17.5))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
@@ -111,55 +117,57 @@ public struct SlangLabWorkspaceView: View {
                         }
 
                         GroupBox("字面 vs 真实含义") {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text("字面意思：\(item.literalZh)").font(.callout).foregroundStyle(.secondary)
-                                Text("真实含义：\(item.meaningZh)").font(.title3.bold()).foregroundStyle(.blue)
+                            VStack(alignment: .leading, spacing: 9) {
+                                Text("字面意思：\(item.literalZh)").font(.system(size: 16.5)).foregroundStyle(.secondary)
+                                Text("真实含义：\(item.meaningZh)").font(.system(size: 21, weight: .bold, design: .rounded)).foregroundStyle(Color.blue)
                                 Divider()
-                                Text("礼貌/正式替代：\(item.politeAlternative)（\(item.politeAlternativeZh)）").font(.callout)
+                                Text("礼貌/正式替代：\(item.politeAlternative)（\(item.politeAlternativeZh)）").font(.system(size: 16.5))
                                     .speakable(item.politeAlternative, vm: vm)
-                                Text("使用场合：\(item.whenToUse)").font(.callout).foregroundStyle(.secondary)
+                                Text("使用场合：\(item.whenToUse)").font(.system(size: 16)).foregroundStyle(.secondary)
                                 if !item.warningNote.isEmpty {
                                     Text("⚠️ 避坑提示：\(item.warningNote)")
-                                        .font(.callout)
-                                        .foregroundStyle(item.category == "粗俗避坑" ? .red : .orange)
+                                        .font(.system(size: 16))
+                                        .foregroundStyle(item.category == "粗俗避坑" ? Color.red : Color.orange)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(6)
+                            .padding(8)
                         }
 
                         GroupBox("真实对话示范") {
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: 10) {
                                 HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text("A: \(item.dialogue.speakerA)").font(.headline)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("A: \(item.dialogue.speakerA)").font(.system(size: 18, weight: .semibold))
                                             .speakable(item.dialogue.speakerA, vm: vm)
-                                        Text(item.dialogue.speakerAZh).font(.callout).foregroundStyle(.secondary)
+                                        Text(item.dialogue.speakerAZh).font(.system(size: 16)).foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                     Button { vm.speak(item.dialogue.speakerA) } label: { Image(systemName: "play.fill") }
                                         .buttonStyle(.borderless)
+                                        .handCursor()
                                 }
                                 Divider()
                                 HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text("B: \(item.dialogue.speakerB)").font(.headline)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("B: \(item.dialogue.speakerB)").font(.system(size: 18, weight: .semibold))
                                             .speakable(item.dialogue.speakerB, vm: vm)
-                                        Text(item.dialogue.speakerBZh).font(.callout).foregroundStyle(.secondary)
+                                        Text(item.dialogue.speakerBZh).font(.system(size: 16)).foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                     Button { vm.speak(item.dialogue.speakerB) } label: { Image(systemName: "play.fill") }
                                         .buttonStyle(.borderless)
+                                        .handCursor()
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(6)
+                            .padding(8)
                         }
 
                         if let quiz = item.quiz {
                             GroupBox("语境避坑小测") {
                                 VStack(alignment: .leading, spacing: 10) {
-                                    Text(quiz.promptZh).font(.headline)
+                                    Text(quiz.promptZh).font(.system(size: 18, weight: .semibold))
                                     ForEach(Array(quiz.options.enumerated()), id: \.offset) { idx, opt in
                                         let isPicked = pickedQuizIdx == idx
                                         let isRight = idx == quiz.answerIndex
@@ -171,17 +179,16 @@ public struct SlangLabWorkspaceView: View {
                                                 Task { await vm.markSlangMastered(item.id) }
                                             }
                                         }
-                                        .buttonStyle(.borderedProminent)
-                                        .tint(pickedQuizIdx == nil ? .secondary.opacity(0.32) : (isRight ? .green : (isPicked ? .red : .secondary.opacity(0.2))))
+                                        .buttonStyle(TactilePillButtonStyle(tint: pickedQuizIdx == nil ? .secondary : (isRight ? .green : (isPicked ? .red : .secondary)), prominent: pickedQuizIdx != nil && (isRight || isPicked)))
                                     }
                                     if let p = pickedQuizIdx {
                                         Text((p == quiz.answerIndex ? "✓ 判断准确！" : "提示：") + quiz.explanationZh)
-                                            .font(.callout.weight(.semibold))
-                                            .foregroundStyle(p == quiz.answerIndex ? .green : .orange)
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundStyle(p == quiz.answerIndex ? Color.green : Color.orange)
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(6)
+                                .padding(8)
                             }
                         }
                     }

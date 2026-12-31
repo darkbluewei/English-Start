@@ -49,17 +49,17 @@ public struct GamesHubView: View {
                 if vm.totalCustomCount > 0 {
                     Toggle(isOn: $vm.customOnlyGames) {
                         Text("仅玩已导入词条（\(vm.profile.customVocabWords.count) 词 / \(vm.profile.customPhrases.count) 句）")
-                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                            .font(.system(size: 15.5, weight: .semibold, design: .rounded))
                     }
                     .toggleStyle(.switch)
                     .handCursor()
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 9)
                     .background(.regularMaterial, in: Capsule())
                 }
             }
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 255), spacing: 16)], spacing: 16) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 265), spacing: 16)], spacing: 16) {
                 ForEach(GameMeta.catalog) { meta in
                     let best = vm.profile.gameBestScores[meta.id.rawValue] ?? 0
                     VStack(alignment: .leading, spacing: 12) {
@@ -68,7 +68,7 @@ public struct GamesHubView: View {
                             Spacer()
                             if best > 0 {
                                 Label("\(best) 分", systemImage: "trophy.fill")
-                                    .font(.system(size: 13, weight: .bold, design: .rounded).monospacedDigit())
+                                    .font(.system(size: 14.5, weight: .bold, design: .rounded).monospacedDigit())
                                     .foregroundStyle(Color.orange)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 4)
@@ -76,14 +76,14 @@ public struct GamesHubView: View {
                             }
                         }
                         Text(meta.title)
-                            .font(.system(size: 19, weight: .bold, design: .rounded))
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
                         Text(meta.desc)
-                            .font(.system(size: 14))
+                            .font(.system(size: 15.5))
                             .foregroundStyle(.secondary)
                             .lineLimit(2)
                         HStack {
                             Text("限时 \(meta.durationSec) 秒")
-                                .font(.system(size: 13, weight: .medium).monospacedDigit())
+                                .font(.system(size: 14.5, weight: .medium).monospacedDigit())
                                 .foregroundStyle(.secondary)
                             Spacer()
                             Button("开始") {

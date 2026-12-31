@@ -32,7 +32,7 @@ public struct HomeOverviewView: View {
                         Text("你好，\(vm.profile.nickname)")
                             .font(.system(size: 36, weight: .bold, design: .rounded))
                         Text("每天开口 10 分钟，比死背两小时管用得多 · 本地离线题库已就绪")
-                            .font(.system(size: 15.5, weight: .medium))
+                            .font(.system(size: 16.5, weight: .medium))
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -106,7 +106,7 @@ public struct HomeOverviewView: View {
 
                         if let chErr = tip.chinglishError, !chErr.isEmpty {
                             Text("× 常见误区：\(chErr)")
-                                .font(.system(size: 15.5, weight: .medium))
+                                .font(.system(size: 16.5, weight: .medium))
                                 .foregroundStyle(Color.red)
                         }
                         let nativeLine = (tip.correctExpression ?? "").isEmpty ? tip.en : (tip.correctExpression ?? tip.en)
@@ -124,11 +124,11 @@ public struct HomeOverviewView: View {
                             .buttonStyle(TactilePillButtonStyle(tint: .purple))
                         }
                         Text("中文意思：\(tip.zh) · 场景：\(tip.scene)")
-                            .font(.system(size: 15))
+                            .font(.system(size: 16))
                             .foregroundStyle(.secondary)
                         if !tip.mistakeTip.isEmpty {
                             Text("外教拆解：\(tip.mistakeTip)")
-                                .font(.system(size: 14.5))
+                                .font(.system(size: 15.5))
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -173,11 +173,11 @@ public struct HomeOverviewView: View {
                             .font(.system(size: 23, weight: .bold, design: .rounded))
                             .speakable(quote.quoteEn, vm: vm)
                         Text(quote.quoteZh)
-                            .font(.system(size: 16))
+                            .font(.system(size: 17))
                             .foregroundStyle(.secondary)
                         HStack {
                             Text("— \(quote.author)")
-                                .font(.system(size: 14))
+                                .font(.system(size: 15))
                                 .foregroundStyle(.secondary)
                             Spacer()
                             Button {
@@ -192,7 +192,7 @@ public struct HomeOverviewView: View {
                             .font(.system(size: 23, weight: .bold, design: .rounded))
                             .speakable("Small steps every day build real speaking confidence.", vm: vm)
                         Text("每天迈出一小步，就能逐渐建立真正的开口自信。")
-                            .font(.system(size: 16))
+                            .font(.system(size: 17))
                             .foregroundStyle(.secondary)
                     }
                     HStack {
@@ -237,18 +237,18 @@ private struct DailyPlanStepCard: View {
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(tint)
                     Text(step)
-                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .font(.system(size: 14, weight: .bold, design: .rounded))
                         .foregroundStyle(tint)
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
                 Text(title)
                     .font(.system(size: 19, weight: .bold, design: .rounded))
                     .foregroundStyle(.primary)
                 Text(subtitle)
-                    .font(.system(size: 14))
+                    .font(.system(size: 15.5))
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
@@ -290,7 +290,7 @@ private struct StatCardView: View {
                     .font(.system(size: 32, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(.primary)
                 Text(subtitle)
-                    .font(.system(size: 13.5))
+                    .font(.system(size: 15))
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -325,13 +325,13 @@ private struct ActivityHeatmapCard: View {
                 Spacer()
                 HStack(spacing: 16) {
                     Text("连续 \(vm.profile.streakDays) 天")
-                        .font(.system(size: 14, weight: .bold, design: .rounded).monospacedDigit())
+                        .font(.system(size: 15, weight: .bold, design: .rounded).monospacedDigit())
                         .foregroundStyle(Color.orange)
                     Text("今日 \(vm.todayActivityCount) 次练习")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                        .font(.system(size: 15, weight: .semibold, design: .rounded).monospacedDigit())
                         .foregroundStyle(Color.green)
                     Text("XP \(vm.profile.xp)")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                        .font(.system(size: 15, weight: .semibold, design: .rounded).monospacedDigit())
                         .foregroundStyle(Color.indigo)
                 }
             }
@@ -344,11 +344,11 @@ private struct ActivityHeatmapCard: View {
                             .frame(height: 36)
                             .overlay(
                                 Text(day.count > 0 ? "\(day.count)" : "")
-                                    .font(.system(size: 12, weight: .bold, design: .rounded).monospacedDigit())
+                                    .font(.system(size: 13, weight: .bold, design: .rounded).monospacedDigit())
                                     .foregroundStyle(day.count >= 6 ? Color.white : Color.primary)
                             )
                         Text(day.label)
-                            .font(.system(size: 11, weight: day.label == "今天" ? .bold : .regular))
+                            .font(.system(size: 12.5, weight: day.label == "今天" ? .bold : .regular))
                             .foregroundStyle(day.label == "今天" ? Color.primary : Color.secondary)
                             .lineLimit(1)
                     }
@@ -359,7 +359,7 @@ private struct ActivityHeatmapCard: View {
 
             HStack {
                 Text("近两周累计活跃 \(activeDaysCount) / 14 天 · 完成复习、跟读、游戏或连播自动计入打卡")
-                    .font(.system(size: 13))
+                    .font(.system(size: 14.5))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button("查看总进度与备份") {
@@ -408,10 +408,11 @@ public struct VocabBrowserView: View {
                 }
                 .pickerStyle(.menu)
                 .frame(maxWidth: 240)
+                .handCursor()
 
                 Spacer()
                 Text("共 \(filtered.count) 词")
-                    .font(.callout.monospacedDigit())
+                    .font(.system(size: 15.5, weight: .semibold, design: .rounded).monospacedDigit())
                     .foregroundStyle(.secondary)
             }
             .padding(.horizontal, 16)
@@ -434,32 +435,30 @@ public struct VocabBrowserView: View {
                 )) { word in
                     let isSelected = (vm.selectedVocab?.id ?? filtered.first?.id) == word.id
                     HStack(spacing: 10) {
-                        Text(word.emoji).font(.title3)
-                        VStack(alignment: .leading, spacing: 2) {
+                        Text(word.emoji).font(.system(size: 25))
+                        VStack(alignment: .leading, spacing: 3) {
                             HStack(spacing: 6) {
                                 Text(word.word)
-                                    .font(.headline)
+                                    .font(.system(size: 18, weight: .semibold, design: .rounded))
                                     .foregroundStyle(isSelected ? Color.white : Color.primary)
                                 Text(word.ipa)
-                                    .font(.caption)
+                                    .font(.system(size: 14.5))
                                     .foregroundStyle(isSelected ? Color.white.opacity(0.85) : Color.secondary)
+                                    .lineLimit(1)
                             }
                             Text("\(word.pos) \(word.meaning)")
-                                .font(.caption)
-                                .foregroundStyle(isSelected ? Color.white.opacity(0.9) : Color.secondary)
+                                .font(.system(size: 15.5))
+                                .foregroundStyle(isSelected ? Color.white.opacity(0.92) : Color.secondary)
                                 .lineLimit(1)
                         }
                     }
-                    .padding(.vertical, 4)
-                    .listRowBackground(
-                        RoundedRectangle(cornerRadius: 8)
-                            .fill(isSelected ? Color.accentColor : Color.clear)
-                            .padding(.horizontal, 4)
-                            .padding(.vertical, 1)
-                    )
+                    .interactiveListRow(isSelected: isSelected, tint: .accentColor)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                 }
                 .listStyle(.plain)
-                .frame(width: 300)
+                .frame(width: 325)
 
                 Divider()
 
@@ -551,7 +550,7 @@ public struct PhrasesBrowserView: View {
                 }
 
                 Text("共 \(filtered.count) 句")
-                    .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 15.5, weight: .semibold, design: .rounded).monospacedDigit())
                     .foregroundStyle(.secondary)
             }
             .padding(.horizontal, 18)
@@ -600,27 +599,27 @@ public struct PhrasesBrowserView: View {
                 let isSelected = activePhrase?.id == item.id
                 let isPlaying = vm.isAutoPlaying && vm.autoPlayItemID == item.id
                 let isStarred = vm.profile.bookmarkedPhrases.contains(item.id)
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text(item.en)
-                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .font(.system(size: 17, weight: .semibold, design: .rounded))
                             .foregroundStyle(isSelected ? Color.white : Color.primary)
                             .lineLimit(1)
                         if isPlaying {
                             Image(systemName: "waveform")
-                                .font(.system(size: 12, weight: .bold))
+                                .font(.system(size: 13.5, weight: .bold))
                                 .foregroundStyle(isSelected ? Color.white : Color.teal)
                         }
                         if isStarred {
                             Image(systemName: "star.fill")
-                                .font(.system(size: 11))
+                                .font(.system(size: 12.5))
                                 .foregroundStyle(isSelected ? Color.yellow : Color.orange)
                         }
                         Spacer(minLength: 4)
                         Text(item.register)
-                            .font(.system(size: 11.5, weight: .bold))
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 1.5)
+                            .font(.system(size: 12.5, weight: .bold))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
                             .background(
                                 isSelected ? Color.white.opacity(0.24) : Color.orange.opacity(0.14),
                                 in: Capsule()
@@ -628,25 +627,21 @@ public struct PhrasesBrowserView: View {
                             .foregroundStyle(isSelected ? Color.white : Color.orange)
                     }
                     Text(item.zh)
-                        .font(.system(size: 13.5))
+                        .font(.system(size: 15))
                         .foregroundStyle(isSelected ? Color.white.opacity(0.92) : Color.secondary)
                         .lineLimit(1)
                     Text("\(item.category) · \(item.scene)")
-                        .font(.system(size: 12))
-                        .foregroundStyle(isSelected ? Color.white.opacity(0.78) : Color.secondary)
+                        .font(.system(size: 13.5))
+                        .foregroundStyle(isSelected ? Color.white.opacity(0.80) : Color.secondary)
                         .lineLimit(1)
                 }
-                .padding(.vertical, 5)
-                .handCursor()
-                .listRowBackground(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(isSelected ? Color.accentColor : (isPlaying ? Color.teal.opacity(0.16) : Color.clear))
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 2)
-                )
+                .interactiveListRow(isSelected: isSelected, tint: isPlaying ? .teal : .accentColor)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
             }
             .listStyle(.plain)
-            .frame(width: 320)
+            .frame(width: 345)
 
             Divider()
 
@@ -689,7 +684,7 @@ public struct PhrasesBrowserView: View {
                 VStack(spacing: 18) {
                     HStack {
                         Text("卡片进度：\(safeIdx + 1) / \(list.count)")
-                            .font(.callout.monospacedDigit())
+                            .font(.system(size: 15.5, weight: .semibold, design: .rounded).monospacedDigit())
                             .foregroundStyle(.secondary)
                         Spacer()
                         Button {
@@ -697,29 +692,28 @@ public struct PhrasesBrowserView: View {
                         } label: {
                             Label("返回列表", systemImage: "list.bullet")
                         }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
+                        .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                     }
-                    .frame(maxWidth: 700)
+                    .frame(maxWidth: 740)
 
                     VStack(alignment: .leading, spacing: 16) {
                         HStack(spacing: 8) {
                             Text(item.category)
-                                .font(.caption.bold())
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
+                                .font(.system(size: 13.5, weight: .bold))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 3.5)
                                 .background(Color.blue.opacity(0.12), in: Capsule())
                                 .foregroundStyle(Color.blue)
                             Text("语体：\(item.register)")
-                                .font(.caption.bold())
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
+                                .font(.system(size: 13.5, weight: .bold))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 3.5)
                                 .background(Color.orange.opacity(0.14), in: Capsule())
                                 .foregroundStyle(Color.orange)
                             Text(status.label)
-                                .font(.caption)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 3)
+                                .font(.system(size: 13.5, weight: .semibold))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 3.5)
                                 .background(Color.green.opacity(0.12), in: Capsule())
                                 .foregroundStyle(Color.green)
                             Spacer()
@@ -730,35 +724,33 @@ public struct PhrasesBrowserView: View {
                                     vm.profile.bookmarkedPhrases.contains(item.id) ? "已收藏" : "收藏",
                                     systemImage: vm.profile.bookmarkedPhrases.contains(item.id) ? "star.fill" : "star"
                                 )
-                                .font(.caption)
                                 .foregroundStyle(.orange)
                             }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
+                            .buttonStyle(TactilePillButtonStyle(tint: .orange))
                         }
 
-                        Text(item.en).font(.title.bold())
+                        Text(item.en).font(.system(size: 32, weight: .bold, design: .rounded))
                             .speakable(item.en, vm: vm)
                         if !item.ipa.isEmpty {
-                            Text(item.ipa).font(.callout).foregroundStyle(.secondary)
+                            Text(item.ipa).font(.system(size: 17.5)).foregroundStyle(.secondary)
                         }
-                        Text(item.zh).font(.title3.weight(.semibold)).foregroundStyle(.blue)
-                        Text("场景：\(item.scene)").font(.callout).foregroundStyle(.secondary)
+                        Text(item.zh).font(.system(size: 24, weight: .bold, design: .rounded)).foregroundStyle(Color.accentColor)
+                        Text("场景：\(item.scene)").font(.system(size: 16)).foregroundStyle(.secondary)
 
                         HStack(spacing: 10) {
                             Button { vm.speak(item.en, slowOverride: false) } label: {
                                 Label("标准朗读", systemImage: "speaker.wave.2.fill")
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                             Button { vm.speak(item.en, slowOverride: true) } label: {
                                 Label("慢速 0.65x", systemImage: "tortoise.fill")
                             }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(TactilePillButtonStyle(tint: .blue))
                         }
 
                         if item.formalVersion != nil || item.neutralVersion != nil || item.casualVersion != nil {
                             GroupBox("三档正式度对比（正式 / 中性 / 随意）") {
-                                VStack(alignment: .leading, spacing: 8) {
+                                VStack(alignment: .leading, spacing: 10) {
                                     if let v = item.formalVersion, !v.isEmpty {
                                         registerRow(label: "正式", text: v, tint: .indigo)
                                     }
@@ -770,112 +762,118 @@ public struct PhrasesBrowserView: View {
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(4)
+                                .padding(6)
                             }
                         }
 
                         if let reply = item.toneReply, !reply.isEmpty {
                             GroupBox("怎么自然回应") {
-                                Text(reply).font(.callout)
+                                Text(reply).font(.system(size: 16.5))
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(4)
+                                    .padding(6)
                             }
                         }
 
                         if !item.alternatives.isEmpty {
                             GroupBox("地道替代表达") {
-                                VStack(alignment: .leading, spacing: 6) {
+                                VStack(alignment: .leading, spacing: 8) {
                                     ForEach(item.alternatives, id: \.self) { alt in
                                         HStack {
-                                            Text("• \(alt)").font(.callout)
+                                            Text("• \(alt)").font(.system(size: 16.5))
                                                 .speakable(alt, vm: vm)
                                             Spacer()
                                             Button { vm.speak(alt) } label: {
                                                 Image(systemName: "speaker.wave.2")
+                                                    .font(.system(size: 15))
                                             }
                                             .buttonStyle(.borderless)
+                                            .handCursor()
                                         }
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(4)
+                                .padding(6)
                             }
                         }
 
                         if let chErr = item.chinglishError, !chErr.isEmpty {
                             GroupBox("中式英语避坑") {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text("⚠ \(chErr)").font(.callout).foregroundStyle(.orange)
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text("⚠ \(chErr)").font(.system(size: 16.5)).foregroundStyle(Color.orange)
                                     if let corr = item.correctExpression, !corr.isEmpty {
-                                        Text("✓ 地道说法：\(corr)").font(.callout.weight(.semibold)).foregroundStyle(.green)
+                                        Text("✓ 地道说法：\(corr)").font(.system(size: 16.5, weight: .semibold)).foregroundStyle(Color.green)
                                             .speakable(corr, vm: vm)
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(4)
+                                .padding(6)
                             }
                         }
 
                         if let wnt = item.whenNotToUse, !wnt.isEmpty {
                             GroupBox("何时不要使用") {
-                                Text(wnt).font(.callout).foregroundStyle(.secondary)
+                                Text(wnt).font(.system(size: 16)).foregroundStyle(.secondary)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(4)
+                                    .padding(6)
                             }
                         }
 
                         if let rounds = item.dialogueRounds, !rounds.isEmpty {
                             GroupBox("多角色实战对话（\(rounds.count) 轮）") {
-                                VStack(alignment: .leading, spacing: 8) {
+                                VStack(alignment: .leading, spacing: 10) {
                                     ForEach(Array(rounds.enumerated()), id: \.offset) { _, round in
                                         HStack(alignment: .top, spacing: 10) {
                                             Text(round.name)
-                                                .font(.caption.bold())
+                                                .font(.system(size: 14.5, weight: .bold))
                                                 .foregroundStyle(round.speaker == "A" ? Color.blue : Color.orange)
-                                                .frame(width: 44, alignment: .leading)
-                                            VStack(alignment: .leading, spacing: 2) {
-                                                Text(round.en).font(.callout.weight(.medium))
+                                                .frame(width: 48, alignment: .leading)
+                                            VStack(alignment: .leading, spacing: 3) {
+                                                Text(round.en).font(.system(size: 16.5, weight: .medium))
                                                     .speakable(round.en, vm: vm)
-                                                Text(round.zh).font(.caption).foregroundStyle(.secondary)
+                                                Text(round.zh).font(.system(size: 15)).foregroundStyle(.secondary)
                                             }
                                             Spacer()
                                             Button { vm.speak(round.en) } label: {
                                                 Image(systemName: "speaker.wave.2")
+                                                    .font(.system(size: 15))
                                             }
                                             .buttonStyle(.borderless)
+                                            .handCursor()
                                         }
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(4)
+                                .padding(6)
                             }
                         } else {
                             GroupBox("情景小对话") {
-                                VStack(alignment: .leading, spacing: 6) {
+                                VStack(alignment: .leading, spacing: 8) {
                                     Text("A: \(item.dialogue.speakerA)")
+                                        .font(.system(size: 16.5, weight: .medium))
                                         .speakable(item.dialogue.speakerA, vm: vm)
-                                    Text(item.dialogue.speakerAZh).font(.caption).foregroundStyle(.secondary)
+                                    Text(item.dialogue.speakerAZh).font(.system(size: 15)).foregroundStyle(.secondary)
                                     Divider()
                                     Text("B: \(item.dialogue.speakerB)")
+                                        .font(.system(size: 16.5, weight: .medium))
                                         .speakable(item.dialogue.speakerB, vm: vm)
-                                    Text(item.dialogue.speakerBZh).font(.caption).foregroundStyle(.secondary)
+                                    Text(item.dialogue.speakerBZh).font(.system(size: 15)).foregroundStyle(.secondary)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(4)
+                                .padding(6)
                             }
                         }
 
                         if !item.mistakeTip.isEmpty {
                             GroupBox("易错与记忆提示") {
-                                Text(item.mistakeTip).font(.callout)
+                                Text(item.mistakeTip).font(.system(size: 16))
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(4)
+                                    .padding(6)
                             }
                         }
                     }
                     .padding(28)
-                    .frame(maxWidth: 700, alignment: .leading)
-                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
+                    .frame(maxWidth: 740, alignment: .leading)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
 
                     HStack(spacing: 12) {
                         Button {
@@ -883,7 +881,7 @@ public struct PhrasesBrowserView: View {
                         } label: {
                             Label("上一句", systemImage: "chevron.left")
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(TactilePillButtonStyle(tint: .secondary))
 
                         Button("不熟 · 稍后重学") {
                             Task {
@@ -891,7 +889,7 @@ public struct PhrasesBrowserView: View {
                                 cardIndex = (safeIdx + 1) % list.count
                             }
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(TactilePillButtonStyle(tint: .orange, large: true))
 
                         Button("认识 · 加入巩固") {
                             Task {
@@ -899,39 +897,42 @@ public struct PhrasesBrowserView: View {
                                 cardIndex = (safeIdx + 1) % list.count
                             }
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
 
                         Button {
                             cardIndex = (safeIdx + 1) % list.count
                         } label: {
                             Label("下一句", systemImage: "chevron.right")
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                     }
                 }
                 .padding(24)
                 .frame(maxWidth: .infinity)
             }
         }
+        .background(StudioBackdrop(tint: .orange))
         .onAppear { syncInspectorToCurrentCard() }
     }
 
     private func registerRow(label: String, text: String, tint: Color) -> some View {
-        HStack(alignment: .center, spacing: 8) {
+        HStack(alignment: .center, spacing: 10) {
             Text(label)
-                .font(.caption2.bold())
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
+                .font(.system(size: 13.5, weight: .bold))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2.5)
                 .background(tint.opacity(0.14), in: Capsule())
                 .foregroundStyle(tint)
-                .frame(width: 40)
-            Text(text).font(.callout)
+                .frame(width: 48)
+            Text(text).font(.system(size: 16.5))
                 .speakable(text, vm: vm)
             Spacer()
             Button { vm.speak(text) } label: {
                 Image(systemName: "speaker.wave.2")
+                    .font(.system(size: 15))
             }
             .buttonStyle(.borderless)
+            .handCursor()
         }
     }
 }
@@ -945,6 +946,7 @@ private enum ReviewMode: String, CaseIterable {
 public struct ReviewSessionView: View {
     @Bindable var vm: AppViewModel
     @State private var showAnswer: Bool = false
+    @State private var isBackExpanded: Bool = false
     @State private var reviewMode: ReviewMode = .enToZh
     @State private var sessionStreak: Int = 0
     @State private var toastText: String?
@@ -977,10 +979,10 @@ public struct ReviewSessionView: View {
                         MacSegmentedTabBar(selection: $vm.reviewScope)
                         Spacer()
                         Text("本轮 \(queue.count) 条")
-                            .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                            .font(.system(size: 15.5, weight: .semibold, design: .rounded).monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
-                    .frame(maxWidth: 680)
+                    .frame(maxWidth: 720)
 
                     if queue.isEmpty {
                         ContentUnavailableView(
@@ -1003,17 +1005,18 @@ public struct ReviewSessionView: View {
                             Text("本轮复习大通关！")
                                 .font(.system(size: 32, weight: .bold, design: .rounded))
                             Text("你已完成本轮 \(queue.count) 个记忆曲线词条的巩固，太棒了！")
-                                .font(.system(size: 16.5))
+                                .font(.system(size: 17))
                                 .foregroundStyle(.secondary)
                             Button("刷新下一轮复习队列") {
                                 showAnswer = false
+                                isBackExpanded = false
                                 sessionStreak = 0
                                 vm.refreshDueReviewItems(resetIndex: true)
                             }
                             .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
                         }
                         .padding(44)
-                        .frame(maxWidth: 620)
+                        .frame(maxWidth: 640)
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
                         .shadow(color: Color.green.opacity(0.14), radius: 22, y: 10)
                         .padding(.top, 44)
@@ -1021,35 +1024,36 @@ public struct ReviewSessionView: View {
                         let current = queue[vm.currentReviewIndex]
                         HStack(spacing: 12) {
                             Text("复习进度：\(vm.currentReviewIndex + 1) / \(queue.count)")
-                                .font(.system(size: 15, weight: .semibold, design: .rounded).monospacedDigit())
+                                .font(.system(size: 16, weight: .semibold, design: .rounded).monospacedDigit())
                                 .foregroundStyle(.secondary)
                             Spacer()
                             MacSegmentedTabBar(selection: $reviewMode)
                             if sessionStreak >= 2 {
                                 Label("连胜 \(sessionStreak)", systemImage: "flame.fill")
-                                    .font(.system(size: 13.5, weight: .bold, design: .rounded))
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color.orange)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 4)
+                                    .padding(.horizontal, 11)
+                                    .padding(.vertical, 5)
                                     .background(Color.orange.opacity(0.14), in: Capsule())
                             }
                             Button("刷新") {
                                 showAnswer = false
+                                isBackExpanded = false
                                 vm.refreshDueReviewItems(resetIndex: true)
                             }
                             .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                         }
-                        .frame(maxWidth: 680)
+                        .frame(maxWidth: 720)
 
                         ProgressView(value: Double(vm.currentReviewIndex), total: Double(max(1, queue.count)))
                             .tint(Color.green)
-                            .frame(maxWidth: 680)
+                            .frame(maxWidth: 720)
 
-                        // Real 3D FlipCard across all 3 review modes!
+                        // Real 3D FlipCard across all 3 review modes — expands smoothly on back to scroll full details!
                         FlipCard3D(
                             isFlipped: $showAnswer,
-                            height: 365,
-                            maxWidth: 680,
+                            height: (showAnswer && isBackExpanded) ? 600 : 395,
+                            maxWidth: 720,
                             cornerRadius: 28,
                             frontTint: .blue,
                             backTint: .indigo,
@@ -1057,6 +1061,8 @@ public struct ReviewSessionView: View {
                                 vm.sfx.play(.tap)
                                 if flipped {
                                     vm.speak(current.title)
+                                } else {
+                                    isBackExpanded = false
                                 }
                             },
                             front: {
@@ -1100,6 +1106,7 @@ public struct ReviewSessionView: View {
                             Button("") {
                                 withAnimation(.spring(response: 0.54, dampingFraction: 0.76)) {
                                     showAnswer.toggle()
+                                    if !showAnswer { isBackExpanded = false }
                                 }
                                 vm.sfx.play(.tap)
                             }
@@ -1120,24 +1127,24 @@ public struct ReviewSessionView: View {
                         let nextGood = SRSEngine.previewNextInterval(record: rec, rating: .good)
                         let nextEasy = SRSEngine.previewNextInterval(record: rec, rating: .easy)
                         HStack(spacing: 22) {
-                            VStack(alignment: .leading, spacing: 4) {
+                            VStack(alignment: .leading, spacing: 5) {
                                 Text("阶段：\(status.label)")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .font(.system(size: 16, weight: .bold, design: .rounded))
                                 Text("掌握度 \(rec?.mastery ?? 0)/5 · 正确率 \(acc)%")
-                                    .font(.system(size: 13.5).monospacedDigit())
+                                    .font(.system(size: 15).monospacedDigit())
                                     .foregroundStyle(.secondary)
                             }
-                            Divider().frame(height: 40)
+                            Divider().frame(height: 44)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("按 1：\(nextAgain.label)").font(.system(size: 13.5, weight: .medium)).foregroundStyle(Color.orange)
-                                Text("按 2：\(nextGood.label)").font(.system(size: 13.5, weight: .medium)).foregroundStyle(Color.blue)
-                                Text("按 3：\(nextEasy.label)").font(.system(size: 13.5, weight: .medium)).foregroundStyle(Color.green)
+                                Text("按 1：\(nextAgain.label)").font(.system(size: 15, weight: .medium)).foregroundStyle(Color.orange)
+                                Text("按 2：\(nextGood.label)").font(.system(size: 15, weight: .medium)).foregroundStyle(Color.blue)
+                                Text("按 3：\(nextEasy.label)").font(.system(size: 15, weight: .medium)).foregroundStyle(Color.green)
                             }
                             Spacer()
                         }
-                        .padding(16)
-                        .frame(maxWidth: 680)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .padding(18)
+                        .frame(maxWidth: 720)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     }
                 }
                 .padding(28)
@@ -1154,10 +1161,15 @@ public struct ReviewSessionView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: reviewMode) { _, _ in
             showAnswer = false
+            isBackExpanded = false
         }
         .onChange(of: vm.reviewScope) { _, _ in
             showAnswer = false
+            isBackExpanded = false
             vm.refreshDueReviewItems(resetIndex: true)
+        }
+        .onChange(of: vm.currentReviewIndex) { _, _ in
+            isBackExpanded = false
         }
     }
 
@@ -1165,13 +1177,13 @@ public struct ReviewSessionView: View {
         VStack(spacing: 14) {
             HStack(spacing: 8) {
                 Text(current.type == "phrase" ? "短语表达" : "核心单词")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .font(.system(size: 14, weight: .bold, design: .rounded))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)
                     .background(Color.primary.opacity(0.07), in: Capsule())
                 Text(reviewMode.rawValue)
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .font(.system(size: 14, weight: .bold, design: .rounded))
                     .foregroundStyle(Color.blue)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)
@@ -1190,7 +1202,7 @@ public struct ReviewSessionView: View {
                     .speakable(current.title, vm: vm)
                 if !current.ipa.isEmpty {
                     Text(current.ipa)
-                        .font(.system(size: 19, weight: .medium))
+                        .font(.system(size: 20, weight: .medium))
                         .foregroundStyle(.secondary)
                 }
                 Button {
@@ -1206,13 +1218,13 @@ public struct ReviewSessionView: View {
                     .padding(.horizontal, 28)
                 if !current.contextHint.isEmpty {
                     Text("语境提示：\(current.contextHint)")
-                        .font(.system(size: 16))
+                        .font(.system(size: 17))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 36)
                 }
                 Text("先大声试着说出英文，再点卡片翻面核对！")
-                    .font(.system(size: 14.5, weight: .semibold))
+                    .font(.system(size: 15.5, weight: .semibold))
                     .foregroundStyle(Color.orange)
             } else {
                 Button {
@@ -1230,32 +1242,60 @@ public struct ReviewSessionView: View {
                 .buttonStyle(TactilePillButtonStyle(tint: .blue))
 
                 Text("只用耳朵听意思，不看文字！")
-                    .font(.system(size: 15, weight: .medium))
+                    .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
             }
 
             Spacer()
 
-            Text("点击卡片任意位置翻转核对答案（或按 F）")
-                .font(.system(size: 13.5, weight: .medium, design: .rounded))
-                .foregroundStyle(Color.accentColor.opacity(0.85))
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
+            Text("点击卡片任意位置翻转查看完整词条详解（或按 F）")
+                .font(.system(size: 14.5, weight: .medium, design: .rounded))
+                .foregroundStyle(Color.accentColor.opacity(0.88))
+                .padding(.horizontal, 16)
+                .padding(.vertical, 7)
                 .background(Color.accentColor.opacity(0.09), in: Capsule())
                 .padding(.bottom, 22)
         }
     }
 
     private func reviewBack(current: ReviewQueueEntry) -> some View {
-        VStack(spacing: 14) {
-            HStack {
-                Text("答案与地道用法")
-                    .font(.system(size: 13.5, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color.indigo)
+        let matchedVocab = current.type == "vocab" ? vm.allVocabWords.first { $0.id == current.id } : nil
+        let matchedPhrase = current.type == "phrase" ? vm.allPhrases.first { $0.id == current.id } : nil
+
+        return VStack(spacing: 0) {
+            HStack(alignment: .center, spacing: 10) {
+                if let w = matchedVocab {
+                    Text(w.emoji).font(.system(size: 32))
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(current.title)
+                        .font(.system(size: 22, weight: .bold, design: .rounded))
+                        .lineLimit(1)
+                        .speakable(current.title, vm: vm)
+                    if !current.ipa.isEmpty {
+                        Text(current.ipa)
+                            .font(.system(size: 15))
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 Spacer()
                 Button {
+                    vm.speak(current.title)
+                } label: {
+                    Image(systemName: "speaker.wave.2.fill")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
+                .help("朗读发音")
+                Button {
+                    vm.speakShadowing(current.title)
+                } label: {
+                    Label("跟读", systemImage: "waveform")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .purple))
+                Button {
                     withAnimation(.spring(response: 0.54, dampingFraction: 0.76)) {
+                        isBackExpanded = false
                         showAnswer = false
                     }
                 } label: {
@@ -1265,52 +1305,300 @@ public struct ReviewSessionView: View {
             }
             .padding(.horizontal, 26)
             .padding(.top, 22)
+            .padding(.bottom, 12)
 
-            Spacer()
+            Divider().padding(.horizontal, 26)
 
-            VStack(spacing: 10) {
-                Text(current.title)
-                    .font(.system(size: 36, weight: .bold, design: .rounded))
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
-                    .speakable(current.title, vm: vm)
-                if !current.ipa.isEmpty {
-                    Text(current.ipa)
-                        .font(.system(size: 18))
-                        .foregroundStyle(.secondary)
+            ExpandableDetailScroll(isExpanded: $isBackExpanded, tint: .indigo) {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(current.subtitle)
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.indigo)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 4)
+
+                    if let word = matchedVocab {
+                        reviewVocabDetails(word)
+                    } else if let phrase = matchedPhrase {
+                        reviewPhraseDetails(phrase)
+                    } else if !current.contextHint.isEmpty {
+                        Text(current.contextHint)
+                            .font(.system(size: 16.5))
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    reviewSRSStatusCard(id: current.id)
                 }
-                Text(current.subtitle)
-                    .font(.system(size: 28, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color.indigo)
-                    .multilineTextAlignment(.center)
-                if !current.contextHint.isEmpty {
-                    Text(current.contextHint)
-                        .font(.system(size: 16))
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 32)
-                }
+                .padding(.horizontal, 26)
+                .padding(.vertical, 14)
             }
-
-            HStack(spacing: 12) {
-                Button {
-                    vm.speak(current.title)
-                } label: {
-                    Label("朗读发音", systemImage: "speaker.wave.2.fill")
-                }
-                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
-                Button {
-                    vm.speakShadowing(current.title)
-                } label: {
-                    Label("影子跟读", systemImage: "waveform")
-                }
-                .buttonStyle(TactilePillButtonStyle(tint: .purple))
-            }
-            .padding(.top, 6)
-
-            Spacer()
-            Spacer().frame(height: 12)
         }
+    }
+
+    @ViewBuilder
+    private func reviewVocabDetails(_ word: VocabItem) -> some View {
+        let syns = word.synonyms ?? []
+        let ants = word.antonyms ?? []
+
+        if !word.example.isEmpty {
+            reviewExampleBox(title: "核心例句 1", en: word.example, zh: word.exampleZh)
+        }
+        if let ex2 = word.example2, !ex2.isEmpty {
+            reviewExampleBox(title: "拓展例句 2", en: ex2, zh: word.example2Zh ?? "")
+        }
+        if !word.collocation.isEmpty {
+            HStack(spacing: 10) {
+                Text("搭配")
+                    .font(.system(size: 13.5, weight: .bold))
+                    .foregroundStyle(Color.blue)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3)
+                    .background(Color.blue.opacity(0.14), in: Capsule())
+                Text(word.collocation)
+                    .font(.system(size: 16.5, weight: .semibold))
+                    .speakable(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "), vm: vm)
+                Spacer()
+                Button {
+                    vm.speak(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "))
+                } label: {
+                    Image(systemName: "speaker.wave.2")
+                }
+                .buttonStyle(.borderless)
+                .handCursor()
+            }
+            .padding(12)
+            .background(Color.blue.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        if !syns.isEmpty || !ants.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                if !syns.isEmpty {
+                    HStack(spacing: 8) {
+                        Text("近义").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.secondary)
+                        ForEach(syns.prefix(5), id: \.self) { s in
+                            Button(s) { vm.speak(s) }
+                                .buttonStyle(TactilePillButtonStyle(tint: .green))
+                        }
+                    }
+                }
+                if !ants.isEmpty {
+                    HStack(spacing: 8) {
+                        Text("反义").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.secondary)
+                        ForEach(ants.prefix(5), id: \.self) { a in
+                            Button(a) { vm.speak(a) }
+                                .buttonStyle(TactilePillButtonStyle(tint: .orange))
+                        }
+                    }
+                }
+            }
+        }
+        if !word.confusableTip.isEmpty {
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: "lightbulb.fill").foregroundStyle(Color.orange).padding(.top, 2)
+                Text(word.confusableTip).font(.system(size: 16))
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.orange.opacity(0.09), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        if let extraThemes = word.themes, !extraThemes.isEmpty {
+            Text("关联主题：\(extraThemes.joined(separator: " · "))")
+                .font(.system(size: 15))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
+    private func reviewPhraseDetails(_ item: PhraseItem) -> some View {
+        Text("使用场景：\(item.scene) · 语体：\(item.register)")
+            .font(.system(size: 15.5))
+            .foregroundStyle(.secondary)
+
+        if item.formalVersion != nil || item.neutralVersion != nil || item.casualVersion != nil {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("三档正式度对比").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.indigo)
+                if let v = item.formalVersion, !v.isEmpty {
+                    reviewRegisterRow(label: "正式", text: v, tint: .indigo)
+                }
+                if let v = item.neutralVersion, !v.isEmpty {
+                    reviewRegisterRow(label: "中性", text: v, tint: .blue)
+                }
+                if let v = item.casualVersion, !v.isEmpty {
+                    reviewRegisterRow(label: "随意", text: v, tint: .orange)
+                }
+            }
+            .padding(12)
+            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+
+        if let reply = item.toneReply, !reply.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("怎么自然回应").font(.system(size: 14, weight: .bold)).foregroundStyle(.blue)
+                Text(reply).font(.system(size: 16))
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.blue.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+
+        if !item.alternatives.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("地道替代表达").font(.system(size: 14, weight: .bold)).foregroundStyle(.secondary)
+                ForEach(item.alternatives, id: \.self) { alt in
+                    HStack {
+                        Text("• \(alt)").font(.system(size: 16)).speakable(alt, vm: vm)
+                        Spacer()
+                        Button { vm.speak(alt) } label: { Image(systemName: "speaker.wave.2") }
+                            .buttonStyle(.borderless)
+                            .handCursor()
+                    }
+                }
+            }
+            .padding(12)
+            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+
+        if let chErr = item.chinglishError, !chErr.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("中式英语避坑").font(.system(size: 14, weight: .bold)).foregroundStyle(.orange)
+                Text("⚠ \(chErr)").font(.system(size: 15.5)).foregroundStyle(.orange)
+                if let corr = item.correctExpression, !corr.isEmpty {
+                    Text("✓ 地道说法：\(corr)").font(.system(size: 16, weight: .semibold)).foregroundStyle(.green)
+                        .speakable(corr, vm: vm)
+                }
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.orange.opacity(0.09), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+
+        if let wnt = item.whenNotToUse, !wnt.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("何时不要使用").font(.system(size: 14, weight: .bold)).foregroundStyle(.secondary)
+                Text(wnt).font(.system(size: 15.5)).foregroundStyle(.secondary)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+
+        if let rounds = item.dialogueRounds, !rounds.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("多角色实战对话（\(rounds.count) 轮）").font(.system(size: 14, weight: .bold)).foregroundStyle(.secondary)
+                ForEach(Array(rounds.enumerated()), id: \.offset) { _, round in
+                    HStack(alignment: .top, spacing: 8) {
+                        Text(round.name)
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(round.speaker == "A" ? Color.blue : Color.orange)
+                            .frame(width: 46, alignment: .leading)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(round.en).font(.system(size: 16, weight: .medium)).speakable(round.en, vm: vm)
+                            Text(round.zh).font(.system(size: 14.5)).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Button { vm.speak(round.en) } label: { Image(systemName: "speaker.wave.2") }
+                            .buttonStyle(.borderless)
+                            .handCursor()
+                    }
+                }
+            }
+            .padding(12)
+            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("情景小对话").font(.system(size: 14, weight: .bold)).foregroundStyle(.secondary)
+                Text("A: \(item.dialogue.speakerA)").font(.system(size: 16, weight: .medium)).speakable(item.dialogue.speakerA, vm: vm)
+                Text(item.dialogue.speakerAZh).font(.system(size: 14.5)).foregroundStyle(.secondary)
+                Divider()
+                Text("B: \(item.dialogue.speakerB)").font(.system(size: 16, weight: .medium)).speakable(item.dialogue.speakerB, vm: vm)
+                Text(item.dialogue.speakerBZh).font(.system(size: 14.5)).foregroundStyle(.secondary)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+
+        if !item.mistakeTip.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("易错与记忆提示").font(.system(size: 14, weight: .bold)).foregroundStyle(.orange)
+                Text(item.mistakeTip).font(.system(size: 15.5))
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+    }
+
+    private func reviewExampleBox(title: String, en: String, zh: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.system(size: 13.5, weight: .bold)).foregroundStyle(.secondary)
+                Text(en).font(.system(size: 17.5, weight: .semibold)).speakable(en, vm: vm)
+                if !zh.isEmpty {
+                    Text(zh).font(.system(size: 15.5)).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            HStack(spacing: 8) {
+                Button { vm.speak(en, slowOverride: false) } label: {
+                    Image(systemName: "speaker.wave.2.fill").font(.system(size: 15.5)).foregroundStyle(Color.accentColor)
+                }
+                .buttonStyle(.plain)
+                .handCursor()
+                Button { vm.speak(en, slowOverride: true) } label: {
+                    Image(systemName: "tortoise.fill").font(.system(size: 15.5)).foregroundStyle(Color.secondary)
+                }
+                .buttonStyle(.plain)
+                .handCursor()
+            }
+            .padding(.top, 16)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private func reviewRegisterRow(label: String, text: String, tint: Color) -> some View {
+        HStack(spacing: 8) {
+            Text(label)
+                .font(.system(size: 13, weight: .bold))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2)
+                .background(tint.opacity(0.14), in: Capsule())
+                .foregroundStyle(tint)
+                .frame(width: 46)
+            Text(text).font(.system(size: 16)).speakable(text, vm: vm)
+            Spacer()
+            Button { vm.speak(text) } label: { Image(systemName: "speaker.wave.2") }
+                .buttonStyle(.borderless)
+                .handCursor()
+        }
+    }
+
+    private func reviewSRSStatusCard(id: String) -> some View {
+        let record = vm.profile.srsRecords[id]
+        let status = SRSEngine.status(for: record)
+        let acc = SRSEngine.accuracyPercent(for: record)
+        let nextRight = SRSEngine.previewNextInterval(record: record, isCorrect: true)
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("艾宾浩斯记忆状态").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.indigo)
+                Spacer()
+                Text("下次巩固：\(nextRight.label)").font(.system(size: 14.5, weight: .semibold)).foregroundStyle(.green)
+            }
+            ProgressView(value: Double(record?.mastery ?? 0), total: 5.0).tint(.indigo)
+            HStack {
+                Text("阶段：\(status.label) · 掌握度 \(record?.mastery ?? 0)/5 · 正确率 \(acc)%")
+                    .font(.system(size: 14.5).monospacedDigit())
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text("答对 \(record?.correctCount ?? 0) / 答错 \(record?.wrongCount ?? 0)")
+                    .font(.system(size: 14.5).monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(12)
+        .background(Color.indigo.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private func rateReview(current: ReviewQueueEntry, rating: SRSRating) {
@@ -1330,6 +1618,7 @@ public struct ReviewSessionView: View {
         }
         withAnimation(.spring(response: 0.34, dampingFraction: 0.8)) {
             showAnswer = false
+            isBackExpanded = false
             vm.currentReviewIndex += 1
         }
         Task {
@@ -1348,28 +1637,37 @@ public struct SpeechesReaderView: View {
 
         HStack(spacing: 0) {
             List(speeches, selection: $selectedSpeechID) { item in
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(item.titleZh).font(.headline)
+                let isSelected = active?.id == item.id
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(item.titleZh)
+                        .font(.system(size: 17, weight: .semibold, design: .rounded))
+                        .foregroundStyle(isSelected ? Color.white : Color.primary)
                     Text("\(item.speaker) · \(item.yearAndPlace)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .font(.system(size: 14))
+                        .foregroundStyle(isSelected ? Color.white.opacity(0.86) : Color.secondary)
+                        .lineLimit(1)
                 }
+                .interactiveListRow(isSelected: isSelected, tint: .indigo)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                 .tag(item.id)
             }
-            .frame(width: 260)
+            .listStyle(.plain)
+            .frame(width: 280)
 
             Divider()
 
             if let speech = active {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 18) {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(speech.titleEn)
                                     .font(.title2.bold())
                                     .speakable(speech.titleEn, vm: vm)
                                 Text("\(speech.speakerZh) · \(speech.yearAndPlace)")
-                                    .font(.subheadline)
+                                    .font(.system(size: 16))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
@@ -1381,29 +1679,29 @@ public struct SpeechesReaderView: View {
                                     systemImage: "doc.text.magnifyingglass"
                                 )
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(TactilePillButtonStyle(tint: .indigo, prominent: true))
                             .disabled(vm.isFetchingAPI)
                         }
 
                         let paragraphs = vm.cachedFullSpeeches[speech.id] ?? speech.passages
                         ForEach(paragraphs) { p in
                             GroupBox(p.sectionLabel) {
-                                VStack(alignment: .leading, spacing: 8) {
+                                VStack(alignment: .leading, spacing: 10) {
                                     Text(p.en)
-                                        .font(.body)
+                                        .font(.system(size: 17.5, weight: .medium))
                                         .speakable(p.en, vm: vm)
                                     Text(p.zh)
-                                        .font(.callout)
+                                        .font(.system(size: 15.5))
                                         .foregroundStyle(.secondary)
                                     Button {
                                         vm.speak(p.en)
                                     } label: {
                                         Label("朗读本段", systemImage: "play.fill")
-                                            .font(.caption)
                                     }
+                                    .buttonStyle(TactilePillButtonStyle(tint: .indigo))
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(6)
+                                .padding(8)
                             }
                         }
                     }
@@ -1463,30 +1761,27 @@ public struct SearchWorkspaceView: View {
                         ForEach(vocabSlice) { w in
                             let key = "v:\(w.id)"
                             let isSelected = activeKey == key
-                            HStack(spacing: 8) {
-                                Text(w.emoji)
-                                VStack(alignment: .leading, spacing: 1) {
+                            HStack(spacing: 10) {
+                                Text(w.emoji).font(.system(size: 22))
+                                VStack(alignment: .leading, spacing: 2) {
                                     Text(w.word)
-                                        .font(.headline)
+                                        .font(.system(size: 17, weight: .semibold, design: .rounded))
                                         .foregroundStyle(isSelected ? Color.white : Color.primary)
                                     Text(w.meaning)
-                                        .font(.caption)
-                                        .foregroundStyle(isSelected ? Color.white.opacity(0.9) : Color.secondary)
+                                        .font(.system(size: 14.5))
+                                        .foregroundStyle(isSelected ? Color.white.opacity(0.92) : Color.secondary)
                                         .lineLimit(1)
                                 }
                                 Spacer()
                                 Text(w.theme)
-                                    .font(.caption2)
-                                    .foregroundStyle(isSelected ? Color.white.opacity(0.8) : Color.secondary)
+                                    .font(.system(size: 13))
+                                    .foregroundStyle(isSelected ? Color.white.opacity(0.82) : Color.secondary)
                             }
-                            .padding(.vertical, 3)
+                            .interactiveListRow(isSelected: isSelected, tint: .accentColor)
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                             .tag(key)
-                            .listRowBackground(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .fill(isSelected ? Color.accentColor : Color.clear)
-                                    .padding(.horizontal, 4)
-                                    .padding(.vertical, 1)
-                            )
                         }
                     }
                 }
@@ -1496,30 +1791,27 @@ public struct SearchWorkspaceView: View {
                         ForEach(phraseSlice) { p in
                             let key = "p:\(p.id)"
                             let isSelected = activeKey == key
-                            VStack(alignment: .leading, spacing: 2) {
+                            VStack(alignment: .leading, spacing: 3) {
                                 Text(p.en)
-                                    .font(.headline)
+                                    .font(.system(size: 17, weight: .semibold, design: .rounded))
                                     .foregroundStyle(isSelected ? Color.white : Color.primary)
                                     .lineLimit(1)
                                 Text(p.zh)
-                                    .font(.caption)
-                                    .foregroundStyle(isSelected ? Color.white.opacity(0.9) : Color.secondary)
+                                    .font(.system(size: 14.5))
+                                    .foregroundStyle(isSelected ? Color.white.opacity(0.92) : Color.secondary)
                                     .lineLimit(1)
                             }
-                            .padding(.vertical, 3)
+                            .interactiveListRow(isSelected: isSelected, tint: .accentColor)
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6))
                             .tag(key)
-                            .listRowBackground(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .fill(isSelected ? Color.accentColor : Color.clear)
-                                    .padding(.horizontal, 4)
-                                    .padding(.vertical, 1)
-                            )
                         }
                     }
                 }
             }
             .listStyle(.plain)
-            .frame(width: 340)
+            .frame(width: 355)
 
             Divider()
 
@@ -1691,48 +1983,52 @@ public struct VocabDetailCardView: View {
             if !word.example.isEmpty {
                 GroupBox("核心例句 1") {
                     HStack(alignment: .top, spacing: 10) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(word.example).font(.body.weight(.medium))
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(word.example).font(.system(size: 18, weight: .medium))
                                 .speakable(word.example, vm: vm)
-                            Text(word.exampleZh).font(.callout).foregroundStyle(.secondary)
+                            Text(word.exampleZh).font(.system(size: 16)).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Button { vm.speak(word.example, slowOverride: false) } label: {
-                            Image(systemName: "speaker.wave.2.fill")
+                            Image(systemName: "speaker.wave.2.fill").font(.system(size: 16))
                         }
                         .buttonStyle(.borderless)
+                        .handCursor()
                         Button { vm.speak(word.example, slowOverride: true) } label: {
-                            Image(systemName: "tortoise.fill")
+                            Image(systemName: "tortoise.fill").font(.system(size: 16))
                         }
                         .buttonStyle(.borderless)
+                        .handCursor()
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
             if let ex2 = word.example2, !ex2.isEmpty {
                 GroupBox("拓展例句 2") {
                     HStack(alignment: .top, spacing: 10) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(ex2).font(.body.weight(.medium))
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(ex2).font(.system(size: 18, weight: .medium))
                                 .speakable(ex2, vm: vm)
                             if let ex2Zh = word.example2Zh, !ex2Zh.isEmpty {
-                                Text(ex2Zh).font(.callout).foregroundStyle(.secondary)
+                                Text(ex2Zh).font(.system(size: 16)).foregroundStyle(.secondary)
                             }
                         }
                         Spacer()
                         Button { vm.speak(ex2, slowOverride: false) } label: {
-                            Image(systemName: "speaker.wave.2.fill")
+                            Image(systemName: "speaker.wave.2.fill").font(.system(size: 16))
                         }
                         .buttonStyle(.borderless)
+                        .handCursor()
                         Button { vm.speak(ex2, slowOverride: true) } label: {
-                            Image(systemName: "tortoise.fill")
+                            Image(systemName: "tortoise.fill").font(.system(size: 16))
                         }
                         .buttonStyle(.borderless)
+                        .handCursor()
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
@@ -1740,7 +2036,7 @@ public struct VocabDetailCardView: View {
                 GroupBox("高频常见搭配") {
                     HStack {
                         Text(word.collocation)
-                            .font(.callout.weight(.semibold))
+                            .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(.blue)
                             .speakable(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "), vm: vm)
                         Spacer()
@@ -1748,74 +2044,70 @@ public struct VocabDetailCardView: View {
                             vm.speak(word.collocation.components(separatedBy: " ").prefix(3).joined(separator: " "))
                         } label: {
                             Label("朗读", systemImage: "speaker.wave.2")
-                                .font(.caption)
                         }
-                        .buttonStyle(.bordered)
-                        .controlSize(.mini)
+                        .buttonStyle(TactilePillButtonStyle(tint: .blue))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
             if !syns.isEmpty || !ants.isEmpty {
                 GroupBox("近义词与反义词") {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 10) {
                         if !syns.isEmpty {
-                            HStack(spacing: 6) {
-                                Text("近义：").font(.caption.bold()).foregroundStyle(.secondary)
+                            HStack(spacing: 8) {
+                                Text("近义：").font(.system(size: 15, weight: .bold)).foregroundStyle(.secondary)
                                 ForEach(syns, id: \.self) { s in
                                     Button(s) { vm.speak(s) }
-                                        .buttonStyle(.bordered)
-                                        .controlSize(.mini)
+                                        .buttonStyle(TactilePillButtonStyle(tint: .green))
                                 }
                             }
                         }
                         if !ants.isEmpty {
-                            HStack(spacing: 6) {
-                                Text("反义：").font(.caption.bold()).foregroundStyle(.secondary)
+                            HStack(spacing: 8) {
+                                Text("反义：").font(.system(size: 15, weight: .bold)).foregroundStyle(.secondary)
                                 ForEach(ants, id: \.self) { a in
                                     Button(a) { vm.speak(a) }
-                                        .buttonStyle(.bordered)
-                                        .controlSize(.mini)
+                                        .buttonStyle(TactilePillButtonStyle(tint: .orange))
                                 }
                             }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
             if !word.confusableTip.isEmpty {
                 GroupBox("易混辨析与记忆提示") {
                     Text(word.confusableTip)
-                        .font(.callout)
+                        .font(.system(size: 16.5))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(4)
+                        .padding(6)
                 }
             }
 
             if let extraThemes = word.themes, !extraThemes.isEmpty {
                 Text("关联主题：\(extraThemes.joined(separator: " · "))")
-                    .font(.caption)
+                    .font(.system(size: 15))
                     .foregroundStyle(.secondary)
             }
 
             GroupBox("艾宾浩斯记忆状态") {
                 HStack(spacing: 24) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("状态：\(status.label)").font(.callout.weight(.semibold))
+                        Text("状态：\(status.label)").font(.system(size: 16.5, weight: .semibold))
                         Text("掌握度：\(record?.mastery ?? 0) / 5 · 正确率 \(acc)%")
-                            .font(.caption.monospacedDigit())
+                            .font(.system(size: 15).monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
                     Text("下次巩固：\(nextRight.label)")
-                        .font(.caption)
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(.green)
                 }
-                .padding(4)
+                .padding(6)
             }
         }
     }
@@ -1840,21 +2132,21 @@ public struct PhraseDetailCardView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
                 Text(item.category)
-                    .font(.caption.bold())
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
+                    .font(.system(size: 13.5, weight: .bold))
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3.5)
                     .background(Color.blue.opacity(0.12), in: Capsule())
                     .foregroundStyle(Color.blue)
                 Text("语体：\(item.register)")
-                    .font(.caption.bold())
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
+                    .font(.system(size: 13.5, weight: .bold))
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3.5)
                     .background(Color.orange.opacity(0.14), in: Capsule())
                     .foregroundStyle(Color.orange)
                 Text(status.label)
-                    .font(.caption)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
+                    .font(.system(size: 13.5, weight: .semibold))
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 3.5)
                     .background(Color.green.opacity(0.12), in: Capsule())
                     .foregroundStyle(Color.green)
                 Spacer()
@@ -1942,7 +2234,7 @@ public struct PhraseDetailCardView: View {
 
             if item.formalVersion != nil || item.neutralVersion != nil || item.casualVersion != nil {
                 GroupBox("三档正式度对比（正式 / 中性 / 随意）") {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 10) {
                         if let v = item.formalVersion, !v.isEmpty {
                             detailRegisterRow(label: "正式", text: v, tint: .indigo)
                         }
@@ -1954,127 +2246,132 @@ public struct PhraseDetailCardView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
             if let reply = item.toneReply, !reply.isEmpty {
                 GroupBox("怎么自然回应") {
-                    Text(reply).font(.callout)
+                    Text(reply).font(.system(size: 16.5))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(4)
+                        .padding(6)
                 }
             }
 
             if !item.alternatives.isEmpty {
                 GroupBox("地道替代表达") {
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 8) {
                         ForEach(item.alternatives, id: \.self) { alt in
                             HStack {
-                                Text("• \(alt)").font(.callout)
+                                Text("• \(alt)").font(.system(size: 16.5))
                                     .speakable(alt, vm: vm)
                                 Spacer()
                                 Button { vm.speak(alt) } label: {
-                                    Image(systemName: "speaker.wave.2")
+                                    Image(systemName: "speaker.wave.2").font(.system(size: 15))
                                 }
                                 .buttonStyle(.borderless)
+                                .handCursor()
                             }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
             if let chErr = item.chinglishError, !chErr.isEmpty {
                 GroupBox("中式英语避坑") {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("⚠ \(chErr)").font(.callout).foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("⚠ \(chErr)").font(.system(size: 16.5)).foregroundStyle(.orange)
                         if let corr = item.correctExpression, !corr.isEmpty {
-                            Text("✓ 地道说法：\(corr)").font(.callout.weight(.semibold)).foregroundStyle(.green)
+                            Text("✓ 地道说法：\(corr)").font(.system(size: 16.5, weight: .semibold)).foregroundStyle(.green)
                                 .speakable(corr, vm: vm)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
             if let wnt = item.whenNotToUse, !wnt.isEmpty {
                 GroupBox("何时不要使用") {
-                    Text(wnt).font(.callout).foregroundStyle(.secondary)
+                    Text(wnt).font(.system(size: 16)).foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(4)
+                        .padding(6)
                 }
             }
 
             if let rounds = item.dialogueRounds, !rounds.isEmpty {
                 GroupBox("多角色实战对话（\(rounds.count) 轮）") {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 10) {
                         ForEach(Array(rounds.enumerated()), id: \.offset) { _, round in
                             HStack(alignment: .top, spacing: 10) {
                                 Text(round.name)
-                                    .font(.caption.bold())
+                                    .font(.system(size: 14.5, weight: .bold))
                                     .foregroundStyle(round.speaker == "A" ? Color.blue : Color.orange)
-                                    .frame(width: 44, alignment: .leading)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(round.en).font(.callout.weight(.medium))
+                                    .frame(width: 48, alignment: .leading)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(round.en).font(.system(size: 16.5, weight: .medium))
                                         .speakable(round.en, vm: vm)
-                                    Text(round.zh).font(.caption).foregroundStyle(.secondary)
+                                    Text(round.zh).font(.system(size: 15)).foregroundStyle(.secondary)
                                 }
                                 Spacer()
                                 Button { vm.speak(round.en) } label: {
-                                    Image(systemName: "speaker.wave.2")
+                                    Image(systemName: "speaker.wave.2").font(.system(size: 15))
                                 }
                                 .buttonStyle(.borderless)
+                                .handCursor()
                             }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             } else {
                 GroupBox("情景小对话") {
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 8) {
                         Text("A: \(item.dialogue.speakerA)")
+                            .font(.system(size: 16.5, weight: .medium))
                             .speakable(item.dialogue.speakerA, vm: vm)
-                        Text(item.dialogue.speakerAZh).font(.caption).foregroundStyle(.secondary)
+                        Text(item.dialogue.speakerAZh).font(.system(size: 15)).foregroundStyle(.secondary)
                         Divider()
                         Text("B: \(item.dialogue.speakerB)")
+                            .font(.system(size: 16.5, weight: .medium))
                             .speakable(item.dialogue.speakerB, vm: vm)
-                        Text(item.dialogue.speakerBZh).font(.caption).foregroundStyle(.secondary)
+                        Text(item.dialogue.speakerBZh).font(.system(size: 15)).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(4)
+                    .padding(6)
                 }
             }
 
             if !item.mistakeTip.isEmpty {
                 GroupBox("易错与记忆提示") {
-                    Text(item.mistakeTip).font(.callout)
+                    Text(item.mistakeTip).font(.system(size: 16))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(4)
+                        .padding(6)
                 }
             }
         }
     }
 
     private func detailRegisterRow(label: String, text: String, tint: Color) -> some View {
-        HStack(alignment: .center, spacing: 8) {
+        HStack(alignment: .center, spacing: 10) {
             Text(label)
-                .font(.caption2.bold())
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
+                .font(.system(size: 13.5, weight: .bold))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2.5)
                 .background(tint.opacity(0.14), in: Capsule())
                 .foregroundStyle(tint)
-                .frame(width: 40)
-            Text(text).font(.callout)
+                .frame(width: 48)
+            Text(text).font(.system(size: 16.5))
                 .speakable(text, vm: vm)
             Spacer()
             Button { vm.speak(text) } label: {
-                Image(systemName: "speaker.wave.2")
+                Image(systemName: "speaker.wave.2").font(.system(size: 15))
             }
             .buttonStyle(.borderless)
+            .handCursor()
         }
     }
 }
@@ -2113,18 +2410,18 @@ public struct ProgressWorkspaceView: View {
                     } label: {
                         Label("试听当前音色", systemImage: "play.circle.fill")
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
 
                     Button {
                         vm.speech.refreshVoices()
                     } label: {
                         Label("刷新音色列表（\(vm.speech.availableEnglishVoices.count)）", systemImage: "arrow.clockwise")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                 }
 
                 Text("提示：可在 macOS「系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音」下载更多带 ★ 的增强型或 Siri 英文音色，完成后点击刷新。")
-                    .font(.caption)
+                    .font(.system(size: 14.5))
                     .foregroundStyle(.secondary)
 
                 Toggle("默认慢速朗读（0.65x）", isOn: Binding(
@@ -2175,18 +2472,18 @@ public struct ProgressWorkspaceView: View {
                     Button("导出网页版兼容备份 (.json)") {
                         exportBackup()
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                     .accessibilityHint("将本地全部进度、复习记录、自定义词条与游戏高分导出为兼容网页版的 JSON 备份文件")
 
                     Button("导入备份文件 (.json)") {
                         importBackup()
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                     .accessibilityHint("导入网页版或 macOS 版导出的 JSON 备份文件")
                 }
                 if let msg = backupMessage {
                     Text(msg)
-                        .font(.callout)
+                        .font(.system(size: 15.5))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -2196,12 +2493,12 @@ public struct ProgressWorkspaceView: View {
                     Button("打开迷你置顶背词卡 (⌘⇧M)") {
                         openWindow(id: "mini-flashcard")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
 
                     Button("打开词条导入中心（CSV / TSV / JSON）") {
                         vm.showImportSheet = true
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                 }
             }
         }

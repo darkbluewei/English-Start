@@ -44,24 +44,30 @@ public struct GrammarWorkspaceView: View {
                     }
                 }
             )) { topic in
+                let isSelected = activeTopic?.id == topic.id
                 HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(topic.title).font(.headline)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(topic.title)
+                            .font(.system(size: 16.5, weight: .semibold, design: .rounded))
+                            .foregroundStyle(isSelected ? Color.white : Color.primary)
                         Text(topic.subtitle)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .font(.system(size: 14))
+                            .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
                             .lineLimit(1)
                     }
                     Spacer()
                     if vm.profile.masteredGrammar.contains(topic.id) {
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(isSelected ? Color.white : Color.green)
                     }
                 }
+                .interactiveListRow(isSelected: isSelected, tint: .teal)
                 .tag(Optional(topic.id))
-                .padding(.vertical, 5)
-                .handCursor()
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
-            .frame(width: 270)
+            .listStyle(.plain)
+            .frame(width: 280)
 
             Divider()
 
@@ -73,13 +79,13 @@ public struct GrammarWorkspaceView: View {
                                 Text(topic.title)
                                     .font(.system(size: 30, weight: .bold, design: .rounded))
                                 Text(topic.oneLineZh)
-                                    .font(.system(size: 16))
+                                    .font(.system(size: 17.5))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
                             if vm.profile.masteredGrammar.contains(topic.id) {
                                 Label("已掌握", systemImage: "checkmark.seal.fill")
-                                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                                    .font(.system(size: 15.5, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color.green)
                             } else {
                                 Button("标记已掌握") {
@@ -95,14 +101,14 @@ public struct GrammarWorkspaceView: View {
                                 ForEach(Array(topic.blocks.enumerated()), id: \.offset) { _, block in
                                     VStack(spacing: 4) {
                                         Text(block.label)
-                                            .font(.caption2.bold())
-                                            .foregroundStyle(.white.opacity(0.9))
+                                            .font(.system(size: 13.5, weight: .bold))
+                                            .foregroundStyle(.white.opacity(0.92))
                                         Text(block.text)
-                                            .font(.callout.bold())
+                                            .font(.system(size: 17, weight: .bold))
                                             .foregroundStyle(.white)
                                     }
-                                    .padding(.horizontal, 14)
-                                    .padding(.vertical, 10)
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 11)
                                     .background(roleColor(block.role), in: RoundedRectangle(cornerRadius: 10))
                                 }
                             }
@@ -123,23 +129,22 @@ public struct GrammarWorkspaceView: View {
                                 VStack(alignment: .leading, spacing: 12) {
                                     ForEach(Array(slots.enumerated()), id: \.offset) { sIdx, slot in
                                         HStack(spacing: 8) {
-                                            Text(slot.label).font(.caption.bold()).foregroundStyle(.secondary).frame(width: 72, alignment: .leading)
+                                            Text(slot.label).font(.system(size: 15, weight: .bold)).foregroundStyle(.secondary).frame(width: 82, alignment: .leading)
                                             ForEach(Array(slot.options.enumerated()), id: \.offset) { oIdx, opt in
                                                 let active = (slotChoices[sIdx] ?? 0) == oIdx
                                                 Button("\(opt.text) (\(opt.zh))") {
                                                     slotChoices[sIdx] = oIdx
                                                 }
-                                                .buttonStyle(.borderedProminent)
-                                                .tint(active ? .blue : .secondary.opacity(0.32))
+                                                .buttonStyle(TactilePillButtonStyle(tint: active ? .blue : .secondary, prominent: active))
                                             }
                                         }
                                     }
                                     Divider()
                                     HStack {
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(previewEn).font(.title3.bold())
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(previewEn).font(.system(size: 21, weight: .bold, design: .rounded))
                                                 .speakable(previewEn, vm: vm)
-                                            Text(previewZh).font(.callout).foregroundStyle(.secondary)
+                                            Text(previewZh).font(.system(size: 16)).foregroundStyle(.secondary)
                                         }
                                         Spacer()
                                         Button {
@@ -147,7 +152,7 @@ public struct GrammarWorkspaceView: View {
                                         } label: {
                                             Label("朗读组合句", systemImage: "speaker.wave.2.fill")
                                         }
-                                        .buttonStyle(.bordered)
+                                        .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -160,10 +165,10 @@ public struct GrammarWorkspaceView: View {
                             VStack(alignment: .leading, spacing: 10) {
                                 ForEach(Array(topic.examples.enumerated()), id: \.offset) { _, ex in
                                     HStack {
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(ex.en).font(.headline)
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(ex.en).font(.system(size: 18.5, weight: .semibold))
                                                 .speakable(ex.en, vm: vm)
-                                            Text(ex.zh).font(.callout).foregroundStyle(.secondary)
+                                            Text(ex.zh).font(.system(size: 16)).foregroundStyle(.secondary)
                                         }
                                         Spacer()
                                         Button {
@@ -172,6 +177,7 @@ public struct GrammarWorkspaceView: View {
                                             Image(systemName: "play.fill")
                                         }
                                         .buttonStyle(.borderless)
+                                        .handCursor()
                                     }
                                 }
                             }
@@ -182,10 +188,10 @@ public struct GrammarWorkspaceView: View {
                         // Mistake contrast
                         GroupBox("易错避坑") {
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("× \(topic.mistake.wrong)").foregroundStyle(.red).strikethrough()
-                                Text("✓ \(topic.mistake.right)").foregroundStyle(.green).bold()
+                                Text("× \(topic.mistake.wrong)").font(.system(size: 17)).foregroundStyle(.red).strikethrough()
+                                Text("✓ \(topic.mistake.right)").font(.system(size: 18, weight: .bold)).foregroundStyle(.green)
                                     .speakable(topic.mistake.right, vm: vm)
-                                Text(topic.mistake.reasonZh).font(.callout).foregroundStyle(.secondary)
+                                Text(topic.mistake.reasonZh).font(.system(size: 16)).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(6)
@@ -196,28 +202,29 @@ public struct GrammarWorkspaceView: View {
                             let ex = exercises[exerciseIndex % exercises.count]
                             GroupBox("巩固练习（\(exerciseIndex + 1) / \(exercises.count)）") {
                                 VStack(alignment: .leading, spacing: 12) {
-                                    Text(ex.promptZh).font(.headline)
+                                    Text(ex.promptZh).font(.system(size: 18, weight: .semibold))
                                     if let blank = ex.sentenceWithBlank {
-                                        Text(blank).font(.title3.weight(.semibold))
+                                        Text(blank).font(.system(size: 20, weight: .semibold))
                                     }
                                     if let wrong = ex.wrongSentence {
-                                        Text(wrong).font(.title3).foregroundStyle(.red)
+                                        Text(wrong).font(.system(size: 19)).foregroundStyle(.red)
                                     }
 
                                     if ex.type == "build", let bank = ex.wordBank {
                                         HStack(spacing: 8) {
                                             Text(builtTokens.isEmpty ? "点击下方词块拼句…" : builtTokens.joined(separator: " "))
-                                                .font(.title3.bold())
-                                                .foregroundStyle(builtTokens.isEmpty ? .tertiary : .primary)
+                                                .font(.system(size: 20, weight: .bold))
+                                                .foregroundStyle(builtTokens.isEmpty ? Color.secondary : Color.primary)
                                         }
                                         HStack(spacing: 8) {
                                             ForEach(Array(bank.enumerated()), id: \.offset) { _, word in
                                                 Button(word) {
                                                     builtTokens.append(word)
                                                 }
-                                                .buttonStyle(.bordered)
+                                                .buttonStyle(TactilePillButtonStyle(tint: .blue))
                                             }
                                             Button("清空") { builtTokens = []; pickedOption = nil }
+                                                .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                                             Button("提交") {
                                                 let guess = builtTokens.joined(separator: " ").trimmingCharacters(in: .whitespaces)
                                                 pickedOption = guess
@@ -228,7 +235,7 @@ public struct GrammarWorkspaceView: View {
                                                     }
                                                 }
                                             }
-                                            .buttonStyle(.borderedProminent)
+                                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                                         }
                                     } else if let options = ex.options {
                                         HStack(spacing: 10) {
@@ -245,8 +252,7 @@ public struct GrammarWorkspaceView: View {
                                                         }
                                                     }
                                                 }
-                                                .buttonStyle(.borderedProminent)
-                                                .tint(pickedOption == nil ? .secondary.opacity(0.35) : (isRight ? .green : (isPicked ? .red : .secondary.opacity(0.25))))
+                                                .buttonStyle(TactilePillButtonStyle(tint: pickedOption == nil ? .secondary : (isRight ? .green : (isPicked ? .red : .secondary)), prominent: pickedOption != nil && (isRight || isPicked)))
                                             }
                                         }
                                     }
@@ -254,13 +260,14 @@ public struct GrammarWorkspaceView: View {
                                     if let guess = pickedOption {
                                         let ok = isMatch(guess: guess, exercise: ex)
                                         Text(ok ? "✓ 回答正确！\(ex.explanationZh)" : "参考答案：\(ex.answer) · \(ex.explanationZh)")
-                                            .font(.callout.weight(.semibold))
-                                            .foregroundStyle(ok ? .green : .orange)
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundStyle(ok ? Color.green : Color.orange)
                                         Button("下一题") {
                                             pickedOption = nil
                                             builtTokens = []
                                             exerciseIndex = (exerciseIndex + 1) % exercises.count
                                         }
+                                        .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)

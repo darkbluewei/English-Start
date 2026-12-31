@@ -56,25 +56,31 @@ public struct NaturalSpeechWorkspaceView: View {
                         }
                     }
                 )) { item in
+                    let isSelected = active?.id == item.id
                     HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(item.titleZh).font(.headline)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(item.titleZh)
+                                .font(.system(size: 16.5, weight: .semibold, design: .rounded))
+                                .foregroundStyle(isSelected ? Color.white : Color.primary)
                             Text("\(item.submoduleLabel) · \(item.phenomenonTag)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .font(.system(size: 14))
+                                .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
                                 .lineLimit(1)
                         }
                         Spacer()
                         if vm.profile.masteredNaturalSpeech.contains(item.id) {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(isSelected ? Color.white : Color.green)
                         }
                     }
+                    .interactiveListRow(isSelected: isSelected, tint: .indigo)
                     .tag(Optional(item.id))
-                    .padding(.vertical, 5)
-                    .handCursor()
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
+                .listStyle(.plain)
             }
-            .frame(width: 285)
+            .frame(width: 295)
 
             Divider()
 
@@ -89,13 +95,13 @@ public struct NaturalSpeechWorkspaceView: View {
                                 Text(item.titleZh)
                                     .font(.system(size: 30, weight: .bold, design: .rounded))
                                 Text(item.phenomenonBoundary)
-                                    .font(.system(size: 15.5))
+                                    .font(.system(size: 17))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
                             if vm.profile.masteredNaturalSpeech.contains(item.id) {
                                 Label("已掌握", systemImage: "checkmark.seal.fill")
-                                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                                    .font(.system(size: 15.5, weight: .bold, design: .rounded))
                                     .foregroundStyle(Color.green)
                             } else {
                                 Button("标记已掌握") {
@@ -109,15 +115,15 @@ public struct NaturalSpeechWorkspaceView: View {
                         }
 
                         GroupBox("标准写法 vs 自然口语") {
-                            VStack(alignment: .leading, spacing: 10) {
+                            VStack(alignment: .leading, spacing: 12) {
                                 HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(item.standardWrittenSentence).font(.title3.bold())
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(item.standardWrittenSentence).font(.system(size: 22, weight: .bold, design: .rounded))
                                             .speakable(item.standardWrittenSentence, vm: vm)
                                         if let linked = item.linkedVisualSentence, !linked.isEmpty {
-                                            Text("连读标注：\(linked)").font(.callout).foregroundStyle(.indigo)
+                                            Text("连读标注：\(linked)").font(.system(size: 17, weight: .medium)).foregroundStyle(Color.indigo)
                                         }
-                                        Text(item.zhMeaning).font(.callout).foregroundStyle(.secondary)
+                                        Text(item.zhMeaning).font(.system(size: 16.5)).foregroundStyle(.secondary)
                                     }
                                     Spacer()
                                     Button("常速自然") { vm.speak(item.standardWrittenSentence, slowOverride: false) }
@@ -129,23 +135,23 @@ public struct NaturalSpeechWorkspaceView: View {
                                 if let ipa = item.ipaComparison {
                                     Divider()
                                     HStack(spacing: 24) {
-                                        Text("慢读音标：\(ipa.careful)").font(.caption).foregroundStyle(.secondary)
-                                        Text("自然音标：\(ipa.natural)").font(.caption.weight(.semibold)).foregroundStyle(.indigo)
+                                        Text("慢读音标：\(ipa.careful)").font(.system(size: 15)).foregroundStyle(.secondary)
+                                        Text("自然音标：\(ipa.natural)").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.indigo)
                                     }
                                 }
 
                                 if let tokens = item.tokens, !tokens.isEmpty {
                                     HStack(spacing: 8) {
                                         ForEach(Array(tokens.enumerated()), id: \.offset) { _, tok in
-                                            VStack(spacing: 2) {
+                                            VStack(spacing: 3) {
                                                 Text(tok.text)
-                                                    .font(.callout.bold())
-                                                    .padding(.horizontal, 10)
-                                                    .padding(.vertical, 4)
+                                                    .font(.system(size: 16.5, weight: .bold))
+                                                    .padding(.horizontal, 12)
+                                                    .padding(.vertical, 5)
                                                     .background(tok.role == "focus" ? Color.indigo.opacity(0.22) : Color.secondary.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
                                                     .speakable(tok.text, vm: vm)
                                                 if let note = tok.note, !note.isEmpty {
-                                                    Text(note).font(.caption2).foregroundStyle(.secondary)
+                                                    Text(note).font(.system(size: 13.5)).foregroundStyle(.secondary)
                                                 }
                                             }
                                         }
@@ -153,52 +159,52 @@ public struct NaturalSpeechWorkspaceView: View {
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(6)
+                            .padding(8)
                         }
 
                         GroupBox("为什么难听懂 & 使用提示") {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(item.beginnerExplanation).font(.body)
-                                Text("听力难点：\(item.whyHardZh)").font(.callout).foregroundStyle(.orange)
+                            VStack(alignment: .leading, spacing: 9) {
+                                Text(item.beginnerExplanation).font(.system(size: 17))
+                                Text("听力难点：\(item.whyHardZh)").font(.system(size: 16)).foregroundStyle(Color.orange)
                                 if let limits = item.usageLimits {
                                     Divider()
-                                    Text("常见场景：\(limits.commonCase)").font(.caption).foregroundStyle(.secondary)
-                                    Text("语境限制：\(limits.contextConstraint)").font(.caption).foregroundStyle(.secondary)
+                                    Text("常见场景：\(limits.commonCase)").font(.system(size: 15)).foregroundStyle(.secondary)
+                                    Text("语境限制：\(limits.contextConstraint)").font(.system(size: 15)).foregroundStyle(.secondary)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(6)
+                            .padding(8)
                         }
 
                         if let sw = item.strongVsWeakDetail {
                             GroupBox("强读 vs 弱读对比（\(sw.word)）") {
                                 VStack(alignment: .leading, spacing: 6) {
-                                    Text("弱读 \(sw.weakIpa)：\(sw.whenWeakZh)").font(.callout)
-                                    Text("强读 \(sw.strongIpa)：\(sw.whenStrongZh)").font(.callout).foregroundStyle(.secondary)
+                                    Text("弱读 \(sw.weakIpa)：\(sw.whenWeakZh)").font(.system(size: 16.5))
+                                    Text("强读 \(sw.strongIpa)：\(sw.whenStrongZh)").font(.system(size: 16.5)).foregroundStyle(.secondary)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(6)
+                                .padding(8)
                             }
                         }
 
                         if let dis = item.disambiguationNote {
                             GroupBox("容易混淆：\(dis.titleZh)") {
                                 VStack(alignment: .leading, spacing: 6) {
-                                    Text(dis.detailZh).font(.callout)
+                                    Text(dis.detailZh).font(.system(size: 16.5))
                                     ForEach(Array((dis.extraExamples ?? []).enumerated()), id: \.offset) { _, ex in
-                                        Text("• \(ex.en) — \(ex.zh)（\(ex.note)）").font(.caption).foregroundStyle(.secondary)
+                                        Text("• \(ex.en) — \(ex.zh)（\(ex.note)）").font(.system(size: 15.5)).foregroundStyle(.secondary)
                                             .speakable(ex.en, vm: vm)
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(6)
+                                .padding(8)
                             }
                         }
 
                         if let quiz = item.listeningRestoreQuiz {
                             GroupBox("听力还原小测") {
                                 VStack(alignment: .leading, spacing: 10) {
-                                    Text(quiz.promptZh).font(.headline)
+                                    Text(quiz.promptZh).font(.system(size: 18, weight: .semibold))
                                     ForEach(Array(quiz.options.enumerated()), id: \.offset) { idx, opt in
                                         let isPicked = pickedQuizIdx == idx
                                         let isRight = idx == quiz.answerIndex
@@ -210,17 +216,16 @@ public struct NaturalSpeechWorkspaceView: View {
                                                 Task { await vm.markNaturalSpeechMastered(item.id) }
                                             }
                                         }
-                                        .buttonStyle(.borderedProminent)
-                                        .tint(pickedQuizIdx == nil ? .secondary.opacity(0.32) : (isRight ? .green : (isPicked ? .red : .secondary.opacity(0.2))))
+                                        .buttonStyle(TactilePillButtonStyle(tint: pickedQuizIdx == nil ? .secondary : (isRight ? .green : (isPicked ? .red : .secondary)), prominent: pickedQuizIdx != nil && (isRight || isPicked)))
                                     }
                                     if let p = pickedQuizIdx {
                                         Text((p == quiz.answerIndex ? "✓ 回答正确！" : "提示：") + quiz.explanationZh)
-                                            .font(.callout.weight(.semibold))
-                                            .foregroundStyle(p == quiz.answerIndex ? .green : .orange)
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundStyle(p == quiz.answerIndex ? Color.green : Color.orange)
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(6)
+                                .padding(8)
                             }
                         }
                     }
