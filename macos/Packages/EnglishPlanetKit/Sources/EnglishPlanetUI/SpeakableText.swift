@@ -31,6 +31,9 @@ private struct SpeakableTapModifier: ViewModifier {
             .animation(.spring(response: 0.14, dampingFraction: 0.7), value: isPressed)
             .help("点击直接朗读英文")
             .onHover { hovering in
+                if hovering && !isHovered {
+                    MacSoundFeedback.hover()
+                }
                 isHovered = hovering
             }
             .handCursor()
@@ -38,6 +41,7 @@ private struct SpeakableTapModifier: ViewModifier {
                 let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !clean.isEmpty else { return }
                 isPressed = true
+                MacSoundFeedback.click()
                 vm.speak(clean, slowOverride: slow ? true : nil)
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(120))

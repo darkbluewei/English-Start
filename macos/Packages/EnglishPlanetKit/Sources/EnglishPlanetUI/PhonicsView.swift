@@ -78,6 +78,8 @@ public struct PhonicsWorkspaceView: View {
                         .padding(8)
                     }
 
+                    PhonicsBlendBridgeCard(vm: vm, rule: rule)
+
                     Text("拆音例词（点击任意音块或喇叭听发音）")
                         .font(.system(size: 19, weight: .bold, design: .rounded))
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 235), spacing: 14)], spacing: 14) {

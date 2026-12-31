@@ -290,6 +290,11 @@ public struct AlphabetWorkspaceView: View {
 
     private var exploreSection: some View {
         VStack(alignment: .leading, spacing: 18) {
+            AlphabetSoundMapCard(vm: vm, selectedLetter: current?.letter ?? "A") { letter in
+                selectedLetter = letter
+                coveragePercent = 0
+            }
+
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 48), spacing: 8)], spacing: 8) {
                 ForEach(letters) { item in
                     let isSelected = item.letter == (current?.letter ?? "")

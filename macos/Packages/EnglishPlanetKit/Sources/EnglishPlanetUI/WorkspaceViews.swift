@@ -2632,8 +2632,7 @@ public struct DetailInspectorView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
             Button("慢速 0.65x") { vm.speak(word.word, slowOverride: true) }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .buttonStyle(TactilePillButtonStyle(tint: .blue))
         }
 
         if !word.example.isEmpty {
@@ -2782,8 +2781,7 @@ public struct DetailInspectorView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
             Button("慢速 0.65x") { vm.speak(phrase.en, slowOverride: true) }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .buttonStyle(TactilePillButtonStyle(tint: .blue))
         }
 
         if phrase.formalVersion != nil || phrase.neutralVersion != nil || phrase.casualVersion != nil {

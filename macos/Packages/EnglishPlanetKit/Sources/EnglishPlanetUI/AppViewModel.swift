@@ -64,6 +64,7 @@ public final class AppViewModel {
     ) {
         self.store = store
         self.apiClient = ExpressAPIClient(baseURL: apiBaseURL)
+        MacSoundFeedback.active = self.sfx
     }
 
     public var customOnlyGames: Bool = false

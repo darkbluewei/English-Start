@@ -195,35 +195,60 @@ private struct SidebarNavRow: View {
     let isSelected: Bool
     @State private var isHovered: Bool = false
 
+    private var sectionTint: Color {
+        switch section {
+        case .home, .review, .search: return .blue
+        case .alphabet, .phonics: return .purple
+        case .vocab, .phrases: return .teal
+        case .grammar: return .cyan
+        case .speaking: return .orange
+        case .naturalSpeech, .speeches: return .indigo
+        case .slang, .games: return .pink
+        case .progress: return .green
+        }
+    }
+
     var body: some View {
         NavigationLink(value: section) {
-            HStack {
-                Label(section.title, systemImage: section.systemImage)
-                    .font(.system(size: 16, weight: isSelected ? .semibold : .medium, design: .rounded))
+            HStack(spacing: 8) {
+                Label {
+                    Text(section.title)
+                        .font(.system(size: 16, weight: isSelected ? .semibold : .medium, design: .rounded))
+                } icon: {
+                    Image(systemName: section.systemImage)
+                        .foregroundStyle(isSelected ? Color.white : sectionTint)
+                }
                 Spacer()
                 if let badge, badge > 0 {
                     Text("\(badge)")
                         .font(.system(size: 13, weight: .semibold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(isSelected ? Color.white : sectionTint)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
                         .background(
                             Capsule()
-                                .fill(Color.primary.opacity(isHovered ? 0.14 : 0.08))
+                                .fill(isSelected ? Color.white.opacity(0.24) : sectionTint.opacity(isHovered ? 0.22 : 0.13))
                         )
                 }
             }
-            .padding(.vertical, 3)
-            .padding(.horizontal, 4)
+            .padding(.vertical, 4)
+            .padding(.horizontal, 6)
             .offset(x: isHovered && !isSelected ? 2 : 0)
             .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(isHovered && !isSelected ? Color.accentColor.opacity(0.10) : Color.clear)
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(isSelected ? Color.clear : (isHovered ? sectionTint.opacity(0.14) : sectionTint.opacity(0.05)))
             )
             .contentShape(Rectangle())
             .animation(.spring(response: 0.2, dampingFraction: 0.8), value: isHovered)
             .onHover { hovering in
+                if hovering && !isHovered {
+                    MacSoundFeedback.hover()
+                }
                 isHovered = hovering
             }
+            .simultaneousGesture(TapGesture().onEnded {
+                MacSoundFeedback.click()
+            })
             .handCursor()
         }
     }

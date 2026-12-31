@@ -47,40 +47,43 @@ public struct NaturalSpeechWorkspaceView: View {
                 .background(.bar)
                 Divider()
 
-                List(filtered, selection: Binding<String?>(
-                    get: { active?.id },
-                    set: { next in
-                        if let next {
-                            selectedID = next
-                            pickedQuizIdx = nil
+                ScrollView {
+                    LazyVStack(spacing: 7) {
+                        ForEach(filtered) { item in
+                            let isSelected = active?.id == item.id
+                            Button {
+                                MacSoundFeedback.click()
+                                selectedID = item.id
+                                pickedQuizIdx = nil
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(item.titleZh)
+                                            .font(.system(size: 16.5, weight: .semibold, design: .rounded))
+                                            .foregroundStyle(isSelected ? Color.white : Color.primary)
+                                            .lineLimit(1)
+                                        Text("\(item.submoduleLabel) · \(item.phenomenonTag)")
+                                            .font(.system(size: 13.5))
+                                            .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
+                                            .lineLimit(1)
+                                    }
+                                    Spacer()
+                                    if vm.profile.masteredNaturalSpeech.contains(item.id) {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundStyle(isSelected ? Color.white : Color.green)
+                                    }
+                                }
+                                .interactiveListRow(isSelected: isSelected, tint: .indigo)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
-                )) { item in
-                    let isSelected = active?.id == item.id
-                    HStack {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(item.titleZh)
-                                .font(.system(size: 16.5, weight: .semibold, design: .rounded))
-                                .foregroundStyle(isSelected ? Color.white : Color.primary)
-                            Text("\(item.submoduleLabel) · \(item.phenomenonTag)")
-                                .font(.system(size: 14))
-                                .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
-                                .lineLimit(1)
-                        }
-                        Spacer()
-                        if vm.profile.masteredNaturalSpeech.contains(item.id) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(isSelected ? Color.white : Color.green)
-                        }
-                    }
-                    .interactiveListRow(isSelected: isSelected, tint: .indigo)
-                    .tag(Optional(item.id))
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 12)
                 }
-                .listStyle(.plain)
             }
-            .frame(width: 295)
+            .frame(width: 298)
+            .background(Color.indigo.opacity(0.035))
 
             Divider()
 
@@ -113,6 +116,8 @@ public struct NaturalSpeechWorkspaceView: View {
                                 .buttonStyle(TactilePillButtonStyle(tint: .indigo, prominent: true))
                             }
                         }
+
+                        NaturalSpeechVisualCard(vm: vm, item: item)
 
                         GroupBox("标准写法 vs 自然口语") {
                             VStack(alignment: .leading, spacing: 12) {

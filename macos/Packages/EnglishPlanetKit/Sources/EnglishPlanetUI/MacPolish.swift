@@ -1,5 +1,19 @@
 import AppKit
+import AudioSpeechKit
 import SwiftUI
+
+@MainActor
+public enum MacSoundFeedback {
+    public static weak var active: SoundEffectsEngine?
+
+    public static func hover() {
+        active?.play(.hover)
+    }
+
+    public static func click() {
+        active?.play(.tap)
+    }
+}
 
 // MARK: - Leak-Safe macOS Pointing Hand Cursor
 
@@ -45,30 +59,48 @@ private struct InteractiveListRowModifier: ViewModifier {
     @State private var isHovered: Bool = false
 
     func body(content: Content) -> some View {
-        let fillColor: Color = isSelected
-            ? tint
-            : (isHovered ? tint.opacity(0.12) : Color.clear)
-        let strokeColor: Color = isHovered && !isSelected
-            ? tint.opacity(0.30)
-            : Color.clear
+        let baseFill: Color = isHovered ? tint.opacity(0.155) : tint.opacity(0.068)
+        let strokeColor: Color = isSelected
+            ? Color.white.opacity(0.28)
+            : (isHovered ? tint.opacity(0.42) : tint.opacity(0.14))
 
         content
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(fillColor)
+                Group {
+                    if isSelected {
+                        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                            .fill(
+                                LinearGradient(
+                                    colors: [tint, tint.opacity(0.84)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                    } else {
+                        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                            .fill(baseFill)
+                    }
+                }
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(strokeColor, lineWidth: 1)
+                    .strokeBorder(strokeColor, lineWidth: isSelected ? 1.1 : 1)
                     .allowsHitTesting(false)
             )
-            .offset(x: isHovered && !isSelected ? 2 : 0)
-            .contentShape(Rectangle())
+            .shadow(
+                color: isSelected ? tint.opacity(0.28) : Color.clear,
+                radius: 8, x: 0, y: 3
+            )
+            .offset(x: isHovered && !isSelected ? 3 : 0)
+            .contentShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .animation(.spring(response: 0.2, dampingFraction: 0.8), value: isHovered)
             .onHover { hovering in
+                if hovering && !isHovered {
+                    MacSoundFeedback.hover()
+                }
                 isHovered = hovering
             }
             .handCursor()
@@ -76,9 +108,66 @@ private struct InteractiveListRowModifier: ViewModifier {
 }
 
 public extension View {
-    /// Gives secondary menu and list rows responsive macOS hover tint, gentle shift, and pointing-hand cursor.
-    func interactiveListRow(isSelected: Bool, tint: Color = .accentColor, cornerRadius: CGFloat = 10) -> some View {
+    /// Gives secondary menu and list rows harmonious tinted saturation, responsive macOS hover lift, hover tick, and pointing-hand cursor.
+    func interactiveListRow(isSelected: Bool, tint: Color = .accentColor, cornerRadius: CGFloat = 12) -> some View {
         modifier(InteractiveListRowModifier(isSelected: isSelected, tint: tint, cornerRadius: cornerRadius))
+    }
+}
+
+/// Translucent frosted word/chip button that replaces stark opaque white macOS `.bordered` controls over glass backdrops.
+public struct FrostedChipButtonStyle: ButtonStyle {
+    var tint: Color = .orange
+    var cornerRadius: CGFloat = 12
+
+    public init(tint: Color = .orange, cornerRadius: CGFloat = 12) {
+        self.tint = tint
+        self.cornerRadius = cornerRadius
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        FrostedChipButtonBody(configuration: configuration, tint: tint, cornerRadius: cornerRadius)
+    }
+}
+
+private struct FrostedChipButtonBody: View {
+    let configuration: ButtonStyleConfiguration
+    let tint: Color
+    let cornerRadius: CGFloat
+    @State private var isHovered: Bool = false
+
+    var body: some View {
+        configuration.label
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(
+                ZStack {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(.ultraThinMaterial)
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(tint.opacity(isHovered ? 0.16 : 0.085))
+                }
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(tint.opacity(isHovered ? 0.45 : 0.20), lineWidth: isHovered ? 1.3 : 1)
+                    .allowsHitTesting(false)
+            )
+            .shadow(color: isHovered ? tint.opacity(0.16) : Color.black.opacity(0.03), radius: isHovered ? 8 : 3, y: 2)
+            .scaleEffect(configuration.isPressed ? 0.96 : (isHovered ? 1.02 : 1.0))
+            .animation(.spring(response: 0.2, dampingFraction: 0.72), value: isHovered)
+            .animation(.spring(response: 0.12, dampingFraction: 0.75), value: configuration.isPressed)
+            .onHover { hovering in
+                if hovering && !isHovered {
+                    MacSoundFeedback.hover()
+                }
+                isHovered = hovering
+            }
+            .onChange(of: configuration.isPressed) { _, pressed in
+                if pressed {
+                    MacSoundFeedback.click()
+                }
+            }
+            .handCursor()
     }
 }
 
@@ -111,6 +200,9 @@ private struct HoverCardModifier: ViewModifier {
             )
             .animation(.spring(response: 0.28, dampingFraction: 0.72), value: isHovered)
             .onHover { hovering in
+                if hovering && !isHovered {
+                    MacSoundFeedback.hover()
+                }
                 isHovered = hovering
             }
             .handCursor()
@@ -225,7 +317,15 @@ private struct TactilePillButtonBody: View {
             .animation(.spring(response: 0.22, dampingFraction: 0.68), value: isHovered)
             .animation(.spring(response: 0.14, dampingFraction: 0.75), value: configuration.isPressed)
             .onHover { hovering in
+                if hovering && !isHovered {
+                    MacSoundFeedback.hover()
+                }
                 isHovered = hovering
+            }
+            .onChange(of: configuration.isPressed) { _, pressed in
+                if pressed {
+                    MacSoundFeedback.click()
+                }
             }
             .handCursor()
     }
@@ -247,6 +347,7 @@ public struct MacSegmentedTabBar<T: Hashable & CaseIterable & RawRepresentable>:
                     let isSelected = selection.wrappedValue == item
                     let isHovered = hoveredItem == item
                     Button {
+                        MacSoundFeedback.click()
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.78)) {
                             selection.wrappedValue = item
                         }
@@ -271,6 +372,9 @@ public struct MacSegmentedTabBar<T: Hashable & CaseIterable & RawRepresentable>:
                     }
                     .buttonStyle(.plain)
                     .onHover { hovering in
+                        if hovering && hoveredItem != item {
+                            MacSoundFeedback.hover()
+                        }
                         hoveredItem = hovering ? item : (hoveredItem == item ? nil : hoveredItem)
                     }
                     .handCursor()

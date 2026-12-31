@@ -50,40 +50,44 @@ public struct SlangLabWorkspaceView: View {
                 .background(.bar)
                 Divider()
 
-                List(filtered, selection: Binding<String?>(
-                    get: { active?.id },
-                    set: { next in
-                        if let next {
-                            selectedID = next
-                            pickedQuizIdx = nil
+                ScrollView {
+                    LazyVStack(spacing: 7) {
+                        ForEach(filtered) { item in
+                            let isSelected = active?.id == item.id
+                            let rowTint = item.category == "粗俗避坑" ? Color.red : (item.category == "市井口语" ? Color.orange : Color.purple)
+                            Button {
+                                MacSoundFeedback.click()
+                                selectedID = item.id
+                                pickedQuizIdx = nil
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(item.expression)
+                                            .font(.system(size: 16.5, weight: .semibold, design: .rounded))
+                                            .foregroundStyle(isSelected ? Color.white : Color.primary)
+                                            .lineLimit(1)
+                                        Text("\(item.category) · \(item.meaningZh)")
+                                            .font(.system(size: 13.5))
+                                            .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
+                                            .lineLimit(1)
+                                    }
+                                    Spacer()
+                                    if vm.profile.masteredSlang.contains(item.id) {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundStyle(isSelected ? Color.white : Color.green)
+                                    }
+                                }
+                                .interactiveListRow(isSelected: isSelected, tint: rowTint)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
-                )) { item in
-                    let isSelected = active?.id == item.id
-                    HStack {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(item.expression)
-                                .font(.system(size: 16.5, weight: .semibold, design: .rounded))
-                                .foregroundStyle(isSelected ? Color.white : Color.primary)
-                            Text("\(item.category) · \(item.meaningZh)")
-                                .font(.system(size: 14))
-                                .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
-                                .lineLimit(1)
-                        }
-                        Spacer()
-                        if vm.profile.masteredSlang.contains(item.id) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(isSelected ? Color.white : Color.green)
-                        }
-                    }
-                    .interactiveListRow(isSelected: isSelected, tint: .purple)
-                    .tag(Optional(item.id))
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 12)
                 }
-                .listStyle(.plain)
             }
-            .frame(width: 295)
+            .frame(width: 298)
+            .background(Color.purple.opacity(0.035))
 
             Divider()
 
@@ -115,6 +119,8 @@ public struct SlangLabWorkspaceView: View {
                             }
                             .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                         }
+
+                        SlangRegisterSpectrumCard(vm: vm, item: item)
 
                         GroupBox("字面 vs 真实含义") {
                             VStack(alignment: .leading, spacing: 9) {

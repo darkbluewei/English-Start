@@ -169,9 +169,7 @@ struct ListeningMazeGameView: View {
                             feedback = "方向偏了，再听一遍指令试试"
                         }
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-                    .handCursor()
+                    .buttonStyle(FrostedChipButtonStyle(tint: .teal, cornerRadius: 12))
                 }
             }
             if let fb = feedback { Text(fb).font(.system(size: 16.5, weight: .medium)).foregroundStyle(.blue) }
@@ -336,8 +334,7 @@ struct SituationQuestGameView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(6)
                 }
-                .buttonStyle(.bordered)
-                .handCursor()
+                .buttonStyle(FrostedChipButtonStyle(tint: .orange, cornerRadius: 12))
             }
             if let fb = feedback { Text(fb).font(.system(size: 16.5, weight: .medium)).foregroundStyle(.blue) }
         }
@@ -402,9 +399,7 @@ struct DailyChallengeGameView: View {
                             index += 1
                         }
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-                    .handCursor()
+                    .buttonStyle(FrostedChipButtonStyle(tint: .blue, cornerRadius: 12))
                 }
             }
             .frame(maxWidth: 580)
@@ -561,9 +556,7 @@ struct AudioCatchGameView: View {
                         }
                     }
                     .font(.system(size: 17, weight: .semibold, design: .rounded))
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-                    .handCursor()
+                    .buttonStyle(FrostedChipButtonStyle(tint: .purple, cornerRadius: 12))
                 }
             }
             .frame(maxWidth: 480)

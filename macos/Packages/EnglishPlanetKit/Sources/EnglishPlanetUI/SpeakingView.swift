@@ -27,43 +27,46 @@ public struct SpeakingWorkspaceView: View {
 
     public var body: some View {
         HStack(spacing: 0) {
-            List(scenarios, selection: Binding<String?>(
-                get: { active?.id },
-                set: { next in
-                    if let next {
-                        selectedScenarioID = next
-                        turnIndex = 0
-                        pickedTurnOptionID = nil
-                        selectedReplacerID = ""
-                        vm.recognizer.resetResult()
+            ScrollView {
+                LazyVStack(spacing: 7) {
+                    ForEach(scenarios) { item in
+                        let isSelected = active?.id == item.id
+                        Button {
+                            MacSoundFeedback.click()
+                            selectedScenarioID = item.id
+                            turnIndex = 0
+                            pickedTurnOptionID = nil
+                            selectedReplacerID = ""
+                            vm.recognizer.resetResult()
+                        } label: {
+                            HStack(spacing: 10) {
+                                Text(item.emoji).font(.system(size: 24))
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(item.title)
+                                        .font(.system(size: 16.5, weight: .semibold, design: .rounded))
+                                        .foregroundStyle(isSelected ? Color.white : Color.primary)
+                                        .lineLimit(1)
+                                    Text(item.description)
+                                        .font(.system(size: 13.5))
+                                        .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
+                                        .lineLimit(1)
+                                }
+                                Spacer()
+                                if vm.profile.completedScenarios.contains(item.id) {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundStyle(isSelected ? Color.white : Color.green)
+                                }
+                            }
+                            .interactiveListRow(isSelected: isSelected, tint: .orange)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
-            )) { item in
-                let isSelected = active?.id == item.id
-                HStack(spacing: 10) {
-                    Text(item.emoji).font(.system(size: 24))
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(item.title)
-                            .font(.system(size: 16.5, weight: .semibold, design: .rounded))
-                            .foregroundStyle(isSelected ? Color.white : Color.primary)
-                        Text(item.description)
-                            .font(.system(size: 14))
-                            .foregroundStyle(isSelected ? Color.white.opacity(0.88) : Color.secondary)
-                            .lineLimit(1)
-                    }
-                    Spacer()
-                    if vm.profile.completedScenarios.contains(item.id) {
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(isSelected ? Color.white : Color.green)
-                    }
-                }
-                .interactiveListRow(isSelected: isSelected, tint: .orange)
-                .tag(Optional(item.id))
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 12)
             }
-            .listStyle(.plain)
-            .frame(width: 280)
+            .frame(width: 288)
+            .background(Color.orange.opacity(0.035))
 
             Divider()
 
@@ -189,26 +192,32 @@ public struct SpeakingWorkspaceView: View {
 
     private func dialogueSection(_ scenario: ScenarioItem) -> some View {
         VStack(alignment: .leading, spacing: 14) {
+            SpeakingFlowDiagramCard(vm: vm, scenario: scenario)
+
             GroupBox("核心词汇与短语（点击朗读）") {
-                VStack(alignment: .leading, spacing: 8) {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 8)], spacing: 8) {
+                VStack(alignment: .leading, spacing: 10) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 10)], spacing: 10) {
                         ForEach(scenario.coreWords) { w in
                             Button {
                                 vm.speak(w.word)
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(w.word).font(.system(size: 16.5, weight: .bold))
-                                        Text("\(w.ipa) · \(w.meaning)").font(.system(size: 14)).foregroundStyle(.secondary)
+                                        Text(w.word)
+                                            .font(.system(size: 16.5, weight: .bold, design: .rounded))
+                                            .foregroundStyle(Color.primary)
+                                        Text("\(w.ipa) · \(w.meaning)")
+                                            .font(.system(size: 13.5))
+                                            .foregroundStyle(Color.secondary)
                                     }
                                     Spacer()
-                                    Image(systemName: "speaker.wave.1")
+                                    Image(systemName: "speaker.wave.2.fill")
                                         .font(.system(size: 14))
+                                        .foregroundStyle(Color.orange)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             }
-                            .buttonStyle(.bordered)
-                            .handCursor()
+                            .buttonStyle(FrostedChipButtonStyle(tint: .orange, cornerRadius: 12))
                         }
                     }
                     if !scenario.corePhrases.isEmpty {
