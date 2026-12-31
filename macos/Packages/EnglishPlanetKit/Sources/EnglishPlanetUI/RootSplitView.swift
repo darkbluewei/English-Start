@@ -40,6 +40,7 @@ public struct RootSplitView: View {
 
                 Section("听说实战与精读") {
                     sidebarRow(.speaking)
+                    sidebarRow(.fluencyLab)
                     sidebarRow(.naturalSpeech)
                     sidebarRow(.speeches)
                     sidebarRow(.slang)
@@ -69,6 +70,8 @@ public struct RootSplitView: View {
                     GrammarWorkspaceView(vm: vm)
                 case .speaking:
                     SpeakingWorkspaceView(vm: vm)
+                case .fluencyLab:
+                    FluencyLabWorkspaceView(vm: vm)
                 case .naturalSpeech:
                     NaturalSpeechWorkspaceView(vm: vm)
                 case .speeches:
@@ -209,6 +212,7 @@ private struct SidebarNavRow: View {
         case .vocab, .phrases: return .teal
         case .grammar: return .cyan
         case .speaking: return .orange
+        case .fluencyLab: return .teal
         case .naturalSpeech, .speeches: return .indigo
         case .slang, .games: return .pink
         case .progress: return .green

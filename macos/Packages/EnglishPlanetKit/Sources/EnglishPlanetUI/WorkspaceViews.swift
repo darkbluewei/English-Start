@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 public struct HomeOverviewView: View {
     @Bindable var vm: AppViewModel
     @State private var tipOffset: Int = 0
+    @State private var useFull30MinPlan: Bool = true
 
     private var pitfallPhrases: [PhraseItem] {
         let candidates = vm.allPhrases.filter {
@@ -45,44 +46,106 @@ public struct HomeOverviewView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 14) {
-                    Label("今日 10 分钟外教通关计划（按顺序点完即可收工）", systemImage: "sparkles")
+                    HStack {
+                        Label(
+                            useFull30MinPlan ? "今日 30 分钟研究版闭环（二语习得黄金配比）" : "今日 10 分钟轻享版（按顺序点完即可收工）",
+                            systemImage: "sparkles"
+                        )
                         .font(.system(size: 18, weight: .bold, design: .rounded))
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
-                        DailyPlanStepCard(
-                            step: "第 1 步 · 3 分钟",
-                            title: "科学复习清零",
-                            subtitle: vm.dueReviewItems.isEmpty ? "今日无积压卡片，热身 8 词即可" : "先消化 \(vm.dueReviewItems.count) 条到期卡片，支持 3D 翻卡与盲听",
-                            systemImage: "arrow.clockwise.heart.fill",
-                            tint: .green
-                        ) {
-                            vm.selectedSection = .review
+                        Spacer()
+                        HStack(spacing: 6) {
+                            Button("10 分钟轻享") {
+                                withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
+                                    useFull30MinPlan = false
+                                }
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: !useFull30MinPlan ? .blue : Color.secondary, prominent: !useFull30MinPlan))
+                            Button("30 分钟研究版") {
+                                withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
+                                    useFull30MinPlan = true
+                                }
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: useFull30MinPlan ? .teal : Color.secondary, prominent: useFull30MinPlan))
                         }
-                        DailyPlanStepCard(
-                            step: "第 2 步 · 2 分钟",
-                            title: "自然口语解码",
-                            subtitle: "练 1 组缩约/连读（已掌握 \(vm.profile.masteredNaturalSpeech.count)/\(vm.bundle?.naturalSpeech.count ?? 48)）",
-                            systemImage: "ear.and.waveform",
-                            tint: .blue
-                        ) {
-                            vm.selectedSection = .naturalSpeech
+                    }
+
+                    if useFull30MinPlan {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
+                            DailyPlanStepCard(
+                                step: "第 1 步 · 10 分钟",
+                                title: "可理解输入 + 影子跟读",
+                                subtitle: "听连读/演讲材料并延迟半拍跟读（已掌 \(vm.profile.masteredNaturalSpeech.count)/\(vm.bundle?.naturalSpeech.count ?? 48)）",
+                                systemImage: "ear.and.waveform",
+                                tint: .indigo
+                            ) {
+                                vm.selectedSection = .naturalSpeech
+                            }
+                            DailyPlanStepCard(
+                                step: "第 2 步 · 10 分钟",
+                                title: "互动输出 + 自纠对话",
+                                subtitle: "选 1 个场景跟读演练，或复制 AI 外教提示词实战（已通 \(vm.profile.completedScenarios.count)/\(vm.bundle?.scenarios.count ?? 34)）",
+                                systemImage: "mic.fill",
+                                tint: .orange
+                            ) {
+                                vm.selectedSection = .speaking
+                            }
+                            DailyPlanStepCard(
+                                step: "第 3 步 · 5 分钟",
+                                title: "4/3/2 流利度独白",
+                                subtitle: "同话题压缩时间连讲 3 遍，提速减少卡壳",
+                                systemImage: "timer.circle.fill",
+                                tint: .teal
+                            ) {
+                                vm.selectedSection = .fluencyLab
+                            }
+                            DailyPlanStepCard(
+                                step: "第 4 步 · 5 分钟",
+                                title: "看中说英 · 开口回忆",
+                                subtitle: vm.dueReviewItems.isEmpty ? "今日无积压，用「看中说英」大声输出 8 条语块" : "把 \(vm.dueReviewItems.count) 条到期语块大声说出来再翻卡！",
+                                systemImage: "arrow.clockwise.heart.fill",
+                                tint: .green
+                            ) {
+                                vm.selectedSection = .review
+                            }
                         }
-                        DailyPlanStepCard(
-                            step: "第 3 步 · 3 分钟",
-                            title: "情景对话实战",
-                            subtitle: "选 1 个场景点「影子跟读」开口（已通 \(vm.profile.completedScenarios.count)/\(vm.bundle?.scenarios.count ?? 34)）",
-                            systemImage: "mic.fill",
-                            tint: .orange
-                        ) {
-                            vm.selectedSection = .speaking
-                        }
-                        DailyPlanStepCard(
-                            step: "第 4 步 · 2 分钟",
-                            title: "俚语与中式避坑",
-                            subtitle: "刷 1 条老外真说法，避免生硬直译（已掌握 \(vm.profile.masteredSlang.count)/\(vm.bundle?.slang.count ?? 56)）",
-                            systemImage: "exclamationmark.bubble.fill",
-                            tint: .purple
-                        ) {
-                            vm.selectedSection = .slang
+                    } else {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 16)], spacing: 16) {
+                            DailyPlanStepCard(
+                                step: "第 1 步 · 3 分钟",
+                                title: "科学复习清零",
+                                subtitle: vm.dueReviewItems.isEmpty ? "今日无积压卡片，热身 8 词即可" : "先消化 \(vm.dueReviewItems.count) 条到期卡片，支持 3D 翻卡与盲听",
+                                systemImage: "arrow.clockwise.heart.fill",
+                                tint: .green
+                            ) {
+                                vm.selectedSection = .review
+                            }
+                            DailyPlanStepCard(
+                                step: "第 2 步 · 2 分钟",
+                                title: "自然口语解码",
+                                subtitle: "练 1 组缩约/连读（已掌握 \(vm.profile.masteredNaturalSpeech.count)/\(vm.bundle?.naturalSpeech.count ?? 48)）",
+                                systemImage: "ear.and.waveform",
+                                tint: .blue
+                            ) {
+                                vm.selectedSection = .naturalSpeech
+                            }
+                            DailyPlanStepCard(
+                                step: "第 3 步 · 3 分钟",
+                                title: "情景对话实战",
+                                subtitle: "选 1 个场景点「影子跟读」开口（已通 \(vm.profile.completedScenarios.count)/\(vm.bundle?.scenarios.count ?? 34)）",
+                                systemImage: "mic.fill",
+                                tint: .orange
+                            ) {
+                                vm.selectedSection = .speaking
+                            }
+                            DailyPlanStepCard(
+                                step: "第 4 步 · 2 分钟",
+                                title: "俚语与中式避坑",
+                                subtitle: "刷 1 条老外真说法，避免生硬直译（已掌握 \(vm.profile.masteredSlang.count)/\(vm.bundle?.slang.count ?? 56)）",
+                                systemImage: "exclamationmark.bubble.fill",
+                                tint: .purple
+                            ) {
+                                vm.selectedSection = .slang
+                            }
                         }
                     }
                 }
@@ -1223,9 +1286,27 @@ public struct ReviewSessionView: View {
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 36)
                 }
-                Text("先大声试着说出英文，再点卡片翻面核对！")
+                Text("先大声试着说出英文（不要只在脑子里过），再点卡片翻面核对！")
                     .font(.system(size: 15.5, weight: .semibold))
                     .foregroundStyle(Color.orange)
+
+                let isRec = vm.recognizer.isRecording && vm.recognizer.activeTargetID == "rev-\(current.id)"
+                Button {
+                    vm.recognizer.toggleRecording(
+                        targetID: "rev-\(current.id)",
+                        expectedText: current.title,
+                        accent: vm.profile.voiceAccent
+                    )
+                } label: {
+                    Label(isRec ? "停止并核对发音" : "开口试说（离线识别）", systemImage: isRec ? "stop.circle.fill" : "mic.fill")
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: isRec ? .red : .orange, prominent: true))
+
+                if vm.recognizer.activeTargetID == "rev-\(current.id)", let score = vm.recognizer.lastScore {
+                    Text("识别得分：\(score.scorePercent) 分 · \(score.ratingLabel)")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(score.scorePercent >= 70 ? Color.green : Color.orange)
+                }
             } else {
                 Button {
                     vm.speak(current.title, slowOverride: false)

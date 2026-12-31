@@ -8,6 +8,7 @@ public enum NavSection: String, CaseIterable, Identifiable, Sendable {
     case phrases
     case grammar
     case speaking
+    case fluencyLab
     case naturalSpeech
     case speeches
     case slang
@@ -27,6 +28,7 @@ public enum NavSection: String, CaseIterable, Identifiable, Sendable {
         case .phrases: return "日常实用口语"
         case .grammar: return "图解语法"
         case .speaking: return "情景对话实战"
+        case .fluencyLab: return "流利度与外教"
         case .naturalSpeech: return "自然口语解码"
         case .speeches: return "名人演讲精读"
         case .slang: return "俚语与避坑"
@@ -46,6 +48,7 @@ public enum NavSection: String, CaseIterable, Identifiable, Sendable {
         case .phrases: return "bubble.left.and.bubble.right.fill"
         case .grammar: return "rectangle.3.group.fill"
         case .speaking: return "mic.fill"
+        case .fluencyLab: return "timer.circle.fill"
         case .naturalSpeech: return "ear.and.waveform"
         case .speeches: return "quote.opening"
         case .slang: return "exclamationmark.bubble.fill"

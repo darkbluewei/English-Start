@@ -10,6 +10,7 @@ public struct GrammarWorkspaceView: View {
     @State private var pickedOption: String?
     @State private var builtTokens: [String] = []
     @State private var solvedCount: Int = 0
+    @State private var revealAnswer: Bool = false
 
     public init(vm: AppViewModel) {
         self.vm = vm
@@ -36,6 +37,7 @@ public struct GrammarWorkspaceView: View {
         pickedOption = nil
         builtTokens = []
         solvedCount = 0
+        revealAnswer = false
     }
 
     private func roleColor(_ role: String) -> Color {
@@ -429,12 +431,17 @@ public struct GrammarWorkspaceView: View {
                                     }
                                     .buttonStyle(TactilePillButtonStyle(tint: .blue))
                                 }
-                                Button("清空") { builtTokens = []; pickedOption = nil }
-                                    .buttonStyle(TactilePillButtonStyle(tint: Color.secondary))
+                                Button("清空") {
+                                    builtTokens = []
+                                    pickedOption = nil
+                                    revealAnswer = false
+                                }
+                                .buttonStyle(TactilePillButtonStyle(tint: Color.secondary))
                                 Button("提交") {
                                     let guess = builtTokens.joined(separator: " ").trimmingCharacters(in: .whitespaces)
                                     pickedOption = guess
                                     if isMatch(guess: guess, exercise: ex) {
+                                        revealAnswer = true
                                         solvedCount += 1
                                         if solvedCount >= exercises.count {
                                             Task { await vm.markGrammarMastered(topic.id) }
@@ -452,28 +459,58 @@ public struct GrammarWorkspaceView: View {
                                         guard pickedOption == nil else { return }
                                         pickedOption = opt
                                         if isRight {
+                                            revealAnswer = true
                                             solvedCount += 1
                                             if solvedCount >= exercises.count {
                                                 Task { await vm.markGrammarMastered(topic.id) }
                                             }
                                         }
                                     }
-                                    .buttonStyle(TactilePillButtonStyle(tint: pickedOption == nil ? Color.secondary : (isRight ? .green : (isPicked ? .red : Color.secondary)), prominent: pickedOption != nil && (isRight || isPicked)))
+                                    .buttonStyle(TactilePillButtonStyle(tint: pickedOption == nil ? Color.secondary : ((isRight && revealAnswer) ? .green : (isPicked ? (isRight ? .green : .orange) : Color.secondary)), prominent: pickedOption != nil && ((isRight && revealAnswer) || isPicked)))
                                 }
                             }
                         }
 
                         if let guess = pickedOption {
                             let ok = isMatch(guess: guess, exercise: ex)
-                            Text(ok ? "✓ 回答正确！\(ex.explanationZh)" : "参考答案：\(ex.answer) · \(ex.explanationZh)")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(ok ? Color.green : Color.orange)
-                            Button("下一题") {
-                                pickedOption = nil
-                                builtTokens = []
-                                exerciseIndex = (exerciseIndex + 1) % exercises.count
+                            if ok {
+                                Text("✓ 自己做对了！记忆最牢固 · \(ex.explanationZh)")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(Color.green)
+                                Button("下一题") {
+                                    pickedOption = nil
+                                    builtTokens = []
+                                    revealAnswer = false
+                                    exerciseIndex = (exerciseIndex + 1) % exercises.count
+                                }
+                                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
+                            } else if !revealAnswer {
+                                Text("先别急着看答案！回看本课「\(topic.title)」的图解与心法，自己试着改正一次。")
+                                    .font(.system(size: 15.5, weight: .semibold))
+                                    .foregroundStyle(Color.orange)
+                                HStack(spacing: 10) {
+                                    Button("我再改一次") {
+                                        pickedOption = nil
+                                        builtTokens = []
+                                    }
+                                    .buttonStyle(TactilePillButtonStyle(tint: .orange, prominent: true))
+                                    Button("揭晓参考答案") {
+                                        revealAnswer = true
+                                    }
+                                    .buttonStyle(TactilePillButtonStyle(tint: Color.secondary))
+                                }
+                            } else {
+                                Text("参考答案：\(ex.answer) · \(ex.explanationZh)")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(Color.orange)
+                                Button("下一题") {
+                                    pickedOption = nil
+                                    builtTokens = []
+                                    revealAnswer = false
+                                    exerciseIndex = (exerciseIndex + 1) % exercises.count
+                                }
+                                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                             }
-                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
