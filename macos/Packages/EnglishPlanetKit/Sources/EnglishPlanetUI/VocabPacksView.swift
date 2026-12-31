@@ -32,7 +32,7 @@ public struct VocabWorkspaceView: View {
 
     private var themeOptions: [String] {
         let base = Array(Set(vm.allVocabWords.map(\.theme))).sorted()
-        return ["全部", "已导入"] + VocabPackMeta.twelvePacks.map(\.title) + base.filter { t in
+        return ["全部", "已收藏", "已导入"] + VocabPackMeta.twelvePacks.map(\.title) + base.filter { t in
             !VocabPackMeta.twelvePacks.contains(where: { $0.title == t })
         }
     }
@@ -40,6 +40,10 @@ public struct VocabWorkspaceView: View {
     private var filteredWords: [VocabItem] {
         let all = vm.allVocabWords
         if selectedTheme == "全部" { return all }
+        if selectedTheme == "已收藏" {
+            let ids = Set(vm.profile.bookmarkedVocab)
+            return all.filter { ids.contains($0.id) }
+        }
         if selectedTheme == "已导入" { return all.filter { $0.isCustomImported == true } }
         if let pack = VocabPackMeta.twelvePacks.first(where: { $0.title == selectedTheme }) {
             let matchSet = Set(pack.matchThemes)
@@ -81,6 +85,25 @@ public struct VocabWorkspaceView: View {
                     }
                     .frame(width: 170)
                     .handCursor()
+                }
+
+                if mode == .list && !filteredWords.isEmpty {
+                    Button {
+                        if vm.isAutoPlaying {
+                            vm.stopAutoPlay()
+                        } else {
+                            let entries = filteredWords.prefix(50).map {
+                                AutoPlayEntry(id: $0.id, en: $0.word, zh: $0.meaning)
+                            }
+                            vm.startAutoPlay(items: Array(entries))
+                        }
+                    } label: {
+                        Label(
+                            vm.isAutoPlaying ? "停止连播" : "磨耳朵连播",
+                            systemImage: vm.isAutoPlaying ? "stop.fill" : "headphones"
+                        )
+                    }
+                    .buttonStyle(TactilePillButtonStyle(tint: vm.isAutoPlaying ? .red : .teal, prominent: vm.isAutoPlaying))
                 }
 
                 Text("\(filteredWords.count) 词")
@@ -144,6 +167,11 @@ public struct VocabWorkspaceView: View {
                 }
             }
         }
+        .onDisappear {
+            if vm.isAutoPlaying {
+                vm.stopAutoPlay()
+            }
+        }
     }
 
     private func syncInspectorToCurrentCard() {
@@ -172,6 +200,8 @@ public struct VocabWorkspaceView: View {
             )) { word in
                 let isSelected = activeWord?.id == word.id
                 let isHovered = hoveredWordID == word.id
+                let isPlaying = vm.isAutoPlaying && vm.autoPlayItemID == word.id
+                let isStarred = vm.profile.bookmarkedVocab.contains(word.id)
                 HStack(spacing: 12) {
                     Text(word.emoji).font(.system(size: 26))
                     VStack(alignment: .leading, spacing: 3) {
@@ -179,6 +209,16 @@ public struct VocabWorkspaceView: View {
                             Text(word.word)
                                 .font(.system(size: 17, weight: .semibold, design: .rounded))
                                 .foregroundStyle(isSelected ? Color.white : Color.primary)
+                            if isPlaying {
+                                Image(systemName: "waveform")
+                                    .font(.system(size: 12.5, weight: .bold))
+                                    .foregroundStyle(isSelected ? Color.white : Color.teal)
+                            }
+                            if isStarred {
+                                Image(systemName: "star.fill")
+                                    .font(.system(size: 11.5))
+                                    .foregroundStyle(isSelected ? Color.yellow : Color.orange)
+                            }
                             Text(word.ipa)
                                 .font(.system(size: 13))
                                 .foregroundStyle(isSelected ? Color.white.opacity(0.86) : Color.secondary)
@@ -214,7 +254,7 @@ public struct VocabWorkspaceView: View {
                         .fill(
                             isSelected
                                 ? Color.accentColor
-                                : (isHovered ? Color.accentColor.opacity(0.10) : Color.clear)
+                                : (isPlaying ? Color.teal.opacity(0.16) : (isHovered ? Color.accentColor.opacity(0.10) : Color.clear))
                         )
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)

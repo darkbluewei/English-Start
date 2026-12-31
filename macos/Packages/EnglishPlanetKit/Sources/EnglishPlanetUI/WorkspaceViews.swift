@@ -151,12 +151,18 @@ public struct HomeOverviewView: View {
                         vm.selectedSection = .phrases
                     }
                     StatCardView(title: "待复习队列", value: "\(vm.dueReviewItems.count)", subtitle: "点击开练 · 3D 翻卡三档复习", systemImage: "arrow.clockwise.heart.fill", tint: .green) {
+                        vm.reviewScope = .due
+                        vm.refreshDueReviewItems(resetIndex: true)
                         vm.selectedSection = .review
                     }
-                    StatCardView(title: "累计经验值", value: "\(vm.profile.xp) XP", subtitle: "点击查看 · 连续学习 \(vm.profile.streakDays) 天", systemImage: "flame.fill", tint: .purple) {
-                        vm.selectedSection = .progress
+                    StatCardView(title: "生词本 & 收藏", value: "\(vm.totalBookmarkedCount)", subtitle: "已导入 \(vm.totalCustomCount) 条 · 点击专练", systemImage: "star.fill", tint: .yellow) {
+                        vm.reviewScope = vm.totalBookmarkedCount > 0 ? .bookmarked : .imported
+                        vm.refreshDueReviewItems(resetIndex: true)
+                        vm.selectedSection = .review
                     }
                 }
+
+                ActivityHeatmapCard(vm: vm)
 
                 VStack(alignment: .leading, spacing: 12) {
                     Label("每日励志金句（支持联网 AI 生成与本地降级）", systemImage: "quote.opening")
@@ -296,17 +302,96 @@ private struct StatCardView: View {
     }
 }
 
+private struct ActivityHeatmapCard: View {
+    @Bindable var vm: AppViewModel
+
+    private func tileColor(for count: Int) -> Color {
+        if count == 0 { return Color.primary.opacity(0.06) }
+        if count <= 2 { return Color.green.opacity(0.32) }
+        if count <= 5 { return Color.green.opacity(0.58) }
+        if count <= 10 { return Color.green.opacity(0.80) }
+        return Color.green
+    }
+
+    var body: some View {
+        let days = vm.last14DaysActivity()
+        let activeDaysCount = days.filter { $0.count > 0 }.count
+
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Label("近 14 天学习打卡与开口热力图", systemImage: "flame.fill")
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.primary)
+                Spacer()
+                HStack(spacing: 16) {
+                    Text("连续 \(vm.profile.streakDays) 天")
+                        .font(.system(size: 14, weight: .bold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(Color.orange)
+                    Text("今日 \(vm.todayActivityCount) 次练习")
+                        .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(Color.green)
+                    Text("XP \(vm.profile.xp)")
+                        .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(Color.indigo)
+                }
+            }
+
+            HStack(spacing: 8) {
+                ForEach(days, id: \.dateKey) { day in
+                    VStack(spacing: 6) {
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(tileColor(for: day.count))
+                            .frame(height: 36)
+                            .overlay(
+                                Text(day.count > 0 ? "\(day.count)" : "")
+                                    .font(.system(size: 12, weight: .bold, design: .rounded).monospacedDigit())
+                                    .foregroundStyle(day.count >= 6 ? Color.white : Color.primary)
+                            )
+                        Text(day.label)
+                            .font(.system(size: 11, weight: day.label == "今天" ? .bold : .regular))
+                            .foregroundStyle(day.label == "今天" ? Color.primary : Color.secondary)
+                            .lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .help("\(day.dateKey)：\(day.count) 次学习活动")
+                }
+            }
+
+            HStack {
+                Text("近两周累计活跃 \(activeDaysCount) / 14 天 · 完成复习、跟读、游戏或连播自动计入打卡")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("查看总进度与备份") {
+                    vm.selectedSection = .progress
+                }
+                .buttonStyle(TactilePillButtonStyle(tint: .green))
+            }
+        }
+        .padding(22)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(Color.green.opacity(0.22), lineWidth: 1)
+                .allowsHitTesting(false)
+        )
+        .shadow(color: Color.green.opacity(0.06), radius: 12, x: 0, y: 5)
+    }
+}
+
 public struct VocabBrowserView: View {
     @Bindable var vm: AppViewModel
     @State private var selectedTheme: String = "全部"
 
     private var themes: [String] {
         let base = Array(Set(vm.allVocabWords.map(\.theme))).sorted()
-        return ["全部", "已导入"] + base
+        return ["全部", "已收藏", "已导入"] + base
     }
 
     private var filtered: [VocabItem] {
         vm.allVocabWords.filter { item in
+            if selectedTheme == "已收藏" { return vm.profile.bookmarkedVocab.contains(item.id) }
             if selectedTheme == "已导入" { return item.isCustomImported == true }
             if selectedTheme != "全部" { return item.theme == selectedTheme }
             return true
@@ -385,6 +470,7 @@ public struct VocabBrowserView: View {
                             .frame(maxWidth: 760, alignment: .leading)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(StudioBackdrop(tint: .blue))
                 } else {
                     ContentUnavailableView("当前筛选暂无单词", systemImage: "books.vertical")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -407,11 +493,12 @@ public struct PhrasesBrowserView: View {
 
     private var categories: [String] {
         let base = Array(Set(vm.allPhrases.map(\.category))).sorted()
-        return ["全部", "已导入"] + base
+        return ["全部", "已收藏", "已导入"] + base
     }
 
     private var filtered: [PhraseItem] {
         vm.allPhrases.filter { item in
+            if selectedCategory == "已收藏" { return vm.profile.bookmarkedPhrases.contains(item.id) }
             if selectedCategory == "已导入" { return item.isCustomImported == true }
             if selectedCategory != "全部" { return item.category == selectedCategory }
             return true
@@ -431,13 +518,7 @@ public struct PhrasesBrowserView: View {
     public var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
-                Picker("模式", selection: $mode) {
-                    ForEach(PhraseStudyMode.allCases, id: \.self) { m in
-                        Text(m.rawValue).tag(m)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .frame(maxWidth: 220)
+                MacSegmentedTabBar(selection: $mode)
 
                 Picker("场景分类", selection: $selectedCategory) {
                     ForEach(categories, id: \.self) { c in
@@ -445,14 +526,35 @@ public struct PhrasesBrowserView: View {
                     }
                 }
                 .pickerStyle(.menu)
-                .frame(maxWidth: 200)
+                .frame(maxWidth: 190)
+                .handCursor()
 
                 Spacer()
+
+                if mode == .list && !filtered.isEmpty {
+                    Button {
+                        if vm.isAutoPlaying {
+                            vm.stopAutoPlay()
+                        } else {
+                            let entries = filtered.prefix(40).map {
+                                AutoPlayEntry(id: $0.id, en: $0.en, zh: $0.zh)
+                            }
+                            vm.startAutoPlay(items: Array(entries))
+                        }
+                    } label: {
+                        Label(
+                            vm.isAutoPlaying ? "停止连播" : "磨耳朵连播",
+                            systemImage: vm.isAutoPlaying ? "stop.fill" : "headphones"
+                        )
+                    }
+                    .buttonStyle(TactilePillButtonStyle(tint: vm.isAutoPlaying ? .red : .teal, prominent: vm.isAutoPlaying))
+                }
+
                 Text("共 \(filtered.count) 句")
-                    .font(.callout.monospacedDigit())
+                    .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
                     .foregroundStyle(.secondary)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 18)
             .padding(.vertical, 10)
             .background(.bar)
 
@@ -474,6 +576,11 @@ public struct PhrasesBrowserView: View {
         .onChange(of: cardIndex) { _, _ in
             if mode == .card { syncInspectorToCurrentCard() }
         }
+        .onDisappear {
+            if vm.isAutoPlaying {
+                vm.stopAutoPlay()
+            }
+        }
     }
 
     private var phraseListView: some View {
@@ -491,17 +598,29 @@ public struct PhrasesBrowserView: View {
                 }
             )) { item in
                 let isSelected = activePhrase?.id == item.id
+                let isPlaying = vm.isAutoPlaying && vm.autoPlayItemID == item.id
+                let isStarred = vm.profile.bookmarkedPhrases.contains(item.id)
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
                         Text(item.en)
-                            .font(.headline)
+                            .font(.system(size: 16, weight: .semibold, design: .rounded))
                             .foregroundStyle(isSelected ? Color.white : Color.primary)
                             .lineLimit(1)
+                        if isPlaying {
+                            Image(systemName: "waveform")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(isSelected ? Color.white : Color.teal)
+                        }
+                        if isStarred {
+                            Image(systemName: "star.fill")
+                                .font(.system(size: 11))
+                                .foregroundStyle(isSelected ? Color.yellow : Color.orange)
+                        }
                         Spacer(minLength: 4)
                         Text(item.register)
-                            .font(.caption2.bold())
-                            .padding(.horizontal, 5)
-                            .padding(.vertical, 1)
+                            .font(.system(size: 11.5, weight: .bold))
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 1.5)
                             .background(
                                 isSelected ? Color.white.opacity(0.24) : Color.orange.opacity(0.14),
                                 in: Capsule()
@@ -509,20 +628,21 @@ public struct PhrasesBrowserView: View {
                             .foregroundStyle(isSelected ? Color.white : Color.orange)
                     }
                     Text(item.zh)
-                        .font(.caption)
+                        .font(.system(size: 13.5))
                         .foregroundStyle(isSelected ? Color.white.opacity(0.92) : Color.secondary)
                         .lineLimit(1)
                     Text("\(item.category) · \(item.scene)")
-                        .font(.caption2)
+                        .font(.system(size: 12))
                         .foregroundStyle(isSelected ? Color.white.opacity(0.78) : Color.secondary)
                         .lineLimit(1)
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, 5)
+                .handCursor()
                 .listRowBackground(
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(isSelected ? Color.accentColor : Color.clear)
-                        .padding(.horizontal, 4)
-                        .padding(.vertical, 1)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(isSelected ? Color.accentColor : (isPlaying ? Color.teal.opacity(0.16) : Color.clear))
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 2)
                 )
             }
             .listStyle(.plain)
@@ -546,6 +666,7 @@ public struct PhrasesBrowserView: View {
                     .frame(maxWidth: 780, alignment: .leading)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(StudioBackdrop(tint: .orange))
             } else {
                 ContentUnavailableView("当前分类暂无短语", systemImage: "bubble.left.and.bubble.right")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -852,11 +973,26 @@ public struct ReviewSessionView: View {
 
             ScrollView {
                 VStack(spacing: 22) {
+                    HStack(spacing: 12) {
+                        MacSegmentedTabBar(selection: $vm.reviewScope)
+                        Spacer()
+                        Text("本轮 \(queue.count) 条")
+                            .font(.system(size: 14, weight: .semibold, design: .rounded).monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: 680)
+
                     if queue.isEmpty {
                         ContentUnavailableView(
-                            "今日复习已清零",
-                            systemImage: "checkmark.seal.fill",
-                            description: Text("所有记忆曲线词条均处于巩固期内。")
+                            vm.reviewScope == .imported
+                                ? "暂无已导入词条"
+                                : (vm.reviewScope == .bookmarked ? "生词本还是空的" : "今日复习已清零"),
+                            systemImage: vm.reviewScope == .bookmarked ? "star" : "checkmark.seal.fill",
+                            description: Text(
+                                vm.reviewScope == .imported
+                                    ? "导入单词或短语后，会自动出现在这里供你优先复习。"
+                                    : (vm.reviewScope == .bookmarked ? "在单词或短语右上角点星星即可加入生词本。" : "所有记忆曲线词条均处于巩固期内。")
+                            )
                         )
                         .padding(.top, 48)
                     } else if vm.currentReviewIndex >= queue.count {
@@ -1018,6 +1154,10 @@ public struct ReviewSessionView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onChange(of: reviewMode) { _, _ in
             showAnswer = false
+        }
+        .onChange(of: vm.reviewScope) { _, _ in
+            showAnswer = false
+            vm.refreshDueReviewItems(resetIndex: true)
         }
     }
 
@@ -1269,6 +1409,7 @@ public struct SpeechesReaderView: View {
                     }
                     .padding(24)
                 }
+                .background(StudioBackdrop(tint: .indigo))
             } else {
                 ContentUnavailableView("暂无演讲数据", systemImage: "quote.opening")
             }
@@ -1399,6 +1540,7 @@ public struct SearchWorkspaceView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(StudioBackdrop(tint: .blue))
         }
     }
 }
@@ -1407,6 +1549,7 @@ public struct VocabDetailCardView: View {
     @Bindable var vm: AppViewModel
     let word: VocabItem
     var onOpenFlashcard: (() -> Void)? = nil
+    @State private var confirmDelete: Bool = false
 
     public init(vm: AppViewModel, word: VocabItem, onOpenFlashcard: (() -> Void)? = nil) {
         self.vm = vm
@@ -1468,6 +1611,32 @@ public struct VocabDetailCardView: View {
                     }
                 }
                 Spacer()
+                if word.isCustomImported == true {
+                    if confirmDelete {
+                        HStack(spacing: 6) {
+                            Button("确认删除") {
+                                confirmDelete = false
+                                Task { await vm.deleteCustomVocab(id: word.id) }
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .red, prominent: true))
+                            Button("取消") {
+                                confirmDelete = false
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .secondary))
+                        }
+                    } else {
+                        Button {
+                            confirmDelete = true
+                        } label: {
+                            Image(systemName: "trash")
+                                .font(.system(size: 16))
+                                .foregroundStyle(Color.red)
+                        }
+                        .buttonStyle(.plain)
+                        .handCursor()
+                        .help("删除此自定义单词")
+                    }
+                }
                 Button {
                     Task { await vm.toggleBookmarkVocab(word.id) }
                 } label: {
@@ -1656,6 +1825,7 @@ public struct PhraseDetailCardView: View {
     @Bindable var vm: AppViewModel
     let item: PhraseItem
     var onOpenFullCard: (() -> Void)? = nil
+    @State private var confirmDelete: Bool = false
 
     public init(vm: AppViewModel, item: PhraseItem, onOpenFullCard: (() -> Void)? = nil) {
         self.vm = vm
@@ -1688,14 +1858,41 @@ public struct PhraseDetailCardView: View {
                     .background(Color.green.opacity(0.12), in: Capsule())
                     .foregroundStyle(Color.green)
                 Spacer()
+                if item.isCustomImported == true {
+                    if confirmDelete {
+                        HStack(spacing: 6) {
+                            Button("确认删除") {
+                                confirmDelete = false
+                                Task { await vm.deleteCustomPhrase(id: item.id) }
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .red, prominent: true))
+                            Button("取消") {
+                                confirmDelete = false
+                            }
+                            .buttonStyle(TactilePillButtonStyle(tint: .secondary))
+                        }
+                    } else {
+                        Button {
+                            confirmDelete = true
+                        } label: {
+                            Image(systemName: "trash")
+                                .font(.system(size: 16))
+                                .foregroundStyle(Color.red)
+                        }
+                        .buttonStyle(.plain)
+                        .handCursor()
+                        .help("删除此自定义短语")
+                    }
+                }
                 Button {
                     Task { await vm.toggleBookmarkPhrase(item.id) }
                 } label: {
                     Image(systemName: vm.profile.bookmarkedPhrases.contains(item.id) ? "star.fill" : "star")
-                        .font(.title3)
-                        .foregroundStyle(.orange)
+                        .font(.system(size: 22))
+                        .foregroundStyle(Color.orange)
                 }
-                .buttonStyle(.borderless)
+                .buttonStyle(.plain)
+                .handCursor()
             }
 
             Text(item.en)
@@ -1941,12 +2138,17 @@ public struct ProgressWorkspaceView: View {
                 ))
             }
 
-            Section("学习概览") {
+            Section("学习概览与打卡热力图") {
                 LabeledContent("学习者昵称", value: vm.profile.nickname)
                 LabeledContent("累计 XP", value: "\(vm.profile.xp)")
+                LabeledContent("连续学习天数", value: "\(vm.profile.streakDays) 天")
+                LabeledContent("今日学习活动", value: "\(vm.todayActivityCount) 次")
+                LabeledContent("生词本收藏", value: "\(vm.totalBookmarkedCount) 条")
                 LabeledContent("词库总词汇", value: "\(vm.allVocabWords.count)（自定义 \(vm.profile.customVocabWords.count)）")
                 LabeledContent("口语总表达", value: "\(vm.allPhrases.count)（自定义 \(vm.profile.customPhrases.count)）")
                 LabeledContent("已记录 SRS 记忆曲线", value: "\(vm.profile.srsRecords.count) 条")
+                ActivityHeatmapCard(vm: vm)
+                    .padding(.vertical, 6)
             }
 
             Section("主线关卡进度（Phase 2）") {

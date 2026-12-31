@@ -70,7 +70,7 @@ struct MemoryFlipGameView: View {
     }
 
     private func setup() {
-        let words = seededSlice(vm.allVocabWords, count: 6, seed: seed)
+        let words = seededSlice(vm.gameVocabPool, count: 6, seed: seed)
         var deck: [Card] = []
         for w in words {
             deck.append(Card(id: "\(w.id)_en", pairId: w.id, text: w.word, isEnglish: true))
@@ -191,11 +191,11 @@ struct SentenceFactoryGameView: View {
     @State private var feedback: String?
 
     private var targets: [PhraseItem] {
-        let short = vm.allPhrases.filter {
+        let short = vm.gamePhrasePool.filter {
             let wc = $0.en.split(separator: " ").count
             return wc >= 3 && wc <= 6
         }
-        return seededSlice(short.isEmpty ? vm.allPhrases : short, count: 5, seed: seed)
+        return seededSlice(short.isEmpty ? vm.gamePhrasePool : short, count: 5, seed: seed)
     }
 
     private func buildSentenceBank(for target: PhraseItem) -> (tokens: [String], bank: [String]) {
@@ -409,7 +409,7 @@ struct DailyChallengeGameView: View {
     private func buildQuestions() {
         let dayKey = Int(Calendar.current.ordinality(of: .day, in: .year, for: .now) ?? 1)
         var list: [Q] = []
-        let vocabSlice = seededSlice(vm.allVocabWords, count: 6, seed: dayKey)
+        let vocabSlice = seededSlice(vm.gameVocabPool, count: 6, seed: dayKey)
         for (i, w) in vocabSlice.prefix(4).enumerated() {
             let dist = vm.allVocabWords.filter { $0.id != w.id }.prefix(3).map(\.meaning)
             var opts = [w.meaning] + dist
@@ -493,7 +493,7 @@ struct WordMatchGameView: View {
         }
         .padding(24)
         .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-        .onAppear { words = seededSlice(vm.allVocabWords, count: 6, seed: seed) }
+        .onAppear { words = seededSlice(vm.gameVocabPool, count: 6, seed: seed) }
     }
 }
 
@@ -508,7 +508,7 @@ struct AudioCatchGameView: View {
     @State private var streak: Int = 0
 
     var body: some View {
-        let pool = seededSlice(vm.allVocabWords, count: 8, seed: seed)
+        let pool = seededSlice(vm.gameVocabPool, count: 8, seed: seed)
         if pool.count < 4 {
             ContentUnavailableView("词汇不足", systemImage: "headphones")
         } else {
@@ -614,7 +614,7 @@ struct SoundDetectiveGameView: View {
         for (i, cp) in contrast.prefix(4).enumerated() {
             list.append(Pair(id: i, wordA: cp.wordA, wordB: cp.wordB, isSame: false, note: "\(cp.wordA) vs \(cp.wordB)：\(cp.noteZh)"))
         }
-        for (i, w) in seededSlice(vm.allVocabWords, count: 3, seed: seed).enumerated() {
+        for (i, w) in seededSlice(vm.gameVocabPool, count: 3, seed: seed).enumerated() {
             list.append(Pair(id: 10 + i, wordA: w.word, wordB: w.word, isSame: true, note: "两个都是 \(w.word)（\(w.meaning)）"))
         }
         pairs = list.sorted { a, b in (a.id + seed) % 13 < (b.id + seed) % 13 }
@@ -716,7 +716,7 @@ struct WordFishingGameView: View {
     @State private var round: Int = 0
 
     var body: some View {
-        let pool = seededSlice(vm.allVocabWords, count: 10, seed: seed)
+        let pool = seededSlice(vm.gameVocabPool, count: 10, seed: seed)
         if pool.count < 4 {
             ContentUnavailableView("词汇不足", systemImage: "drop.fill")
         } else {
@@ -765,8 +765,8 @@ struct SpeakingRelayGameView: View {
     @State private var leg: Int = 0
 
     private var prompts: [PhraseItem] {
-        let short = vm.allPhrases.filter { $0.en.split(separator: " ").count <= 6 }
-        return seededSlice(short.isEmpty ? vm.allPhrases : short, count: 4, seed: seed)
+        let short = vm.gamePhrasePool.filter { $0.en.split(separator: " ").count <= 6 }
+        return seededSlice(short.isEmpty ? vm.gamePhrasePool : short, count: 4, seed: seed)
     }
 
     var body: some View {

@@ -108,46 +108,71 @@ private struct TactilePillButtonBody: View {
     let large: Bool
     @State private var isHovered: Bool = false
 
+    private var labelFont: Font {
+        let size: CGFloat = large ? 15.5 : 14
+        return .system(size: size, weight: .semibold, design: .rounded)
+    }
+
+    private var hPadding: CGFloat { large ? 20 : 14 }
+    private var vPadding: CGFloat { large ? 11 : 8 }
+
+    private var fgColor: Color {
+        if prominent { return .white }
+        return isHovered ? tint : .primary
+    }
+
+    private var rimColor: Color {
+        if prominent { return Color.white.opacity(0.26) }
+        return isHovered ? tint.opacity(0.45) : Color.primary.opacity(0.11)
+    }
+
+    private var shadowColor: Color {
+        if prominent {
+            return tint.opacity(isHovered ? 0.36 : 0.22)
+        }
+        return Color.black.opacity(isHovered ? 0.09 : 0.03)
+    }
+
+    private var shadowRadius: CGFloat { isHovered ? 10 : 4 }
+    private var shadowY: CGFloat { isHovered ? 5 : 2 }
+
+    private var scaleValue: CGFloat {
+        if configuration.isPressed { return 0.955 }
+        return isHovered ? 1.028 : 1.0
+    }
+
+    @ViewBuilder
+    private var pillBackground: some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        if prominent {
+            let topColor: Color = tint.opacity(isHovered ? 0.96 : 0.90)
+            let bottomColor: Color = tint.opacity(isHovered ? 1.0 : 0.78)
+            shape.fill(
+                LinearGradient(
+                    colors: [topColor, bottomColor],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+        } else {
+            let fill: Color = isHovered ? tint.opacity(0.13) : Color.primary.opacity(0.05)
+            shape.fill(fill)
+        }
+    }
+
     var body: some View {
         configuration.label
-            .font(large ? .system(size: 15.5, weight: .semibold, design: .rounded) : .system(size: 14, weight: .semibold, design: .rounded))
-            .padding(.horizontal, large ? 20 : 14)
-            .padding(.vertical, large ? 11 : 8)
-            .foregroundStyle(prominent ? Color.white : (isHovered ? tint : Color.primary))
-            .background {
-                if prominent {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    tint.opacity(isHovered ? 0.96 : 0.90),
-                                    tint.opacity(isHovered ? 1.0 : 0.78)
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
-                } else {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(isHovered ? tint.opacity(0.13) : Color.primary.opacity(0.05))
-                }
-            }
+            .font(labelFont)
+            .padding(.horizontal, hPadding)
+            .padding(.vertical, vPadding)
+            .foregroundStyle(fgColor)
+            .background(pillBackground)
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(
-                        prominent ? Color.white.opacity(0.26) : (isHovered ? tint.opacity(0.45) : Color.primary.opacity(0.11)),
-                        lineWidth: 1
-                    )
+                    .strokeBorder(rimColor, lineWidth: 1)
             )
-            .shadow(
-                color: prominent
-                    ? tint.opacity(isHovered ? 0.36 : 0.22)
-                    : Color.black.opacity(isHovered ? 0.09 : 0.03),
-                radius: isHovered ? 10 : 4,
-                x: 0,
-                y: isHovered ? 5 : 2
-            )
-            .scaleEffect(configuration.isPressed ? 0.955 : (isHovered ? 1.028 : 1.0))
+            .shadow(color: shadowColor, radius: shadowRadius, x: 0, y: shadowY)
+            .scaleEffect(scaleValue)
             .animation(.spring(response: 0.22, dampingFraction: 0.68), value: isHovered)
             .animation(.spring(response: 0.14, dampingFraction: 0.75), value: configuration.isPressed)
             .onHover { hovering in

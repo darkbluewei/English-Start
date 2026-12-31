@@ -20,12 +20,12 @@ public struct PhonicsWorkspaceView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 6) {
                     Text("关卡 02 · 15 组自然拼读规则与拼词训练")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.purple)
+                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.purple)
                     Text("已掌握 \(vm.profile.masteredPhonics.count) / \(max(15, rules.count)) 组规则")
-                        .font(.title2.bold())
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
                 }
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], spacing: 8) {
@@ -48,7 +48,8 @@ public struct PhonicsWorkspaceView: View {
                             .frame(maxWidth: .infinity, minHeight: 34)
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(isActive ? .purple : (mastered ? .green.opacity(0.75) : .secondary.opacity(0.35)))
+                        .tint(isActive ? Color.purple : (mastered ? Color.green.opacity(0.75) : Color.secondary.opacity(0.35)))
+                        .handCursor()
                     }
                 }
 
@@ -106,9 +107,10 @@ public struct PhonicsWorkspaceView: View {
                                     }
                                 }
                             }
-                            .padding(14)
+                            .padding(16)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .hoverCard(cornerRadius: 16, tint: .purple, lift: 3, scale: 1.015)
                         }
                     }
 
@@ -221,8 +223,9 @@ public struct PhonicsWorkspaceView: View {
                     }
                 }
             }
-            .padding(24)
+            .padding(26)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(StudioBackdrop(tint: .purple))
     }
 }

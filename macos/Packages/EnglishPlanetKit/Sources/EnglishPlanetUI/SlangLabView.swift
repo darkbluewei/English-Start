@@ -42,9 +42,7 @@ public struct SlangLabWorkspaceView: View {
                                 selectedCategory = cat
                                 pickedQuizIdx = nil
                             }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.small)
-                            .tint(selectedCategory == cat ? categoryColor(cat) : .secondary.opacity(0.32))
+                            .buttonStyle(TactilePillButtonStyle(tint: selectedCategory == cat ? categoryColor(cat) : .secondary, prominent: selectedCategory == cat))
                         }
                     }
                     .padding(10)
@@ -75,10 +73,11 @@ public struct SlangLabWorkspaceView: View {
                         }
                     }
                     .tag(Optional(item.id))
-                    .padding(.vertical, 3)
+                    .padding(.vertical, 5)
+                    .handCursor()
                 }
             }
-            .frame(width: 280)
+            .frame(width: 285)
 
             Divider()
 
@@ -97,15 +96,18 @@ public struct SlangLabWorkspaceView: View {
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
-                                Text(item.expression).font(.largeTitle.bold())
+                                Text(item.expression)
+                                    .font(.system(size: 36, weight: .bold, design: .rounded))
                                     .speakable(item.expression, vm: vm)
-                                Text(item.ipa).font(.callout).foregroundStyle(.secondary)
+                                Text(item.ipa)
+                                    .font(.system(size: 16.5))
+                                    .foregroundStyle(.secondary)
                             }
                             Spacer()
                             Button { vm.speak(item.expression) } label: {
                                 Label("朗读表达", systemImage: "speaker.wave.2.fill")
                             }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                         }
 
                         GroupBox("字面 vs 真实含义") {
@@ -191,6 +193,7 @@ public struct SlangLabWorkspaceView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(StudioBackdrop(tint: .purple))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

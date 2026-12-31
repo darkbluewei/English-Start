@@ -100,6 +100,7 @@ public actor PersistenceStore {
         case .good: profile.xp += 6
         case .easy: profile.xp += 8
         }
+        touchStreak(on: profile)
         try modelContext.save()
         return try loadSnapshot()
     }
@@ -120,6 +121,7 @@ public actor PersistenceStore {
         if !profile.masteredAlphabets.contains(letter) {
             profile.masteredAlphabets.append(letter)
             profile.xp += 5
+            touchStreak(on: profile)
             try modelContext.save()
         }
         return try loadSnapshot()
@@ -130,6 +132,7 @@ public actor PersistenceStore {
         if !profile.masteredPhonics.contains(ruleId) {
             profile.masteredPhonics.append(ruleId)
             profile.xp += 6
+            touchStreak(on: profile)
             try modelContext.save()
         }
         return try loadSnapshot()
@@ -140,6 +143,7 @@ public actor PersistenceStore {
         if !profile.masteredGrammar.contains(topicId) {
             profile.masteredGrammar.append(topicId)
             profile.xp += 10
+            touchStreak(on: profile)
             try modelContext.save()
         }
         return try loadSnapshot()
@@ -150,6 +154,7 @@ public actor PersistenceStore {
         if !profile.completedPacks.contains(packTitle) {
             profile.completedPacks.append(packTitle)
             profile.xp += 25
+            touchStreak(on: profile)
             try modelContext.save()
         }
         return try loadSnapshot()
@@ -160,6 +165,7 @@ public actor PersistenceStore {
         if !profile.completedScenarios.contains(scenarioId) {
             profile.completedScenarios.append(scenarioId)
             profile.xp += 15
+            touchStreak(on: profile)
             try modelContext.save()
         }
         return try loadSnapshot()
@@ -170,6 +176,7 @@ public actor PersistenceStore {
         if !profile.masteredNaturalSpeech.contains(itemId) {
             profile.masteredNaturalSpeech.append(itemId)
             profile.xp += 8
+            touchStreak(on: profile)
             try modelContext.save()
         }
         return try loadSnapshot()
@@ -180,6 +187,7 @@ public actor PersistenceStore {
         if !profile.masteredSlang.contains(itemId) {
             profile.masteredSlang.append(itemId)
             profile.xp += 8
+            touchStreak(on: profile)
             try modelContext.save()
         }
         return try loadSnapshot()
@@ -193,6 +201,7 @@ public actor PersistenceStore {
             profile.gameBestScoresJSON = (try? JSONEncoder().encode(scores)) ?? Data()
         }
         profile.xp += max(0, xpBonus)
+        touchStreak(on: profile)
         try modelContext.save()
         return try loadSnapshot()
     }
@@ -209,12 +218,32 @@ public actor PersistenceStore {
     }
 
     public func importCustomEntries(vocab: [VocabItem], phrases: [PhraseItem]) throws -> UserProfileSnapshot {
+        let nowMs = Int64(Date.now.timeIntervalSince1970 * 1000)
         var addedCount = 0
         for item in vocab {
             let id = item.id
             let pred = #Predicate<CustomVocabEntity> { $0.id == id }
             if try modelContext.fetch(FetchDescriptor(predicate: pred)).isEmpty {
                 modelContext.insert(CustomVocabEntity(item: item))
+                let srsKey = "vocab:\(id)"
+                let srsPred = #Predicate<SRSRecordEntity> { $0.itemKey == srsKey }
+                if try modelContext.fetch(FetchDescriptor(predicate: srsPred)).isEmpty {
+                    modelContext.insert(
+                        SRSRecordEntity(
+                            dto: SRSRecordDTO(
+                                id: id,
+                                type: "vocab",
+                                mastery: 0,
+                                intervalIndex: 0,
+                                status: .new,
+                                lastReviewed: 0,
+                                nextReview: nowMs,
+                                correctCount: 0,
+                                wrongCount: 0
+                            )
+                        )
+                    )
+                }
                 addedCount += 1
             }
         }
@@ -223,12 +252,32 @@ public actor PersistenceStore {
             let pred = #Predicate<CustomPhraseEntity> { $0.id == id }
             if try modelContext.fetch(FetchDescriptor(predicate: pred)).isEmpty {
                 modelContext.insert(CustomPhraseEntity(item: item))
+                let srsKey = "phrase:\(id)"
+                let srsPred = #Predicate<SRSRecordEntity> { $0.itemKey == srsKey }
+                if try modelContext.fetch(FetchDescriptor(predicate: srsPred)).isEmpty {
+                    modelContext.insert(
+                        SRSRecordEntity(
+                            dto: SRSRecordDTO(
+                                id: id,
+                                type: "phrase",
+                                mastery: 0,
+                                intervalIndex: 0,
+                                status: .new,
+                                lastReviewed: 0,
+                                nextReview: nowMs,
+                                correctCount: 0,
+                                wrongCount: 0
+                            )
+                        )
+                    )
+                }
                 addedCount += 1
             }
         }
         if addedCount > 0 {
             let profile = try ensureProfileEntity()
             profile.xp += min(30, addedCount * 2)
+            touchStreak(on: profile)
         }
         try modelContext.save()
         return try loadSnapshot()
@@ -239,6 +288,13 @@ public actor PersistenceStore {
         for row in try modelContext.fetch(FetchDescriptor(predicate: pred)) {
             modelContext.delete(row)
         }
+        let srsKey = "vocab:\(id)"
+        let srsPred = #Predicate<SRSRecordEntity> { $0.itemKey == srsKey }
+        for rec in try modelContext.fetch(FetchDescriptor(predicate: srsPred)) {
+            modelContext.delete(rec)
+        }
+        let profile = try ensureProfileEntity()
+        profile.bookmarkedVocabIDs.removeAll { $0 == id }
         try modelContext.save()
         return try loadSnapshot()
     }
@@ -248,6 +304,13 @@ public actor PersistenceStore {
         for row in try modelContext.fetch(FetchDescriptor(predicate: pred)) {
             modelContext.delete(row)
         }
+        let srsKey = "phrase:\(id)"
+        let srsPred = #Predicate<SRSRecordEntity> { $0.itemKey == srsKey }
+        for rec in try modelContext.fetch(FetchDescriptor(predicate: srsPred)) {
+            modelContext.delete(rec)
+        }
+        let profile = try ensureProfileEntity()
+        profile.bookmarkedPhraseIDs.removeAll { $0 == id }
         try modelContext.save()
         return try loadSnapshot()
     }
@@ -349,6 +412,27 @@ public actor PersistenceStore {
             )
         }
         try modelContext.save()
+    }
+
+    private func touchStreak(on profile: UserProfileEntity) {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar.current
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: .now)
+        if profile.lastActiveDate == today {
+            if profile.streakDays < 1 {
+                profile.streakDays = 1
+            }
+            return
+        }
+        if let yesterdayDate = Calendar.current.date(byAdding: .day, value: -1, to: .now),
+           profile.lastActiveDate == formatter.string(from: yesterdayDate) {
+            profile.streakDays = max(1, profile.streakDays + 1)
+        } else {
+            profile.streakDays = 1
+        }
+        profile.lastActiveDate = today
     }
 
     private func ensureProfileEntity() throws -> UserProfileEntity {

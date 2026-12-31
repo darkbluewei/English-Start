@@ -4,22 +4,28 @@ import Foundation
 import Observation
 import Speech
 
-/// Bridges AVAudioEngine realtime audio thread taps into SFSpeechAudioBufferRecognitionRequest under Swift 6 strict concurrency.
+/// Bridges AVAudioEngine realtime audio thread taps into SFSpeechAudioBufferRecognitionRequest and optional AVAudioFile under Swift 6 strict concurrency.
 private final class AudioTapBridge: @unchecked Sendable {
     private let lock = NSLock()
     private var request: SFSpeechAudioBufferRecognitionRequest?
+    private var audioFile: AVAudioFile?
 
-    func attach(_ request: SFSpeechAudioBufferRecognitionRequest?) {
+    func attach(request: SFSpeechAudioBufferRecognitionRequest?, audioFile: AVAudioFile?) {
         lock.lock()
         self.request = request
+        self.audioFile = audioFile
         lock.unlock()
     }
 
     func append(_ buffer: AVAudioPCMBuffer) {
         lock.lock()
-        let active = request
+        let activeRequest = request
+        let activeFile = audioFile
+        activeRequest?.append(buffer)
+        if let activeFile {
+            try? activeFile.write(from: buffer)
+        }
         lock.unlock()
-        active?.append(buffer)
     }
 }
 
@@ -31,11 +37,17 @@ public final class SpeechRecognitionCoordinator {
     public private(set) var statusMessage: String?
     public private(set) var lastScore: SpeechScoreResult?
     public private(set) var activeTargetID: String = ""
+    public private(set) var hasLastRecording: Bool = false
+    public private(set) var isPlayingRecording: Bool = false
 
     private var audioEngine: AVAudioEngine?
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
     private var recognizer: SFSpeechRecognizer?
+    private var audioPlayer: AVAudioPlayer?
+    private var playbackToken: Int = 0
+    private let recordingURL: URL = FileManager.default.temporaryDirectory
+        .appendingPathComponent("english_planet_last_speaking.caf")
     private let tapBridge = AudioTapBridge()
 
     public init() {}
@@ -69,7 +81,7 @@ public final class SpeechRecognitionCoordinator {
 
     public func stop() {
         recognitionRequest?.endAudio()
-        tapBridge.attach(nil)
+        tapBridge.attach(request: nil, audioFile: nil)
 
         if let engine = audioEngine {
             if engine.isRunning {
@@ -85,12 +97,48 @@ public final class SpeechRecognitionCoordinator {
         isRecording = false
     }
 
+    public func playLastRecording() {
+        guard FileManager.default.fileExists(atPath: recordingURL.path) else {
+            hasLastRecording = false
+            return
+        }
+        stop()
+        stopPlayback()
+        do {
+            let player = try AVAudioPlayer(contentsOf: recordingURL)
+            player.prepareToPlay()
+            audioPlayer = player
+            isPlayingRecording = true
+            playbackToken += 1
+            let token = playbackToken
+            let duration = max(0.3, player.duration)
+            player.play()
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(Int((duration + 0.12) * 1000)))
+                guard let self, self.playbackToken == token else { return }
+                self.stopPlayback()
+            }
+        } catch {
+            isPlayingRecording = false
+            statusMessage = "回放录音失败：\(error.localizedDescription)"
+        }
+    }
+
+    public func stopPlayback() {
+        playbackToken += 1
+        audioPlayer?.stop()
+        audioPlayer = nil
+        isPlayingRecording = false
+    }
+
     public func resetResult() {
         stop()
+        stopPlayback()
         transcript = ""
         lastScore = nil
         statusMessage = nil
         activeTargetID = ""
+        hasLastRecording = false
     }
 
     private func beginRecording(expectedText: String, accent: VoiceAccent) async {
@@ -122,9 +170,19 @@ public final class SpeechRecognitionCoordinator {
             return
         }
 
+        stopPlayback()
+        try? FileManager.default.removeItem(at: recordingURL)
+        let recordFile = try? AVAudioFile(
+            forWriting: recordingURL,
+            settings: format.settings,
+            commonFormat: format.commonFormat,
+            interleaved: format.isInterleaved
+        )
+
         self.audioEngine = engine
         self.recognitionRequest = request
-        tapBridge.attach(request)
+        self.hasLastRecording = (recordFile != nil)
+        tapBridge.attach(request: request, audioFile: recordFile)
 
         let bridge = tapBridge
         inputNode.removeTap(onBus: 0)

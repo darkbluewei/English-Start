@@ -28,6 +28,7 @@ public struct GamesHubView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(StudioBackdrop(tint: .orange))
         .onDisappear {
             stopTimer()
             vm.recognizer.stop()
@@ -35,48 +36,66 @@ public struct GamesHubView: View {
     }
 
     private var hubGrid: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("11 款原生趣味闯关游戏")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.orange)
-                Text("边玩边练听说读写，最高分自动写入本地 SwiftData")
-                    .font(.title2.bold())
+        VStack(alignment: .leading, spacing: 20) {
+            HStack(alignment: .bottom, spacing: 16) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("11 款原生趣味闯关游戏")
+                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.orange)
+                    Text("边玩边练听说读写，最高分自动写入本地记录")
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                }
+                Spacer()
+                if vm.totalCustomCount > 0 {
+                    Toggle(isOn: $vm.customOnlyGames) {
+                        Text("仅玩已导入词条（\(vm.profile.customVocabWords.count) 词 / \(vm.profile.customPhrases.count) 句）")
+                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    }
+                    .toggleStyle(.switch)
+                    .handCursor()
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(.regularMaterial, in: Capsule())
+                }
             }
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 14)], spacing: 14) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 255), spacing: 16)], spacing: 16) {
                 ForEach(GameMeta.catalog) { meta in
                     let best = vm.profile.gameBestScores[meta.id.rawValue] ?? 0
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 12) {
                         HStack {
-                            Text(meta.emoji).font(.largeTitle)
+                            Text(meta.emoji).font(.system(size: 40))
                             Spacer()
                             if best > 0 {
                                 Label("\(best) 分", systemImage: "trophy.fill")
-                                    .font(.caption.bold().monospacedDigit())
-                                    .foregroundStyle(.orange)
+                                    .font(.system(size: 13, weight: .bold, design: .rounded).monospacedDigit())
+                                    .foregroundStyle(Color.orange)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 4)
+                                    .background(Color.orange.opacity(0.14), in: Capsule())
                             }
                         }
-                        Text(meta.title).font(.headline)
+                        Text(meta.title)
+                            .font(.system(size: 19, weight: .bold, design: .rounded))
                         Text(meta.desc)
-                            .font(.caption)
+                            .font(.system(size: 14))
                             .foregroundStyle(.secondary)
                             .lineLimit(2)
                         HStack {
                             Text("限时 \(meta.durationSec) 秒")
-                                .font(.caption2.monospacedDigit())
-                                .foregroundStyle(.tertiary)
+                                .font(.system(size: 13, weight: .medium).monospacedDigit())
+                                .foregroundStyle(.secondary)
                             Spacer()
                             Button("开始") {
                                 launch(meta)
                             }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.small)
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                         }
                     }
-                    .padding(16)
+                    .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(.background.secondary, in: RoundedRectangle(cornerRadius: 16))
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .hoverCard(cornerRadius: 20, tint: .orange, lift: 4, scale: 1.016)
                 }
             }
         }
@@ -90,44 +109,53 @@ public struct GamesHubView: View {
                 } label: {
                     Label("返回游戏大厅", systemImage: "chevron.left")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(TactilePillButtonStyle(tint: .secondary))
 
                 Text("\(game.emoji) \(game.title)")
-                    .font(.title2.bold())
+                    .font(.system(size: 26, weight: .bold, design: .rounded))
+
+                if vm.customOnlyGames && vm.totalCustomCount > 0 {
+                    Text("仅已导入词条")
+                        .font(.system(size: 12.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.teal)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(Color.teal.opacity(0.14), in: Capsule())
+                }
 
                 Spacer()
 
                 Text("得分：\(score)")
-                    .font(.headline.monospacedDigit())
-                    .foregroundStyle(.blue)
+                    .font(.system(size: 18, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Color.blue)
 
                 Text("剩余：\(remainingSec)s")
-                    .font(.headline.monospacedDigit())
-                    .foregroundStyle(remainingSec <= 10 ? .red : .secondary)
+                    .font(.system(size: 18, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(remainingSec <= 10 ? Color.red : Color.secondary)
             }
 
             Divider()
 
             if isFinished {
-                VStack(spacing: 16) {
+                VStack(spacing: 18) {
                     Image(systemName: "trophy.fill")
-                        .font(.system(size: 52))
-                        .foregroundStyle(.orange)
+                        .font(.system(size: 58))
+                        .foregroundStyle(Color.orange)
                     Text("\(game.title) · 本局结束！")
-                        .font(.title.bold())
+                        .font(.system(size: 30, weight: .bold, design: .rounded))
                     Text("最终得分：\(score) 分 · 历史最高：\(max(score, vm.profile.gameBestScores[game.id.rawValue] ?? 0)) 分")
-                        .font(.title3.monospacedDigit())
+                        .font(.system(size: 20, weight: .semibold, design: .rounded).monospacedDigit())
                         .foregroundStyle(.secondary)
                     HStack(spacing: 12) {
                         Button("再来一局") { launch(game) }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true, large: true))
                         Button("返回大厅") { exitToHub() }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(TactilePillButtonStyle(tint: .secondary, large: true))
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(36)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20))
+                .padding(40)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             } else {
                 activeGameContent(game)
                     .id("\(game.id.rawValue)_\(sessionSeed)")

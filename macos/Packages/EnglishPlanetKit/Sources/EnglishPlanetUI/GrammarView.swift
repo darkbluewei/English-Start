@@ -58,9 +58,10 @@ public struct GrammarWorkspaceView: View {
                     }
                 }
                 .tag(Optional(topic.id))
-                .padding(.vertical, 3)
+                .padding(.vertical, 5)
+                .handCursor()
             }
-            .frame(width: 265)
+            .frame(width: 270)
 
             Divider()
 
@@ -68,18 +69,23 @@ public struct GrammarWorkspaceView: View {
                 if let topic = activeTopic {
                     VStack(alignment: .leading, spacing: 18) {
                         HStack(alignment: .top) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(topic.title).font(.title.bold())
-                                Text(topic.oneLineZh).font(.body).foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(topic.title)
+                                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                                Text(topic.oneLineZh)
+                                    .font(.system(size: 16))
+                                    .foregroundStyle(.secondary)
                             }
                             Spacer()
                             if vm.profile.masteredGrammar.contains(topic.id) {
-                                Label("已掌握", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+                                Label("已掌握", systemImage: "checkmark.seal.fill")
+                                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                                    .foregroundStyle(Color.green)
                             } else {
                                 Button("标记已掌握") {
                                     Task { await vm.markGrammarMastered(topic.id) }
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                             }
                         }
 
@@ -262,12 +268,13 @@ public struct GrammarWorkspaceView: View {
                             }
                         }
                     }
-                    .padding(24)
+                    .padding(26)
                 } else {
                     ContentUnavailableView("请选择一个语法主题", systemImage: "rectangle.3.group.fill")
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(StudioBackdrop(tint: .teal))
         }
     }
 

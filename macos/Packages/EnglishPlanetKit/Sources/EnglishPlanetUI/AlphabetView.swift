@@ -262,21 +262,15 @@ public struct AlphabetWorkspaceView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 HStack(alignment: .center) {
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 6) {
                         Text("关卡 01 · 26 个字母入门（AppKit 原生描红）")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.blue)
+                            .font(.system(size: 14, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color.blue)
                         Text("已掌握 \(vm.profile.masteredAlphabets.count) / \(max(26, letters.count)) 个字母")
-                            .font(.title2.bold())
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
                     }
                     Spacer()
-                    Picker("练习模式", selection: $mode) {
-                        ForEach(AlphabetMode.allCases, id: \.self) { m in
-                            Text(m.rawValue).tag(m)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .frame(maxWidth: 340)
+                    MacSegmentedTabBar(selection: $mode)
                 }
 
                 switch mode {
@@ -288,9 +282,10 @@ public struct AlphabetWorkspaceView: View {
                     matchGameSection
                 }
             }
-            .padding(24)
+            .padding(26)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(StudioBackdrop(tint: .blue))
     }
 
     private var exploreSection: some View {
@@ -317,7 +312,8 @@ public struct AlphabetWorkspaceView: View {
                         }
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(isSelected ? .blue : (isMastered ? .green.opacity(0.65) : .secondary.opacity(0.35)))
+                    .tint(isSelected ? Color.blue : (isMastered ? Color.green.opacity(0.65) : Color.secondary.opacity(0.35)))
+                    .handCursor()
                 }
             }
 
@@ -343,10 +339,12 @@ public struct AlphabetWorkspaceView: View {
                                 .foregroundStyle(coveragePercent >= 78 ? .green : .secondary)
                             Spacer()
                             Button("演示笔顺") { replayToken += 1 }
+                                .buttonStyle(TactilePillButtonStyle(tint: .orange))
                             Button("清空") {
                                 coveragePercent = 0
                                 clearToken += 1
                             }
+                            .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                         }
                         .frame(width: 280)
                     }
@@ -372,7 +370,7 @@ public struct AlphabetWorkspaceView: View {
                                 Button("标记已掌握") {
                                     Task { await vm.markAlphabetMastered(item.letter) }
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                             }
                         }
 

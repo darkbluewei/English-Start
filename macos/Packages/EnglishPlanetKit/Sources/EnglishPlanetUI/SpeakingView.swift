@@ -64,20 +64,21 @@ public struct SpeakingWorkspaceView: View {
                 if let scenario = active {
                     VStack(alignment: .leading, spacing: 18) {
                         HStack(alignment: .top) {
-                            VStack(alignment: .leading, spacing: 4) {
+                            VStack(alignment: .leading, spacing: 6) {
                                 Text("\(scenario.emoji) \(scenario.title)")
-                                    .font(.title.bold())
+                                    .font(.system(size: 30, weight: .bold, design: .rounded))
                                 Text(scenario.description)
-                                    .font(.body)
+                                    .font(.system(size: 16))
                                     .foregroundStyle(.secondary)
                                 Text("角色：\(scenario.roleA) ↔ \(scenario.roleB)")
-                                    .font(.caption)
-                                    .foregroundStyle(.tertiary)
+                                    .font(.system(size: 13.5, weight: .medium))
+                                    .foregroundStyle(.secondary)
                             }
                             Spacer()
                             if vm.profile.completedScenarios.contains(scenario.id) {
                                 Label("已通关", systemImage: "checkmark.seal.fill")
-                                    .foregroundStyle(.green)
+                                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                                    .foregroundStyle(Color.green)
                             } else {
                                 Button("标记通关") {
                                     Task {
@@ -85,22 +86,34 @@ public struct SpeakingWorkspaceView: View {
                                         vm.sfx.play(.fanfare)
                                     }
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                             }
                         }
 
-                        Picker("练习模式", selection: $tab) {
-                            ForEach(SpeakingTab.allCases, id: \.self) { t in
-                                Text(t.rawValue).tag(t)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                        .frame(maxWidth: 420)
+                        MacSegmentedTabBar(selection: $tab)
 
                         if let status = vm.recognizer.statusMessage {
                             GroupBox {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text(status).font(.callout.weight(.semibold))
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack {
+                                        Text(status).font(.system(size: 15, weight: .semibold))
+                                        Spacer()
+                                        if vm.recognizer.hasLastRecording && !vm.recognizer.isRecording {
+                                            Button {
+                                                if vm.recognizer.isPlayingRecording {
+                                                    vm.recognizer.stopPlayback()
+                                                } else {
+                                                    vm.recognizer.playLastRecording()
+                                                }
+                                            } label: {
+                                                Label(
+                                                    vm.recognizer.isPlayingRecording ? "停止回放" : "回放我的发音",
+                                                    systemImage: vm.recognizer.isPlayingRecording ? "stop.circle.fill" : "play.circle.fill"
+                                                )
+                                            }
+                                            .buttonStyle(TactilePillButtonStyle(tint: vm.recognizer.isPlayingRecording ? .red : .teal, prominent: true))
+                                        }
+                                    }
                                     if !vm.recognizer.transcript.isEmpty {
                                         Text("识别结果：\(vm.recognizer.transcript)")
                                             .font(.callout)
@@ -158,10 +171,12 @@ public struct SpeakingWorkspaceView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(StudioBackdrop(tint: .orange))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onDisappear {
             vm.recognizer.stop()
+            vm.recognizer.stopPlayback()
         }
     }
 
@@ -220,19 +235,15 @@ public struct SpeakingWorkspaceView: View {
                             Text(line.zh).font(.callout).foregroundStyle(.secondary)
                             HStack(spacing: 8) {
                                 Button("常速") { vm.speak(line.en, slowOverride: false) }
-                                    .buttonStyle(.bordered)
-                                    .controlSize(.small)
+                                    .buttonStyle(TactilePillButtonStyle(tint: .blue))
                                 Button("慢速") { vm.speak(line.en, slowOverride: true) }
-                                    .buttonStyle(.bordered)
-                                    .controlSize(.small)
+                                    .buttonStyle(TactilePillButtonStyle(tint: .secondary))
                                 Button {
                                     vm.speakShadowing(line.en)
                                 } label: {
                                     Label("影子跟读", systemImage: "waveform")
                                 }
-                                .buttonStyle(.bordered)
-                                .tint(.purple)
-                                .controlSize(.small)
+                                .buttonStyle(TactilePillButtonStyle(tint: .purple))
                                 Button {
                                     vm.recognizer.toggleRecording(
                                         targetID: line.id,
@@ -242,9 +253,22 @@ public struct SpeakingWorkspaceView: View {
                                 } label: {
                                     Label(isRec ? "停止并评分" : "跟读评分", systemImage: isRec ? "stop.circle.fill" : "mic.fill")
                                 }
-                                .buttonStyle(.borderedProminent)
-                                .tint(isRec ? .red : .blue)
-                                .controlSize(.small)
+                                .buttonStyle(TactilePillButtonStyle(tint: isRec ? .red : .accentColor, prominent: true))
+                                if vm.recognizer.hasLastRecording && vm.recognizer.activeTargetID == line.id && !isRec {
+                                    Button {
+                                        if vm.recognizer.isPlayingRecording {
+                                            vm.recognizer.stopPlayback()
+                                        } else {
+                                            vm.recognizer.playLastRecording()
+                                        }
+                                    } label: {
+                                        Label(
+                                            vm.recognizer.isPlayingRecording ? "停止" : "对比回放",
+                                            systemImage: vm.recognizer.isPlayingRecording ? "stop.fill" : "headphones"
+                                        )
+                                    }
+                                    .buttonStyle(TactilePillButtonStyle(tint: .teal))
+                                }
                             }
                             .padding(.top, 4)
                         }

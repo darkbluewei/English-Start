@@ -11,6 +11,24 @@ public enum InspectorFocus: Sendable {
     case review
 }
 
+public enum ReviewScope: String, CaseIterable, Sendable {
+    case due = "待复习"
+    case imported = "仅已导入"
+    case bookmarked = "仅收藏"
+}
+
+public struct AutoPlayEntry: Identifiable, Sendable {
+    public let id: String
+    public let en: String
+    public let zh: String
+
+    public init(id: String, en: String, zh: String) {
+        self.id = id
+        self.en = en
+        self.zh = zh
+    }
+}
+
 @MainActor
 @Observable
 public final class AppViewModel {
@@ -48,8 +66,19 @@ public final class AppViewModel {
         self.apiClient = ExpressAPIClient(baseURL: apiBaseURL)
     }
 
+    public var customOnlyGames: Bool = false
+    public var reviewScope: ReviewScope = .due
     public private(set) var dueReviewItems: [ReviewQueueEntry] = []
     public var currentReviewIndex: Int = 0
+
+    // Lightweight daily activity heatmap (persisted in UserDefaults so existing SwiftData stores stay 100% migration-safe)
+    public private(set) var dailyActivityCounts: [String: Int] = AppViewModel.loadActivityCounts()
+    private static let activityDefaultsKey = "ep_daily_activity_counts"
+
+    // Continuous auto-play ear-training player
+    public private(set) var isAutoPlaying: Bool = false
+    public private(set) var autoPlayItemID: String?
+    private var autoPlayTask: Task<Void, Never>?
 
     public var allVocabWords: [VocabItem] {
         (bundle?.vocab ?? []) + profile.customVocabWords
@@ -59,13 +88,127 @@ public final class AppViewModel {
         (bundle?.phrases ?? []) + profile.customPhrases
     }
 
+    public var gameVocabPool: [VocabItem] {
+        if customOnlyGames && !profile.customVocabWords.isEmpty {
+            return profile.customVocabWords
+        }
+        return allVocabWords
+    }
+
+    public var gamePhrasePool: [PhraseItem] {
+        if customOnlyGames && !profile.customPhrases.isEmpty {
+            return profile.customPhrases
+        }
+        return allPhrases
+    }
+
+    public var totalBookmarkedCount: Int {
+        profile.bookmarkedVocab.count + profile.bookmarkedPhrases.count
+    }
+
+    public var totalCustomCount: Int {
+        profile.customVocabWords.count + profile.customPhrases.count
+    }
+
+    public static func dayKey(for date: Date = .now) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar.current
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.string(from: date)
+    }
+
+    public var todayActivityCount: Int {
+        dailyActivityCounts[Self.dayKey()] ?? 0
+    }
+
+    public func last14DaysActivity() -> [(dateKey: String, label: String, count: Int)] {
+        let calendar = Calendar.current
+        let labelFmt = DateFormatter()
+        labelFmt.locale = Locale(identifier: "en_US_POSIX")
+        labelFmt.dateFormat = "M/d"
+        return (0..<14).reversed().compactMap { offset in
+            guard let d = calendar.date(byAdding: .day, value: -offset, to: .now) else { return nil }
+            let key = Self.dayKey(for: d)
+            return (dateKey: key, label: offset == 0 ? "今天" : labelFmt.string(from: d), count: dailyActivityCounts[key] ?? 0)
+        }
+    }
+
+    public func recordActivity(points: Int = 1) {
+        let key = Self.dayKey()
+        dailyActivityCounts[key, default: 0] += max(1, points)
+        UserDefaults.standard.set(dailyActivityCounts, forKey: Self.activityDefaultsKey)
+    }
+
+    private static func loadActivityCounts() -> [String: Int] {
+        guard let raw = UserDefaults.standard.dictionary(forKey: activityDefaultsKey) else { return [:] }
+        var out: [String: Int] = [:]
+        for (k, v) in raw {
+            if let num = v as? Int {
+                out[k] = num
+            }
+        }
+        return out
+    }
+
     public func refreshDueReviewItems(resetIndex: Bool = false) {
         let nowMs = Int64(Date.now.timeIntervalSince1970 * 1000)
-        var results: [ReviewQueueEntry] = []
+        var customResults: [ReviewQueueEntry] = []
+        var standardResults: [ReviewQueueEntry] = []
 
-        for word in allVocabWords {
-            if let rec = profile.srsRecords[word.id], rec.nextReview <= nowMs {
-                results.append(
+        switch reviewScope {
+        case .due:
+            for word in allVocabWords {
+                if let rec = profile.srsRecords[word.id], rec.nextReview <= nowMs {
+                    let entry = ReviewQueueEntry(
+                        id: word.id,
+                        type: "vocab",
+                        title: word.word,
+                        subtitle: word.meaning,
+                        ipa: word.ipa,
+                        contextHint: word.example.isEmpty ? word.theme : word.example
+                    )
+                    if word.isCustomImported == true {
+                        customResults.append(entry)
+                    } else {
+                        standardResults.append(entry)
+                    }
+                }
+            }
+            for phrase in allPhrases {
+                if let rec = profile.srsRecords[phrase.id], rec.nextReview <= nowMs {
+                    let entry = ReviewQueueEntry(
+                        id: phrase.id,
+                        type: "phrase",
+                        title: phrase.en,
+                        subtitle: phrase.zh,
+                        ipa: phrase.ipa,
+                        contextHint: phrase.scene
+                    )
+                    if phrase.isCustomImported == true {
+                        customResults.append(entry)
+                    } else {
+                        standardResults.append(entry)
+                    }
+                }
+            }
+            if customResults.isEmpty && standardResults.isEmpty {
+                for word in allVocabWords.prefix(8) {
+                    standardResults.append(
+                        ReviewQueueEntry(
+                            id: word.id,
+                            type: "vocab",
+                            title: word.word,
+                            subtitle: word.meaning,
+                            ipa: word.ipa,
+                            contextHint: word.example.isEmpty ? word.theme : word.example
+                        )
+                    )
+                }
+            }
+        case .imported:
+            for word in profile.customVocabWords {
+                customResults.append(
                     ReviewQueueEntry(
                         id: word.id,
                         type: "vocab",
@@ -76,10 +219,35 @@ public final class AppViewModel {
                     )
                 )
             }
-        }
-        for phrase in allPhrases {
-            if let rec = profile.srsRecords[phrase.id], rec.nextReview <= nowMs {
-                results.append(
+            for phrase in profile.customPhrases {
+                customResults.append(
+                    ReviewQueueEntry(
+                        id: phrase.id,
+                        type: "phrase",
+                        title: phrase.en,
+                        subtitle: phrase.zh,
+                        ipa: phrase.ipa,
+                        contextHint: phrase.scene
+                    )
+                )
+            }
+        case .bookmarked:
+            let bv = Set(profile.bookmarkedVocab)
+            let bp = Set(profile.bookmarkedPhrases)
+            for word in allVocabWords where bv.contains(word.id) {
+                standardResults.append(
+                    ReviewQueueEntry(
+                        id: word.id,
+                        type: "vocab",
+                        title: word.word,
+                        subtitle: word.meaning,
+                        ipa: word.ipa,
+                        contextHint: word.example.isEmpty ? word.theme : word.example
+                    )
+                )
+            }
+            for phrase in allPhrases where bp.contains(phrase.id) {
+                standardResults.append(
                     ReviewQueueEntry(
                         id: phrase.id,
                         type: "phrase",
@@ -92,26 +260,46 @@ public final class AppViewModel {
             }
         }
 
-        if results.isEmpty {
-            // Fallback starter cards if user hasn't reviewed yet
-            for word in allVocabWords.prefix(8) {
-                results.append(
-                    ReviewQueueEntry(
-                        id: word.id,
-                        type: "vocab",
-                        title: word.word,
-                        subtitle: word.meaning,
-                        ipa: word.ipa,
-                        contextHint: word.example.isEmpty ? word.theme : word.example
-                    )
-                )
-            }
-        }
-
-        dueReviewItems = Array(results.prefix(25))
+        let combined = customResults + standardResults
+        dueReviewItems = Array(combined.prefix(40))
         if resetIndex || currentReviewIndex >= dueReviewItems.count {
             currentReviewIndex = 0
         }
+    }
+
+    public func startAutoPlay(items: [AutoPlayEntry]) {
+        stopAutoPlay()
+        guard !items.isEmpty else { return }
+        isAutoPlaying = true
+        autoPlayTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            for entry in items {
+                guard !Task.isCancelled && self.isAutoPlaying else { break }
+                self.autoPlayItemID = entry.id
+                self.speak(entry.en, slowOverride: false)
+                let wordsCount = max(1, entry.en.split(separator: " ").count)
+                let speakWait = min(6.5, max(1.8, Double(wordsCount) * 0.42 + 1.1))
+                try? await Task.sleep(for: .milliseconds(Int(speakWait * 1000)))
+                guard !Task.isCancelled && self.isAutoPlaying else { break }
+                self.speak(entry.en, slowOverride: true)
+                let slowWait = min(8.0, max(2.2, Double(wordsCount) * 0.62 + 1.2))
+                try? await Task.sleep(for: .milliseconds(Int(slowWait * 1000)))
+            }
+            if !Task.isCancelled {
+                self.isAutoPlaying = false
+                self.autoPlayItemID = nil
+                self.recordActivity(points: 2)
+                self.showBanner("本组磨耳朵连播完成，继续加油！")
+            }
+        }
+    }
+
+    public func stopAutoPlay() {
+        autoPlayTask?.cancel()
+        autoPlayTask = nil
+        isAutoPlaying = false
+        autoPlayItemID = nil
+        speech.stop()
     }
 
     public func bootstrap() async {
@@ -155,6 +343,7 @@ public final class AppViewModel {
     }
 
     public func speakShadowing(_ text: String) {
+        recordActivity(points: 1)
         speech.speakShadowing(
             text,
             accent: profile.voiceAccent,
@@ -169,6 +358,7 @@ public final class AppViewModel {
     public func rateItem(id: String, type: String, rating: SRSRating) async {
         do {
             profile = try await store.recordSRSRating(itemId: id, type: type, rating: rating)
+            recordActivity(points: 1)
             if selectedSection != .review {
                 refreshDueReviewItems(resetIndex: false)
             }
@@ -181,6 +371,7 @@ public final class AppViewModel {
         guard !profile.masteredAlphabets.contains(letter) else { return }
         do {
             profile = try await store.markAlphabetMastered(letter)
+            recordActivity(points: 1)
         } catch {
             showBanner("保存字母进度失败：\(error.localizedDescription)")
         }
@@ -190,6 +381,7 @@ public final class AppViewModel {
         guard !profile.masteredPhonics.contains(ruleId) else { return }
         do {
             profile = try await store.markPhonicsMastered(ruleId)
+            recordActivity(points: 1)
         } catch {
             showBanner("保存拼读进度失败：\(error.localizedDescription)")
         }
@@ -199,6 +391,7 @@ public final class AppViewModel {
         guard !profile.masteredGrammar.contains(topicId) else { return }
         do {
             profile = try await store.markGrammarMastered(topicId)
+            recordActivity(points: 2)
         } catch {
             showBanner("保存语法进度失败：\(error.localizedDescription)")
         }
@@ -208,6 +401,7 @@ public final class AppViewModel {
         guard !profile.completedPacks.contains(packTitle) else { return }
         do {
             profile = try await store.markPackCompleted(packTitle)
+            recordActivity(points: 3)
         } catch {
             showBanner("保存主题包进度失败：\(error.localizedDescription)")
         }
@@ -217,6 +411,7 @@ public final class AppViewModel {
         guard !profile.completedScenarios.contains(scenarioId) else { return }
         do {
             profile = try await store.markScenarioCompleted(scenarioId)
+            recordActivity(points: 2)
         } catch {
             showBanner("保存情景对话进度失败：\(error.localizedDescription)")
         }
@@ -226,6 +421,7 @@ public final class AppViewModel {
         guard !profile.masteredNaturalSpeech.contains(itemId) else { return }
         do {
             profile = try await store.markNaturalSpeechMastered(itemId)
+            recordActivity(points: 1)
         } catch {
             showBanner("保存自然口语进度失败：\(error.localizedDescription)")
         }
@@ -235,6 +431,7 @@ public final class AppViewModel {
         guard !profile.masteredSlang.contains(itemId) else { return }
         do {
             profile = try await store.markSlangMastered(itemId)
+            recordActivity(points: 1)
         } catch {
             showBanner("保存俚语进度失败：\(error.localizedDescription)")
         }
@@ -243,6 +440,7 @@ public final class AppViewModel {
     public func recordGameScore(gameId: String, score: Int, xpBonus: Int = 12) async {
         do {
             profile = try await store.recordGameScore(gameId: gameId, score: score, xpBonus: xpBonus)
+            recordActivity(points: 2)
         } catch {
             showBanner("保存游戏记录失败：\(error.localizedDescription)")
         }
@@ -251,6 +449,9 @@ public final class AppViewModel {
     public func toggleBookmarkVocab(_ id: String) async {
         do {
             profile = try await store.toggleBookmarkVocab(id)
+            if reviewScope == .bookmarked {
+                refreshDueReviewItems(resetIndex: false)
+            }
         } catch {
             showBanner("收藏更新失败：\(error.localizedDescription)")
         }
@@ -259,6 +460,9 @@ public final class AppViewModel {
     public func toggleBookmarkPhrase(_ id: String) async {
         do {
             profile = try await store.toggleBookmarkPhrase(id)
+            if reviewScope == .bookmarked {
+                refreshDueReviewItems(resetIndex: false)
+            }
         } catch {
             showBanner("收藏更新失败：\(error.localizedDescription)")
         }
@@ -267,8 +471,9 @@ public final class AppViewModel {
     public func importCustomEntries(vocab: [VocabItem], phrases: [PhraseItem]) async {
         do {
             profile = try await store.importCustomEntries(vocab: vocab, phrases: phrases)
+            recordActivity(points: max(1, min(5, vocab.count + phrases.count)))
             refreshDueReviewItems(resetIndex: false)
-            showBanner("已导入 \(vocab.count) 个单词、\(phrases.count) 条短语，并同步至词库与复习")
+            showBanner("已导入 \(vocab.count) 个单词、\(phrases.count) 条短语，已自动加入今日复习队列")
         } catch {
             showBanner("导入失败：\(error.localizedDescription)")
         }
@@ -277,7 +482,11 @@ public final class AppViewModel {
     public func deleteCustomVocab(id: String) async {
         do {
             profile = try await store.deleteCustomVocab(id: id)
+            if selectedVocab?.id == id {
+                selectedVocab = allVocabWords.first
+            }
             refreshDueReviewItems(resetIndex: false)
+            showBanner("已删除该自定义单词")
         } catch {
             showBanner("删除失败：\(error.localizedDescription)")
         }
@@ -286,7 +495,11 @@ public final class AppViewModel {
     public func deleteCustomPhrase(id: String) async {
         do {
             profile = try await store.deleteCustomPhrase(id: id)
+            if selectedPhrase?.id == id {
+                selectedPhrase = allPhrases.first
+            }
             refreshDueReviewItems(resetIndex: false)
+            showBanner("已删除该自定义短语")
         } catch {
             showBanner("删除失败：\(error.localizedDescription)")
         }

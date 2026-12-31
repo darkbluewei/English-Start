@@ -39,9 +39,7 @@ public struct NaturalSpeechWorkspaceView: View {
                                 selectedSubmodule = f.id
                                 pickedQuizIdx = nil
                             }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.small)
-                            .tint(selectedSubmodule == f.id ? .indigo : .secondary.opacity(0.32))
+                            .buttonStyle(TactilePillButtonStyle(tint: selectedSubmodule == f.id ? .indigo : .secondary, prominent: selectedSubmodule == f.id))
                         }
                     }
                     .padding(10)
@@ -72,10 +70,11 @@ public struct NaturalSpeechWorkspaceView: View {
                         }
                     }
                     .tag(Optional(item.id))
-                    .padding(.vertical, 3)
+                    .padding(.vertical, 5)
+                    .handCursor()
                 }
             }
-            .frame(width: 280)
+            .frame(width: 285)
 
             Divider()
 
@@ -83,18 +82,21 @@ public struct NaturalSpeechWorkspaceView: View {
                 if let item = active {
                     VStack(alignment: .leading, spacing: 16) {
                         HStack(alignment: .top) {
-                            VStack(alignment: .leading, spacing: 4) {
+                            VStack(alignment: .leading, spacing: 6) {
                                 Text("\(item.submoduleLabel) · \(item.registerTag)")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.indigo)
-                                Text(item.titleZh).font(.title.bold())
+                                    .font(.system(size: 13.5, weight: .bold, design: .rounded))
+                                    .foregroundStyle(Color.indigo)
+                                Text(item.titleZh)
+                                    .font(.system(size: 30, weight: .bold, design: .rounded))
                                 Text(item.phenomenonBoundary)
-                                    .font(.callout)
+                                    .font(.system(size: 15.5))
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
                             if vm.profile.masteredNaturalSpeech.contains(item.id) {
-                                Label("已掌握", systemImage: "checkmark.seal.fill").foregroundStyle(.green)
+                                Label("已掌握", systemImage: "checkmark.seal.fill")
+                                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                                    .foregroundStyle(Color.green)
                             } else {
                                 Button("标记已掌握") {
                                     Task {
@@ -102,7 +104,7 @@ public struct NaturalSpeechWorkspaceView: View {
                                         vm.sfx.play(.correct)
                                     }
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(TactilePillButtonStyle(tint: .indigo, prominent: true))
                             }
                         }
 
@@ -119,9 +121,9 @@ public struct NaturalSpeechWorkspaceView: View {
                                     }
                                     Spacer()
                                     Button("常速自然") { vm.speak(item.standardWrittenSentence, slowOverride: false) }
-                                        .buttonStyle(.borderedProminent)
+                                        .buttonStyle(TactilePillButtonStyle(tint: .accentColor, prominent: true))
                                     Button("慢速拆听") { vm.speak(item.standardWrittenSentence, slowOverride: true) }
-                                        .buttonStyle(.bordered)
+                                        .buttonStyle(TactilePillButtonStyle(tint: .blue))
                                 }
 
                                 if let ipa = item.ipaComparison {
@@ -230,6 +232,7 @@ public struct NaturalSpeechWorkspaceView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(StudioBackdrop(tint: .indigo))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
