@@ -311,6 +311,7 @@ private struct TactilePillButtonBody: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .strokeBorder(rimColor, lineWidth: 1)
+                    .allowsHitTesting(false)
             )
             .shadow(color: shadowColor, radius: shadowRadius, x: 0, y: shadowY)
             .scaleEffect(scaleValue)

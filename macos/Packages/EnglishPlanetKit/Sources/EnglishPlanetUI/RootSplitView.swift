@@ -15,7 +15,14 @@ public struct RootSplitView: View {
         NavigationSplitView {
             List(selection: Binding<NavSection?>(
                 get: { vm.selectedSection },
-                set: { if let next = $0 { vm.selectedSection = next } }
+                set: { next in
+                    if let next {
+                        if next != vm.selectedSection {
+                            MacSoundFeedback.click()
+                        }
+                        vm.selectedSection = next
+                    }
+                }
             )) {
                 Section("今日概览") {
                     sidebarRow(.home)
@@ -246,9 +253,6 @@ private struct SidebarNavRow: View {
                 }
                 isHovered = hovering
             }
-            .simultaneousGesture(TapGesture().onEnded {
-                MacSoundFeedback.click()
-            })
             .handCursor()
         }
     }
